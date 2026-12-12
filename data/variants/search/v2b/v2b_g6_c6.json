@@ -1,0 +1,89 @@
+{
+ "variant_id": "v2b_g6_c6",
+ "parent": "new",
+ "source": "search",
+ "idea": "Water-resistant and two-way zipper highlight, Portugal origin",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs easily with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "Organic cotton canvas shell, 100% cotton, with a water-repellent finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits errands, office commutes and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Water-resistant, with a two-way front zipper, four exterior pockets, an interior phone pocket and a corduroy-lined collar."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Water-resistant",
+   "Two-way front zipper",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Corduroy-lined collar",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 85,
+ "generation": 6,
+ "score_quick_train": -0.5667951827682219,
+ "score_8rot_train": 0.3881349754695698,
+ "lift_train": 0.1850947324846585,
+ "lift_train_quick": 0.2166624343164827,
+ "per_query_lift_quick": {
+  "q01": -0.2242,
+  "q02": 0.0017,
+  "q03": 0.0039,
+  "q04": 0.9179,
+  "q05": -0.1721,
+  "q06": -0.0485,
+  "v01": 0.8262,
+  "v02": 0.7829,
+  "v03": 0.0061,
+  "v04": -0.0054,
+  "v05": 0.5116,
+  "v06": 0.0
+ },
+ "per_query_lift_8rot": {
+  "q01": -0.323,
+  "q02": 0.068,
+  "q03": 0.0021,
+  "q04": 0.6278,
+  "q05": -0.1836,
+  "q06": -0.0531,
+  "v01": 0.7621,
+  "v02": 0.7822,
+  "v03": -0.0022,
+  "v04": -0.0056,
+  "v05": 0.5464,
+  "v06": 0.0001
+ }
+}

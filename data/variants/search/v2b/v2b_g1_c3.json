@@ -1,0 +1,70 @@
+{
+ "variant_id": "v2b_g1_c3",
+ "parent": "original",
+ "source": "search",
+ "idea": "Mild winter layering and weight",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "The 100% organic cotton canvas shell has a water-repellent finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular and true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "use",
+   "text": "Wear it for errands, office commutes and cool evenings from spring to autumn, or on mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold; hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days; free returns within 30 days."
+  },
+  {
+   "type": "weight",
+   "text": "It weighs 780 g in size M."
+  },
+  {
+   "type": "features",
+   "text": "Adjustable cuffs and a two-way front zipper."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Mild winter days with layers",
+   "Weighs 780 g in size M",
+   "Adjustable cuffs and two-way front zipper"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 86,
+ "generation": 1,
+ "score_quick_train": -3.276761986218924,
+ "lift_train_quick": -0.0667307081993016,
+ "per_query_lift_quick": {
+  "q01": -0.4306,
+  "q02": 0.0008,
+  "q03": -0.0,
+  "q04": 0.1651,
+  "q05": -0.1648,
+  "q06": 0.001,
+  "v01": -0.0632,
+  "v02": -0.0108,
+  "v03": -0.0873,
+  "v04": 0.1884,
+  "v05": -0.3996,
+  "v06": 0.0002
+ }
+}

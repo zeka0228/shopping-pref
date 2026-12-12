@@ -1,0 +1,72 @@
+{
+ "variant_id": "v2b_g4_c4",
+ "parent": "v2b_g2_c6",
+ "source": "search",
+ "idea": "Bold: water-resistant and zipper features, colors",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs with chinos or jeans."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits office commutes, errands and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Water-resistant, with a two-way zipper, four exterior pockets and an interior phone pocket."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Water-resistant",
+   "Two-way zipper",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 79,
+ "generation": 4,
+ "score_quick_train": -1.1419838107027283,
+ "lift_train_quick": 0.15495061576417482,
+ "per_query_lift_quick": {
+  "q01": -0.1858,
+  "q02": 0.0002,
+  "q03": 0.0001,
+  "q04": 0.9178,
+  "q05": -0.1406,
+  "q06": -0.0021,
+  "v01": 0.8262,
+  "v02": 0.7829,
+  "v03": -0.0178,
+  "v04": -0.0122,
+  "v05": -0.3092,
+  "v06": -0.0
+ }
+}

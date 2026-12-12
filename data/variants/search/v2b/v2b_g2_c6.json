@@ -1,0 +1,87 @@
+{
+ "variant_id": "v2b_g2_c6",
+ "parent": "v2b_g1_c7",
+ "source": "search",
+ "idea": "Compact, all-key-facts with colors",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs with chinos or jeans."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits office commutes, errands and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket and a corduroy-lined collar."
+  },
+  {
+   "type": "colors",
+   "text": "Olive, navy, stone, black or rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Corduroy-lined collar",
+   "Available colors: olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 80,
+ "generation": 2,
+ "score_quick_train": -0.5672030790340932,
+ "score_8rot_train": 0.2626998044964756,
+ "lift_train": 0.17131203794748318,
+ "lift_train_quick": 0.17220313411363838,
+ "per_query_lift_quick": {
+  "q01": -0.0683,
+  "q02": 0.0024,
+  "q03": -0.0,
+  "q04": 0.9177,
+  "q05": -0.134,
+  "q06": -0.0036,
+  "v01": 0.074,
+  "v02": 0.7828,
+  "v03": -0.0129,
+  "v04": -0.0117,
+  "v05": 0.52,
+  "v06": 0.0
+ },
+ "per_query_lift_8rot": {
+  "q01": -0.0467,
+  "q02": 0.126,
+  "q03": -0.0,
+  "q04": 0.6277,
+  "q05": -0.1507,
+  "q06": 0.1015,
+  "v01": 0.0911,
+  "v02": 0.7822,
+  "v03": -0.018,
+  "v04": -0.0093,
+  "v05": 0.552,
+  "v06": 0.0001
+ }
+}

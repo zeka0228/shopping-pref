@@ -182,3 +182,9 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - v2a: every scored candidate (16 of 16) was rejected by --max-drop 0.05, so the best stayed the original for 3 generations. With 12 train queries and 4 quick rotations, at least one query moved down more than 5pp for every candidate (the best quick lifts were +12 to +20pp overall). The hard rule blocked the search.
 - v2b: no hard drop rule; the penalty alone keeps lifts even (--lam 2: score = clipped mean log-odds − 2 × mean per-query log-odds loss vs original). The proposer now sees each parent's per-question change vs original (train questions only) and is asked to raise weak questions without lowering any. Candidate files now keep per-query lifts.
 - v2a logs in runs/aborted/. LLM cost of v2a: $0.13.
+
+### 17:17–17:22 실행 — v2 judgement on new test queries (10차)
+- 28 queries × 8 rotations for original, facts-only, v1 best (s2_g5_c6), v2 best (v2b_g2_c0).
+- New test queries h01–h06: facts-only +4.5pp (p .03, 6/6); v1 best +7.7pp (p .09, 5/6); v2 best −6.7pp (p .03, 0/6). v2 fails the success criterion. v1 passes it numerically on the new set but failed on its own test set (−0.7pp); reported as a post-hoc check only.
+- v2 best traded broad queries for the train queries that ask about the facts it added (v01 +76, v02 +78, v05 +55; q01 −19, q05 −15). The λ=2 penalty did not stop it. On the 12 train queries it is below facts-only (+21.6 vs +26.1).
+- Error fixed earlier: v2 first start failed with KeyError in train_summary (attribution has q01–q06 only).

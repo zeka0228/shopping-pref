@@ -1,0 +1,85 @@
+{
+ "variant_id": "v2b_g1_c7",
+ "parent": "original",
+ "source": "search",
+ "idea": "Office smart-casual angle with details",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist field jacket with workwear-inspired lines, clean enough to wear with chinos or jeans."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent finish; the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "True to size in a regular fit, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "A fit for office commutes, errands and cool evenings, spring through autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns for 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Two-way front zipper, adjustable cuffs and a corduroy-lined collar."
+  },
+  {
+   "type": "colors",
+   "text": "Olive, navy, stone, black and rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Two-way front zipper, adjustable cuffs, corduroy-lined collar",
+   "Available in olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 87,
+ "generation": 1,
+ "score_quick_train": -2.010777854046826,
+ "score_8rot_train": -0.7560904636433321,
+ "lift_train": 0.04295897468561386,
+ "lift_train_quick": 0.03473500863429457,
+ "per_query_lift_quick": {
+  "q01": -0.2045,
+  "q02": 0.0005,
+  "q03": 0.0,
+  "q04": 0.1469,
+  "q05": -0.188,
+  "q06": 0.0017,
+  "v01": 0.084,
+  "v02": 0.0879,
+  "v03": -0.022,
+  "v04": -0.0112,
+  "v05": 0.5215,
+  "v06": 0.0
+ },
+ "per_query_lift_8rot": {
+  "q01": -0.1686,
+  "q02": 0.0049,
+  "q03": -0.0,
+  "q04": 0.0734,
+  "q05": -0.2011,
+  "q06": 0.1079,
+  "v01": 0.0608,
+  "v02": 0.1138,
+  "v03": -0.0209,
+  "v04": -0.0073,
+  "v05": 0.5528,
+  "v06": 0.0001
+ }
+}

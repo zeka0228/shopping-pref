@@ -1,0 +1,85 @@
+{
+ "variant_id": "v2b_g1_c6",
+ "parent": "new",
+ "source": "search",
+ "idea": "European origin and natural materials emphasis",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket made in Portugal, easy to pair with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "Natural 100% organic cotton canvas shell with a water-repellent finish, plus a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Right for errands, office commutes and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days; free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets and an interior phone pocket."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Made in Portugal",
+   "Four exterior pockets and an interior phone pocket"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 79,
+ "generation": 1,
+ "score_quick_train": -1.6720614069724835,
+ "score_8rot_train": -0.1135140470857875,
+ "lift_train": 0.13363031484101062,
+ "lift_train_quick": 0.14495981285631002,
+ "per_query_lift_quick": {
+  "q01": -0.2065,
+  "q02": 0.0006,
+  "q03": 0.0003,
+  "q04": 0.917,
+  "q05": -0.1924,
+  "q06": -0.0126,
+  "v01": 0.8262,
+  "v02": 0.7829,
+  "v03": -0.0644,
+  "v04": -0.0116,
+  "v05": -0.3,
+  "v06": 0.0
+ },
+ "per_query_lift_8rot": {
+  "q01": -0.1003,
+  "q02": 0.0251,
+  "q03": 0.0001,
+  "q04": 0.6273,
+  "q05": -0.186,
+  "q06": 0.075,
+  "v01": 0.7621,
+  "v02": 0.7822,
+  "v03": -0.0389,
+  "v04": -0.0092,
+  "v05": -0.3339,
+  "v06": -0.0
+ }
+}

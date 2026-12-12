@@ -1,0 +1,72 @@
+{
+ "variant_id": "v2b_g8_c7",
+ "parent": "v2b_g7_c6",
+ "source": "search",
+ "idea": "Bolder: lead with organic cotton and Portugal, spell out pockets and the two-way zipper, keep every original attribute",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist field jacket with workwear-inspired design that works with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "Made from 100% organic cotton canvas with a water-repellent finish, lined with recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Made for office commutes, errands and cool evenings in spring and autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold, then hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket, a two-way front zipper and a soft corduroy-lined collar."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "interior phone pocket",
+   "two-way front zipper",
+   "corduroy-lined collar",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 85,
+ "generation": 8,
+ "score_quick_train": -0.9294017087667097,
+ "lift_train_quick": 0.22021096834904105,
+ "per_query_lift_quick": {
+  "q01": -0.1023,
+  "q02": 0.0003,
+  "q03": 0.0001,
+  "q04": 0.9173,
+  "q05": -0.1893,
+  "q06": 0.0171,
+  "v01": 0.8258,
+  "v02": 0.7828,
+  "v03": -0.1234,
+  "v04": -0.0077,
+  "v05": 0.5219,
+  "v06": -0.0
+ }
+}

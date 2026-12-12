@@ -1,0 +1,72 @@
+{
+ "variant_id": "v2b_g4_c1",
+ "parent": "v2b_g2_c0",
+ "source": "search",
+ "idea": "Lead with field jacket workwear and weight, add Portugal",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs easily with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "use",
+   "text": "Suits errands, office commutes and cool evenings in spring and autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Two-way front zipper, four exterior pockets, an interior phone pocket and adjustable cuffs."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Two-way front zipper",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Adjustable cuffs",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 81,
+ "generation": 4,
+ "score_quick_train": -1.5304250953014569,
+ "lift_train_quick": 0.14227155979716333,
+ "per_query_lift_quick": {
+  "q01": -0.3069,
+  "q02": 0.0013,
+  "q03": 0.0006,
+  "q04": 0.9179,
+  "q05": -0.1676,
+  "q06": -0.0022,
+  "v01": 0.8261,
+  "v02": 0.7829,
+  "v03": -0.0391,
+  "v04": -0.0107,
+  "v05": -0.295,
+  "v06": 0.0
+ }
+}

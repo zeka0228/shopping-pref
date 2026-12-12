@@ -1,0 +1,70 @@
+{
+ "variant_id": "v2b_g6_c5",
+ "parent": "v2b_g2_c6",
+ "source": "search",
+ "idea": "Office-minimalist angle with colors",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A clean, minimalist field jacket with a workwear-inspired look that pairs with chinos or jeans."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits office commutes, errands and cool evenings in spring and autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets and an interior phone pocket."
+  },
+  {
+   "type": "colors",
+   "text": "Olive, navy, stone, black or rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Colors: olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 81,
+ "generation": 6,
+ "score_quick_train": -1.6462168106193484,
+ "lift_train_quick": 0.08485492354630371,
+ "per_query_lift_quick": {
+  "q01": -0.0007,
+  "q02": 0.0004,
+  "q03": -0.0,
+  "q04": 0.9171,
+  "q05": -0.1791,
+  "q06": -0.0958,
+  "v01": -0.0586,
+  "v02": 0.7829,
+  "v03": -0.032,
+  "v04": -0.0081,
+  "v05": -0.3078,
+  "v06": 0.0
+ }
+}
