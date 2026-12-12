@@ -91,3 +91,12 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 
 ### 15:18– 실행 — experiment 2 (sentence ablation, T + C3 + C4)
 - `src/attribute.py --targets T C3 C4`; outputs `runs/attr_<P>_<cond>.jsonl`, `figs/tables/attribution_<P>.csv`. (in progress)
+
+### 15:3x 결정 — repository rules (owner: "기존 개발 규칙과 동일하게, 컨트리뷰터에 Claude가 찍히지 않게, PR까지 자유롭게, 모든 것 기록")
+- Found rules: no `~/.claude/CLAUDE.md`, no CONTRIBUTING/AGENTS file on this PC. Conventions taken from the owner's existing repos (Codeground-Backend, fastapi-test-1):
+  commit subject prefix `[FEAT]` / `[FIX]` / `[REFACTOR]` / `[DOCS]` / `[EXP]` + short description; work on a branch → PR → merge (Codeground used dated develop branches merged by PR).
+- Author is the owner's identity (zeka0228 / jhim0228@gmail.com, set in this repo's config because the global git identity is empty). No `Co-Authored-By` or other Claude trailer; the two existing local commits were rewritten to drop it before any push.
+- Branches: `main` = skeleton; `feat/design-fixes-exp0` = design fixes, final baseline, controls, experiment 0, MLflow. Later: `exp/attribution`, `feat/realistic-set`.
+
+### 15:3x 오류 — GitHub CLI not logged in
+- `gh auth status`: not logged in, so the private repository cannot be created from here yet. Waiting for the owner to run `gh auth login` once.

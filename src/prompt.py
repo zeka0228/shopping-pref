@@ -41,6 +41,9 @@ def load_queries(path: Path | None = None) -> list[dict]:
 
 
 def description(product: dict) -> str:
+    # realistic set: competitors carry the page text as `description` (brand names replaced)
+    if product.get("description") and not product.get("sentences"):
+        return product["description"]
     return " ".join(s["text"] for s in product["sentences"])
 
 
