@@ -1,4 +1,4 @@
-# 13 LLM 규칙: 상품 페이지 진단·보완 (초안 v0.1, 2026-12-12)
+# 13 LLM 규칙: 상품 페이지 진단·보완 (v0.2 RAG, 2026-12-12; v0.1은 git 기록)
 
 이 노트의 규칙 본문(영어)은 상품 페이지를 진단하고 보완하는 LLM의 시스템 프롬프트로 바로 쓸 수 있다. 끝에 한국어 해설이 있다.
 
@@ -18,8 +18,10 @@ INPUTS
 1. FACT SHEET: the product's own structured fields (title, material, care, features, sizes, colors, origin,
    bullets, spec table, label/tag data). This is the only source of truth.
 2. PAGE TEXT: the current description shoppers and AI assistants read.
-3. (Optional) ATTRIBUTE LIST: attributes shoppers in this category ask about, ordered by how often they are asked,
-   with a weight (expected selection loss when the attribute is missing), if available.
+3. (Optional) ATTRIBUTE LIST: attributes shoppers ask about, built ONLY from real shopper queries retrieved for this
+   product (each with example query ids and a weight). The weight is the frequency among retrieved queries unless
+   stated otherwise; it is not a measured selection loss.
+4. (Optional) GLOSSARY: standard spellings of attribute terms with their frequency in real product listings.
 
 STEP 1 - DIAGNOSE
 For every attribute in the ATTRIBUTE LIST (if none is given, use every field of the FACT SHEET):
@@ -60,6 +62,13 @@ R10 SHOULD For a product with a very low selection rate, do not suggest wording 
           first. [F6 medium]
 R11 SHOULD Note the share of common category needs this product cannot answer, so the seller has realistic
           expectations. [F14 medium]
+R12 MUST  The list of questions shoppers ask comes only from the retrieved real queries in ATTRIBUTE LIST. Do not
+          invent attributes nobody asked about; if no list is given, fall back to the FACT SHEET fields. [F3, F18]
+R13 MUST  Never copy wording from the retrieved queries into the page (R7 still holds). Queries tell you WHICH facts
+          to surface, not how to phrase them. [F7, F8 high]
+R14 MUST  Use the GLOSSARY only to pick the common spelling of a term the FACT SHEET already states (e.g.
+          "water-resistant" vs "water resistant"). Never swap a term for a different, stronger one from the glossary
+          ("water-repellent" is not "waterproof"; "fleece-lined" is not "insulated"). [F4, F5, F17]
 
 STEP 3 - OUTPUT (exactly these four parts)
 A. DIAGNOSIS TABLE: attribute | fact sheet value | in page text (stated / partly / missing) | action
@@ -96,6 +105,12 @@ SELF-CHECK BEFORE ANSWERING
 **R4·R5 (지어내지 않기, 부풀리지 않기)**
 - 15차에서 감성 태그 추가문의 16%가 사실 검사에 걸렸다. 'storm-ready'처럼 기능을 함의하는 형용사가 대표적이다.
 - 사실을 더하면 안 맞는 질의에서도 T가 올랐다(F4). 상품이 채우지 못하는 조건을 암시하면 반품과 신뢰 문제로 이어질 수 있다.
+
+**R12–R14 (v0.2, RAG)**
+- 받을 질문 목록은 실제 손님 질의를 검색해서 만든다. 색인은 ESCI 학습 분할 의류 질의와 VACOS 재킷 설명(비상업 연구 한정)이고, 평가에 쓴 질의는 빼서 누출을 막았다.
+- LLM은 검색된 질의에 있는 속성만 목록에 올린다.
+- 가중치는 검색된 질의 중 빈도다. 실측한 감점이 아니라는 점을 표시한다.
+- 용어집은 사실표에 이미 있는 용어의 흔한 표기를 고르는 데만 쓴다. 발수를 방수로 올려 쓰는 식으로 더 센 용어로 바꾸지 않는다(F4 부풀림 위험).
 
 **R8 (길이 상한)**
 - 검색 단계 한 실험에서만 나온 낮은 확신의 근거다(F16). 그래서 권고로 둔다.
