@@ -1,0 +1,390 @@
+{
+ "time": "2026-12-13T00:48:58+0900",
+ "rule": "ESCI eval target products with >= 8 fact sentences (exp15 A1) whose content words are < 60% present in A0",
+ "min_missing": 8,
+ "n_eval_with_facts": 80,
+ "missing_distribution": [
+  0,
+  2,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  4,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  6,
+  6,
+  6,
+  6,
+  6,
+  6,
+  6,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  9,
+  9,
+  9,
+  10,
+  10,
+  10,
+  10,
+  11,
+  11,
+  11,
+  11,
+  11,
+  11,
+  12,
+  12,
+  12,
+  12,
+  12,
+  12,
+  12,
+  12,
+  13,
+  13,
+  13,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  15,
+  15,
+  15,
+  16,
+  17,
+  18,
+  20,
+  21,
+  24,
+  25
+ ],
+ "targets": [
+  {
+   "query_id": 67498,
+   "product_id": "B01MS7E0Y6",
+   "n_missing": 8,
+   "n_facts": 12
+  },
+  {
+   "query_id": 23189,
+   "product_id": "B00ISVAKPS",
+   "n_missing": 11,
+   "n_facts": 13
+  },
+  {
+   "query_id": 113131,
+   "product_id": "B07X6CQ7ZK",
+   "n_missing": 11,
+   "n_facts": 14
+  },
+  {
+   "query_id": 100560,
+   "product_id": "B00F9LLS1A",
+   "n_missing": 12,
+   "n_facts": 36
+  },
+  {
+   "query_id": 108544,
+   "product_id": "B0146OIXK4",
+   "n_missing": 9,
+   "n_facts": 12
+  },
+  {
+   "query_id": 57236,
+   "product_id": "B08SPSWQ2K",
+   "n_missing": 13,
+   "n_facts": 19
+  },
+  {
+   "query_id": 7111,
+   "product_id": "B0784B21Q8",
+   "n_missing": 21,
+   "n_facts": 25
+  },
+  {
+   "query_id": 86497,
+   "product_id": "B07TKJKT1H",
+   "n_missing": 25,
+   "n_facts": 31
+  },
+  {
+   "query_id": 81515,
+   "product_id": "B07TGNJBSB",
+   "n_missing": 11,
+   "n_facts": 13
+  },
+  {
+   "query_id": 112547,
+   "product_id": "B072JT9YQP",
+   "n_missing": 12,
+   "n_facts": 21
+  },
+  {
+   "query_id": 5810,
+   "product_id": "B074W9C5RP",
+   "n_missing": 14,
+   "n_facts": 18
+  },
+  {
+   "query_id": 30284,
+   "product_id": "B07VLHS1YZ",
+   "n_missing": 12,
+   "n_facts": 28
+  },
+  {
+   "query_id": 16620,
+   "product_id": "B01M7RM0QE",
+   "n_missing": 11,
+   "n_facts": 19
+  },
+  {
+   "query_id": 16366,
+   "product_id": "B07SRZXWG3",
+   "n_missing": 18,
+   "n_facts": 21
+  },
+  {
+   "query_id": 106621,
+   "product_id": "B077QYSPMR",
+   "n_missing": 10,
+   "n_facts": 14
+  },
+  {
+   "query_id": 81904,
+   "product_id": "B079C7D8ZW",
+   "n_missing": 11,
+   "n_facts": 16
+  },
+  {
+   "query_id": 17499,
+   "product_id": "B00I9LAZUC",
+   "n_missing": 11,
+   "n_facts": 18
+  },
+  {
+   "query_id": 59486,
+   "product_id": "B072L1C47R",
+   "n_missing": 12,
+   "n_facts": 28
+  },
+  {
+   "query_id": 25132,
+   "product_id": "B07F8NVML8",
+   "n_missing": 8,
+   "n_facts": 13
+  },
+  {
+   "query_id": 81497,
+   "product_id": "B073VJSZZN",
+   "n_missing": 8,
+   "n_facts": 16
+  },
+  {
+   "query_id": 67407,
+   "product_id": "B0018QTTG6",
+   "n_missing": 10,
+   "n_facts": 13
+  },
+  {
+   "query_id": 67745,
+   "product_id": "B07PC28RQ3",
+   "n_missing": 8,
+   "n_facts": 10
+  },
+  {
+   "query_id": 70286,
+   "product_id": "B076FZDKP3",
+   "n_missing": 12,
+   "n_facts": 18
+  },
+  {
+   "query_id": 63583,
+   "product_id": "B07C3WMKCG",
+   "n_missing": 13,
+   "n_facts": 39
+  },
+  {
+   "query_id": 16613,
+   "product_id": "B07C5FYV27",
+   "n_missing": 8,
+   "n_facts": 18
+  },
+  {
+   "query_id": 27969,
+   "product_id": "B00DQYWGCC",
+   "n_missing": 17,
+   "n_facts": 19
+  },
+  {
+   "query_id": 56658,
+   "product_id": "B0788GN6GW",
+   "n_missing": 14,
+   "n_facts": 21
+  },
+  {
+   "query_id": 90792,
+   "product_id": "B07G36KVWP",
+   "n_missing": 9,
+   "n_facts": 21
+  },
+  {
+   "query_id": 105314,
+   "product_id": "B084ZP32FP",
+   "n_missing": 13,
+   "n_facts": 24
+  },
+  {
+   "query_id": 81493,
+   "product_id": "B07DGRJYZT",
+   "n_missing": 8,
+   "n_facts": 16
+  },
+  {
+   "query_id": 5737,
+   "product_id": "B0723F2H2R",
+   "n_missing": 20,
+   "n_facts": 32
+  },
+  {
+   "query_id": 16577,
+   "product_id": "B084F69245",
+   "n_missing": 12,
+   "n_facts": 18
+  },
+  {
+   "query_id": 39454,
+   "product_id": "B00LEOOIDG",
+   "n_missing": 8,
+   "n_facts": 9
+  },
+  {
+   "query_id": 12628,
+   "product_id": "B071W1PWP1",
+   "n_missing": 10,
+   "n_facts": 16
+  },
+  {
+   "query_id": 99697,
+   "product_id": "B0158WEQFE",
+   "n_missing": 12,
+   "n_facts": 19
+  },
+  {
+   "query_id": 38841,
+   "product_id": "B06XWPMG43",
+   "n_missing": 8,
+   "n_facts": 13
+  },
+  {
+   "query_id": 48126,
+   "product_id": "B07TF54GM9",
+   "n_missing": 15,
+   "n_facts": 20
+  },
+  {
+   "query_id": 80056,
+   "product_id": "B00VICUWOS",
+   "n_missing": 12,
+   "n_facts": 19
+  },
+  {
+   "query_id": 107627,
+   "product_id": "B08Q7SGZX6",
+   "n_missing": 16,
+   "n_facts": 27
+  },
+  {
+   "query_id": 74381,
+   "product_id": "B079LQ2Q9B",
+   "n_missing": 9,
+   "n_facts": 14
+  },
+  {
+   "query_id": 32344,
+   "product_id": "B07PFJF9PB",
+   "n_missing": 15,
+   "n_facts": 20
+  },
+  {
+   "query_id": 62164,
+   "product_id": "B072V46C8C",
+   "n_missing": 14,
+   "n_facts": 37
+  },
+  {
+   "query_id": 55143,
+   "product_id": "B08726SYQS",
+   "n_missing": 14,
+   "n_facts": 22
+  },
+  {
+   "query_id": 5756,
+   "product_id": "B01L3PCP3A",
+   "n_missing": 14,
+   "n_facts": 15
+  },
+  {
+   "query_id": 35421,
+   "product_id": "B07FD7M6WY",
+   "n_missing": 8,
+   "n_facts": 13
+  },
+  {
+   "query_id": 67154,
+   "product_id": "B07T4SGTQ1",
+   "n_missing": 14,
+   "n_facts": 21
+  },
+  {
+   "query_id": 15041,
+   "product_id": "B01CE0K10W",
+   "n_missing": 15,
+   "n_facts": 17
+  },
+  {
+   "query_id": 2633,
+   "product_id": "B09CTLRPV7",
+   "n_missing": 10,
+   "n_facts": 20
+  },
+  {
+   "query_id": 110135,
+   "product_id": "B07G8BSVH4",
+   "n_missing": 24,
+   "n_facts": 30
+  },
+  {
+   "query_id": 112574,
+   "product_id": "B00BR1MU36",
+   "n_missing": 8,
+   "n_facts": 10
+  }
+ ]
+}
