@@ -66,12 +66,34 @@ class LocalScorer:
             kw.pop("quantization_config"); self.quant = "bf16"
             self.model = self._load(model_name, kw)
         self.model.eval()
+        self._check_weights()
         self._pin_cpu_embeddings()
         # Letter token ids, with and without a leading space; summed via logsumexp.
         self.letter_ids = []
         for c in LETTERS:
             ids = {self.tok.encode(v, add_special_tokens=False)[-1] for v in (c, " " + c)}
             self.letter_ids.append(torch.tensor(sorted(ids), device=self.device))
+
+    def _check_weights(self):
+        """Guard (added 12-12 after the 13차 bf16 mix-up): inspect the weights actually loaded and stop if they do
+        not match self.quant. nf4: 4-bit linear layers exist and none of them is mapped to CPU/disk.
+        bf16: no 4-bit layers and the decoder linear weights are bfloat16."""
+        n4, off4, dtypes = 0, [], set()
+        dmap = getattr(self.model, "hf_device_map", {}) or {}
+        for name, m in self.model.named_modules():
+            if type(m).__name__ == "Linear4bit":
+                n4 += 1
+                dev = next((v for k, v in dmap.items() if name == k or name.startswith(k + ".")), None)
+                if dev in ("cpu", "disk"):
+                    off4.append(name)
+            elif type(m).__name__ == "Linear" and ".layers." in name and getattr(m, "weight", None) is not None:
+                dtypes.add(str(m.weight.dtype))
+        self.weight_check = {"linear4bit": n4, "linear4bit_offloaded": len(off4), "decoder_linear_dtypes": sorted(dtypes)}
+        print(f"[check] quant={self.quant} {self.weight_check}", file=sys.stderr)
+        if self.quant == "nf4" and (n4 == 0 or off4):
+            raise RuntimeError(f"weight check failed: nf4 expected but {n4} Linear4bit, {len(off4)} on CPU ({off4[:3]})")
+        if self.quant == "bf16" and (n4 or dtypes - {"torch.bfloat16"}):
+            raise RuntimeError(f"weight check failed: bf16 expected but {n4} Linear4bit, dtypes {sorted(dtypes)}")
 
     def _pin_cpu_embeddings(self):
         """accelerate's CPU offload copies an offloaded module's weights to the GPU on every call.
