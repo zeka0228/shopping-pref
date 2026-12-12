@@ -87,6 +87,12 @@ def run(tag: str):
 def report():
     from exp15_retrieval import boot, passed_queries
     df = pd.DataFrame([json.loads(l) for l in OUT.read_text(encoding="utf-8").splitlines()])
+    # cut-off rule (00:40): keep only queries whose 4 cells (A0/A1 x BM25/Dense) finished every rotation for that model
+    full = df.groupby(["model_tag", "query_id", "cond", "engine"]).agg(k=("rotation", "nunique"), n=("n_rot", "first"))
+    full = (full.k == full.n).groupby(["model_tag", "query_id"]).agg(["all", "size"])
+    ok = set(full[(full["all"]) & (full["size"] == 4)].index)
+    df = df[[(m, q) in ok for m, q in zip(df.model_tag, df.query_id)]]
+    print("complete queries:", df.groupby("model_tag").query_id.nunique().to_dict())
     df["top1"] = [int(bool(r) and r[0] == t) for r, t in zip(df.recommended, df.target)]
     df["first_slot"] = [int(bool(r) and r[0] == c[0]) for r, c in zip(df.recommended, df.candidates)]
     pq = df.groupby(["model_tag", "engine", "cond", "query_id", "group"]).agg(

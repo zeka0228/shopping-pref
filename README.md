@@ -42,8 +42,16 @@ search queries on hybrid retrieval; style/meaning sentences add nothing (public 
 
 ![retrieval](figures/5_retrieval_entry.png)
 
+**6. How facts are added matters (post-hoc):** on the same fact sheet, the rules v0.3 page (each asked-about fact
+stated in its own sentence) beat appending two fact sentences by +9.5 (Gemma), +11.9 (Haiku), +23.9 pp (Qwen;
+Gemini +4.4, GPT +0.6). The rules page is longer, so this is not "less is more"; RAG on top added nothing (23차).
+
+![more vs pick](figures/6_more_vs_pick.png)
+
 **What the service can promise:** "stop losing the shopper's question because the answer is missing from your
-page" — not "rank higher by adding text". Gains must be checked per model (rule R16).
+page" — not "rank higher by adding text". Gains must be checked per model (rule R16). Every reported gain is shown
+next to the gain on queries the product does NOT fit (inflation check): the rules page also raised those by +16 pp
+on Gemma.
 
 Limits: one product category (men's jackets, English), selection measured from text only (no screenshots or
 images), mostly small models; Korean real queries were not obtained.
