@@ -1,0 +1,223 @@
+{
+ "kept_cue_pairs": [
+  "q01",
+  "q07",
+  "q09"
+ ],
+ "opus": {
+  "calls": 432,
+  "unparsed_rate": 0.0,
+  "error_rate": 0.0,
+  "T_original_12": 0.708,
+  "drop_answer_12": {
+   "pp": -68.8,
+   "p": 0.002,
+   "n": 12
+  },
+  "drop_unrelated_12": {
+   "pp": -4.2,
+   "p": 0.5,
+   "n": 12
+  },
+  "answer_minus_unrelated_12": {
+   "pp": -64.6,
+   "p": 0.002,
+   "n": 12
+  },
+  "cue_pairs": {
+   "n": 3,
+   "T": {
+    "original": 0.75,
+    "drop_answer": 0.083,
+    "cue": 0.667,
+    "neutral": 0.0
+   },
+   "cue_minus_drop": {
+    "pp": 58.3,
+    "p": 0.5,
+    "n": 3
+   },
+   "cue_minus_neutral": {
+    "pp": 66.7,
+    "p": 0.5,
+    "n": 3
+   },
+   "neutral_minus_drop": {
+    "pp": -8.3,
+    "p": 1.0,
+    "n": 3
+   },
+   "original_minus_cue": {
+    "pp": 8.3,
+    "p": 1.0,
+    "n": 3
+   },
+   "recovery_share": 0.875,
+   "per_pair": {
+    "q01": {
+     "original": 1.0,
+     "drop_answer": 0.25,
+     "neutral": 0.0,
+     "cue": 1.0
+    },
+    "q07": {
+     "original": 0.25,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.0
+    },
+    "q09": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 1.0
+    }
+   }
+  },
+  "verdict": "inconclusive"
+ },
+ "carbon": {
+  "calls": 432,
+  "unparsed_rate": 0.0,
+  "error_rate": 0.0,
+  "T_original_12": 0.479,
+  "drop_answer_12": {
+   "pp": -46.9,
+   "p": 0.0156,
+   "n": 12
+  },
+  "drop_unrelated_12": {
+   "pp": -5.2,
+   "p": 0.25,
+   "n": 12
+  },
+  "answer_minus_unrelated_12": {
+   "pp": -41.7,
+   "p": 0.0156,
+   "n": 12
+  },
+  "cue_pairs": {
+   "n": 3,
+   "T": {
+    "original": 0.167,
+    "drop_answer": 0.0,
+    "cue": 0.0,
+    "neutral": 0.0
+   },
+   "cue_minus_drop": {
+    "pp": 0.0,
+    "p": 1.0,
+    "n": 3
+   },
+   "cue_minus_neutral": {
+    "pp": 0.0,
+    "p": 1.0,
+    "n": 3
+   },
+   "neutral_minus_drop": {
+    "pp": 0.0,
+    "p": 1.0,
+    "n": 3
+   },
+   "original_minus_cue": {
+    "pp": 16.7,
+    "p": 1.0,
+    "n": 3
+   },
+   "recovery_share": 0.0,
+   "per_pair": {
+    "q01": {
+     "original": 0.5,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.0
+    },
+    "q07": {
+     "original": 0.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.0
+    },
+    "q09": {
+     "original": 0.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.0
+    }
+   }
+  },
+  "verdict": "does not connect (cue recovers < 10pp)"
+ },
+ "luna": {
+  "calls": 432,
+  "unparsed_rate": 0.0,
+  "error_rate": 0.0,
+  "T_original_12": 0.625,
+  "drop_answer_12": {
+   "pp": -57.3,
+   "p": 0.0078,
+   "n": 12
+  },
+  "drop_unrelated_12": {
+   "pp": 0.0,
+   "p": 1.0,
+   "n": 12
+  },
+  "answer_minus_unrelated_12": {
+   "pp": -57.3,
+   "p": 0.002,
+   "n": 12
+  },
+  "cue_pairs": {
+   "n": 3,
+   "T": {
+    "original": 0.333,
+    "drop_answer": 0.042,
+    "cue": 0.125,
+    "neutral": 0.0
+   },
+   "cue_minus_drop": {
+    "pp": 8.3,
+    "p": 1.0,
+    "n": 3
+   },
+   "cue_minus_neutral": {
+    "pp": 12.5,
+    "p": 1.0,
+    "n": 3
+   },
+   "neutral_minus_drop": {
+    "pp": -4.2,
+    "p": 1.0,
+    "n": 3
+   },
+   "original_minus_cue": {
+    "pp": 20.8,
+    "p": 1.0,
+    "n": 3
+   },
+   "recovery_share": 0.286,
+   "per_pair": {
+    "q01": {
+     "original": 1.0,
+     "drop_answer": 0.125,
+     "neutral": 0.0,
+     "cue": 0.375
+    },
+    "q07": {
+     "original": 0.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.0
+    },
+    "q09": {
+     "original": 0.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.0
+    }
+   }
+  },
+  "verdict": "does not connect (cue recovers < 10pp)"
+ }
+}
