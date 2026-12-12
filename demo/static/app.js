@@ -12,7 +12,10 @@ const ATTR_KO = {
   "price": "가격", "season": "계절", "occasion": "용도", "style": "스타일", "breathability": "통기성",
 };
 const fp = (p) => (p < 0.001 ? "<.001" : String(p));
-const ko = (a) => ATTR_KO[(a || "").toLowerCase()] ? `${ATTR_KO[a.toLowerCase()]} <small>${esc(a)}</small>` : esc(a);
+// the attribute prompt (copied from the experiments) gives British "colour" as an example, so the model names it that way;
+// show American spelling on screen only (stored data and pinned results keep the model's word)
+const us = (t) => String(t || "").replace(/\bcolour(s|ed|ing)?\b/gi, (m, e) => (m[0] === "C" ? "Color" : "color") + (e || ""));
+const ko = (a) => ATTR_KO[(a || "").toLowerCase()] ? `${ATTR_KO[a.toLowerCase()]} <small>${esc(us(a))}</small>` : esc(us(a));
 
 async function api(path, opts = {}) {
   const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
@@ -199,7 +202,7 @@ function renderDiagnose(d, prev) {
   $("checklist").innerHTML = `<h3>판매자 확인 질문 ${d.seller_checklist.length}개</h3>` + d.seller_checklist.map((c, i) => `
     <div class="ck" data-kind="${kind(c)}" data-attr="${esc(c.attribute)}" data-q="${esc(c.question)}" data-opts="${esc(JSON.stringify((c.options || []).map((o) => o.value)))}">
       <div class="rank">${i + 1}</div>
-      <div><div class="qk">${esc(c.question_ko)}</div><div class="qe">${esc(c.question)}</div>
+      <div><div class="qk">${esc(c.question_ko)}</div><div class="qe">${esc(us(c.question))}</div>
         <div class="wt">${ko(c.attribute)}${c.weight ? ` · 묻는 질의 ${c.weight}개` : ""}</div></div>
       ${kind(c) === "val" ? "<div></div>" : `<div class="seg">${(kind(c) === "opt"
         ? [...c.options.map((o, k) => ({ v: `opt:${k}`, t: o.label_ko || o.value, on: pv[c.attribute]?.answer === "yes" && (pv[c.attribute]?.value || "") === o.value })),
