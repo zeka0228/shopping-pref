@@ -228,3 +228,14 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - WildChat-1M: ODC-BY, not gated; Korean conversations read through the datasets-server filter API (no shard download). Raw text local only.
 - VACOS_NLQ not used (CC BY-NC-SA 3.0). K-Fashion not used.
 - Experiment 16 note: candidate-set median is 16 products per query.
+
+### 19:10–19:20 실행 — experiment 15 variants, WildChat
+- WildChat-1M Korean: 2,719 conversations scanned; 1 first turn matches clothing + purchase intent. Korean real-query claims are deferred (not enough data); no Korean query enters the experiments.
+- Variant template tuned on the 20 dev products only. First pass: the fact check flagged style tags themselves (e.g. "sporty", "streetwear") as unsupported claims, 7/80 additions failed. Changed: the check treats style/mood descriptors as opinions unless they contradict the fields (still flags warmth, weather protection, fit and material claims), and A1 states facts directly. Second pass: 1/80 failed. First pass kept in data/external/exp15/v1/.
+- Eval cost estimate before running: dev cost $0.68 for 20 products → about $2.7 for 80 products. Template fixed from here.
+
+### 19:15 사전 등록 — experiment 15/16 judgement (before any eval scoring)
+- Exploratory target: on eval, A2 or A3 beats A1 by ≥ +10pp Hit@5, also beats A4, and recommendation / C-I recommendation metrics (experiment 16) do not get worse.
+- Query-level paired differences with 95% bootstrap intervals resampled by query group (garment type), 10,000 draws, seed 1213; comparisons A1−A0, A2−A1, A3−A1, A4−A1, A2−A4, A3−A4, reported separately for BM25, BGE-M3 and hybrid RRF. Unclear → "needs larger validation".
+- Added rule: additions that failed the fact check (eval: 13 A2, 1 A4 over the word cap) stay as generated; the main analysis uses queries whose A1–A4 all passed, with all 80 queries as a sensitivity check. Original queries first, generated queries second.
+- Eval variants: $2.76 (estimate $2.7). Mean added words: A1 113.4, A2 40.6, A3 40.1, A4 44.4.
