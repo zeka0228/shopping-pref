@@ -253,3 +253,10 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 ### 19:44 결과 — experiment 15, original queries, eval (15차)
 - Main analysis (67 queries whose A1–A4 passed): Hit@5 A2−A1 / A3−A1 = −1.5 / 0.0 (BM25), +3.0 / 0.0 (BGE-M3), −1.5 / 0.0 (hybrid). None reaches the +10pp exploratory target → pre-registered reading: no added value from style/meaning wording beyond A1; switch to fact-omission and accessibility diagnosis. A1−A0 BM25 +6.0pp [2.2, 9.5]. All 80 queries: same picture.
 - BGE-M3 ran on CPU (the GPU was busy with the 13차 judge); first embedding pass started before the eval variants were finished, so 320 texts were embedded in a second pass.
+
+### 19:33–19:46 오류 — 13차 bf16 check loaded the wrong precision (run discarded)
+- `judge_v3.py bf16` built `Bf16Scorer()` without `load_4bit=False`, so it loaded nf4 weights with the bf16 device map: decoder layers 16–41 went to CPU with 4-bit quantization. Its outputs were wrong (T share .16 vs .86 for the same prompt and token count in the stored nf4 baseline; mean |diff| .097 over 160 cells). The row's own "quant" field said nf4, which is how it was caught.
+- Stopped at 160 passes (original only), file renamed runs/DISCARDED_judge_v3_bf16_nf4cpu_original.jsonl, not used anywhere. Fix: `Bf16Scorer(load_4bit=False)` plus `assert sc.quant == "bf16"` (same guard as quant_check.score). Rerun queued after the other GPU jobs (runs/gpu_queue2.sh).
+
+### 19:54 결과 — VACOS re-check of 13차 (16차)
+- Human-written jacket texts, fake-T shelf, fixed 13차 variants, nf4 × 8 rotations: facts-only vs original on 13 fitting queries +15.8pp (exact sign-flip p .029, 1/13 down > 5pp); fact-pick +13.6 (p .005); style_S2 −9.1 (p .035). Misfit (19): +6.7 / +8.0 / −4.3. Original fit share .336. Same direction and similar size as the synthetic judge set (+17.8 / +13.4 / −14.8). x1609 dropped (label mass < 0.9). MLflow exp_vacos_recheck. Non-commercial research data.
