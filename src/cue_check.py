@@ -225,6 +225,10 @@ def report():
                     & (keep if keep is not None else set(t["cue"])))
         if TAG == "cue2":  # 32차 rule (fixed 23:40 before any 32차 call): a pair counts for a model only if that
             cq = [q for q in cq if t["original"][q] >= 0.25]  # model picks original T >= .25 (something to lose)
+        if TAG == "cue2" and len(cq) < 5:
+            r_short = True
+        else:
+            r_short = False
         r = {"calls": len(rows), "unparsed_rate": round(sum(x["letter"] is None for x in rows) / len(rows), 4),
              "error_rate": round(sum(x["error"] is not None for x in rows) / len(rows), 4),
              "T_original_12": round(sum(t["original"][q] for q in all12) / max(1, len(all12)), 3),
@@ -242,7 +246,9 @@ def report():
                 "recovery_share": round(sum(t["cue"][q] - t["drop_answer"][q] for q in cq) / sum(gap), 3) if sum(gap) > 0 else None,
                 "per_pair": {q: {c: round(t[c][q], 3) for c in ("original", "drop_answer", "neutral", "cue")} for q in cq}}
             p = r["cue_pairs"]
-            if r["drop_answer_12"]["pp"] > -20:
+            if r_short:
+                verdict = f"uninterpretable (only {len(cq)} pairs with original T >= .25)"
+            elif r["drop_answer_12"]["pp"] > -20:
                 verdict = "uninterpretable (drop_answer did not replicate: > -20pp)"
             elif p["cue_minus_drop"]["pp"] >= 20 and p["cue_minus_drop"]["p"] < 0.05 and p["cue_minus_neutral"]["pp"] >= 10:
                 verdict = "connects (cue recovers selection)"
