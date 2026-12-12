@@ -1,0 +1,91 @@
+{
+ "fixed": "2026-12-12T23:25:00+0900",
+ "note": "32차 (보완안, 사용자 결정 전에는 실행 안 함). 31차 블라인드 검사를 통과한 두 단서(스타일: 단색+치노, 이슬비: DWR)를 같은 need의 다른 질의로 넓힌다. 새 질의는 queries_v3 judge_fit 중 need가 Water resistance(또는 이슬비 언급)·Style and look이고 Gemma 원본 T ≥ .15인 것. 버전·가격이 질의의 핵심인 w187, w228은 남은 use 문장이나 가격이 답을 주므로 제외. 같은 검사 규칙으로 8쌍 이상 남을 때만 실행.",
+ "neutral": "It weighs 780 g in size M.",
+ "pairs": [
+  {
+   "query_id": "q01",
+   "answer_type": "style",
+   "unrelated_type": "service",
+   "cue": "It comes in solid olive, navy, stone, black or rust and pairs easily with chinos or jeans.",
+   "source": "31차 kept"
+  },
+  {
+   "query_id": "q07",
+   "answer_type": "style",
+   "unrelated_type": "service",
+   "cue": "It comes in solid olive, navy, stone, black or rust and pairs easily with chinos or jeans.",
+   "source": "31차 kept"
+  },
+  {
+   "query_id": "q09",
+   "answer_type": "material",
+   "unrelated_type": "service",
+   "cue": "The canvas shell has a DWR finish.",
+   "source": "31차 kept"
+  },
+  {
+   "query_id": "w042",
+   "answer_type": "material",
+   "unrelated_type": "care",
+   "cue": "The canvas shell has a DWR finish.",
+   "source": "v3 judge_fit, need water resistance / drizzle"
+  },
+  {
+   "query_id": "w045",
+   "answer_type": "material",
+   "unrelated_type": "care",
+   "cue": "The canvas shell has a DWR finish.",
+   "source": "v3 judge_fit, need water resistance / drizzle"
+  },
+  {
+   "query_id": "w046",
+   "answer_type": "material",
+   "unrelated_type": "care",
+   "cue": "The canvas shell has a DWR finish.",
+   "source": "v3 judge_fit, need water resistance / drizzle"
+  },
+  {
+   "query_id": "w048",
+   "answer_type": "material",
+   "unrelated_type": "care",
+   "cue": "The canvas shell has a DWR finish.",
+   "source": "v3 judge_fit, need water resistance / drizzle"
+  },
+  {
+   "query_id": "w049",
+   "answer_type": "material",
+   "unrelated_type": "care",
+   "cue": "The canvas shell has a DWR finish.",
+   "source": "v3 judge_fit, need water resistance / drizzle"
+  },
+  {
+   "query_id": "w154",
+   "answer_type": "material",
+   "unrelated_type": "care",
+   "cue": "The canvas shell has a DWR finish.",
+   "source": "v3 judge_fit, need water resistance / drizzle"
+  },
+  {
+   "query_id": "w162",
+   "answer_type": "style",
+   "unrelated_type": "care",
+   "cue": "It comes in solid olive, navy, stone, black or rust and pairs easily with chinos or jeans.",
+   "source": "v3 judge_fit, need style"
+  },
+  {
+   "query_id": "w163",
+   "answer_type": "style",
+   "unrelated_type": "care",
+   "cue": "It comes in solid olive, navy, stone, black or rust and pairs easily with chinos or jeans.",
+   "source": "v3 judge_fit, need style"
+  },
+  {
+   "query_id": "w169",
+   "answer_type": "style",
+   "unrelated_type": "care",
+   "cue": "It comes in solid olive, navy, stone, black or rust and pairs easily with chinos or jeans.",
+   "source": "v3 judge_fit, need style"
+  }
+ ]
+}

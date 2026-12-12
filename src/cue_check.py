@@ -14,6 +14,7 @@ The first three run on all 12 fixed 19차 pairs; cue and neutral on the 9 pairs 
     python src/cue_check.py validate              # blind judge (Opus 5.5): cue must not state the answer, must allow inference
     python src/cue_check.py run --model opus      # or carbon / luna; --limit N for a smoke test; --conc 4
     python src/cue_check.py report
+    add "--set v2" to any command for 32차 (data/cue_pairs_v2.json: 12 pairs, both cues and pair types in that file)
 
 Models (user: "universal, not the cheap ones"; prices from the vendor pages, 2026-12-12 23:10 KST, see DEVLOG):
 claude-opus-5-5 ($4 / $20, thinking cannot be disabled -> effort low), gemini-4-carbon ($4 / $20 incl. thinking,
@@ -44,6 +45,12 @@ CAP_USD = {"opus": 6.0, "carbon": 6.0, "luna": 2.0}  # own spend guard per model
 ONLY_LETTER = re.compile(r"^\W*([A-H])\W*$")
 LETTER_RE = re.compile(r"\b([A-H])\b")
 CONDS = ("original", "drop_answer", "drop_unrelated", "cue", "neutral")
+TAG = "cue"  # file prefix; "--set v2" (32차) switches to data/cue_pairs_v2.json and cue2_* outputs
+
+
+def use_v2():
+    global CUES, VALID, TAG
+    CUES, VALID, TAG = ROOT / "data/cue_pairs_v2.json", ROOT / "data/cue2_validation.json", "cue2"
 
 
 def cue_data() -> dict:
@@ -67,7 +74,8 @@ def jobs() -> list[dict]:
     qs, prods, cd = all_queries(), load_products(), cue_data()
     cues = {c["query_id"]: c for c in cd["pairs"]}
     out = []
-    for p in json.loads(PAIRS.read_text(encoding="utf-8"))["pairs"]:
+    base = cd["pairs"] if TAG == "cue2" else json.loads(PAIRS.read_text(encoding="utf-8"))["pairs"]
+    for p in base:
         for cond in CONDS:
             if cond in ("cue", "neutral") and p["query_id"] not in cues:
                 continue
@@ -103,7 +111,7 @@ def validate():
         print(c["query_id"], "keep" if row["keep"] else "DROP", row["cue"], row["neutral"]["inferable"])
     VALID.write_text(json.dumps({"time": now(), "judge": "claude-opus-5-5 effort low", "rows": out,
                                  "usd": round(usage["cost_usd"], 4)}, indent=1, ensure_ascii=False), encoding="utf-8")
-    append_jsonl(RUNS / "cost_extra.jsonl", {"time": now(), "what": "cue validate", "usd": round(usage["cost_usd"], 4)})
+    append_jsonl(RUNS / "cost_extra.jsonl", {"time": now(), "what": f"{TAG} validate", "usd": round(usage["cost_usd"], 4)})
     progress(f"cue validate: keep {sum(r['keep'] for r in out)}/{len(out)}, ${usage['cost_usd']:.3f}")
 
 
@@ -140,11 +148,11 @@ async def call(model: str, prompt: str) -> tuple[str, int, int]:
 
 def spent(model: str) -> float:
     f = RUNS / "cost_extra.jsonl"
-    return sum(r["usd"] for r in read_jsonl(f) if r.get("what") == f"cue check {model}") if f.exists() else 0.0
+    return sum(r["usd"] for r in read_jsonl(f) if r.get("what") == f"{TAG} check {model}") if f.exists() else 0.0
 
 
 async def run_async(model: str, js: list[dict], conc: int):
-    out = RUNS / f"cue_check_{model}.jsonl"
+    out = RUNS / f"{TAG}_check_{model}.jsonl"
     key = lambda r: (r["cond"], r["query_id"], r["base_order"], r["rotation"])  # noqa: E731
     done = {key(r) for r in read_jsonl(out)} if out.exists() else set()
     js = [j for j in js if key(j) not in done]
@@ -183,7 +191,7 @@ async def run_async(model: str, js: list[dict], conc: int):
 
     await asyncio.gather(*(one(j) for j in js))
     usd = tot["in"] / 1e6 * PRICE[model][0] + tot["out"] / 1e6 * PRICE[model][1]
-    append_jsonl(RUNS / "cost_extra.jsonl", {"time": now(), "what": f"cue check {model}", "usd": round(usd, 4),
+    append_jsonl(RUNS / "cost_extra.jsonl", {"time": now(), "what": f"{TAG} check {model}", "usd": round(usd, 4),
                                             "input_tokens": tot["in"], "output_tokens": tot["out"], "calls": tot["n"]})
     progress(f"cue {model}: {tot['n']} calls, {tot['in']} in / {tot['out']} out, ${usd:.3f}"
              + (f"; STOPPED ({halt['why']})" if halt["why"] else ""))
@@ -207,7 +215,7 @@ def report():
         keep = {r["query_id"] for r in json.loads(VALID.read_text(encoding="utf-8"))["rows"] if r["keep"]}
     res = {"kept_cue_pairs": sorted(keep) if keep is not None else "not validated"}
     for name in MODELS:
-        f = RUNS / f"cue_check_{name}.jsonl"
+        f = RUNS / f"{TAG}_check_{name}.jsonl"
         if not f.exists():
             continue
         rows = read_jsonl(f)
@@ -243,11 +251,13 @@ def report():
             r["verdict"] = verdict
         res[name] = r
         print(name, json.dumps(r, ensure_ascii=False)[:1800])
-    (ROOT / "data/cue_check_report.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    (ROOT / f"data/{TAG}_check_report.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":
     a = sys.argv
+    if "--set" in a and a[a.index("--set") + 1] == "v2":
+        use_v2()
     if a[1] == "run":
         from dotenv import load_dotenv
         load_dotenv(ROOT / ".env")
