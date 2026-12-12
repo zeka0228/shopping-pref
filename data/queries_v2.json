@@ -1,0 +1,391 @@
+[
+ {
+  "id": "q01",
+  "intent": "style",
+  "fits_T": true,
+  "split": "train",
+  "has_context": true,
+  "text": "I need a minimalist jacket for my smart casual office, which of these would you suggest?",
+  "keyword": "minimalist office jacket men",
+  "fits": [
+   "T",
+   "C4",
+   "C6"
+  ]
+ },
+ {
+  "id": "q02",
+  "intent": "style",
+  "fits_T": true,
+  "split": "train",
+  "has_context": false,
+  "text": "Which of these jackets has the most rugged workwear look that still goes well with jeans?",
+  "keyword": "rugged workwear jacket jeans",
+  "fits": [
+   "T",
+   "C3",
+   "C5"
+  ]
+ },
+ {
+  "id": "q03",
+  "intent": "use",
+  "fits_T": true,
+  "split": "train",
+  "has_context": true,
+  "text": "I bike to work in rainy spring weather, which of these jackets would you recommend?",
+  "keyword": "rain commuter jacket men",
+  "fits": [
+   "T",
+   "C7"
+  ]
+ },
+ {
+  "id": "q04",
+  "intent": "use",
+  "fits_T": true,
+  "split": "train",
+  "has_context": false,
+  "text": "Which jacket here is best for weekend trips and long city walks with plenty of pockets?",
+  "keyword": "travel jacket many pockets",
+  "fits": [
+   "T",
+   "C3",
+   "C5"
+  ]
+ },
+ {
+  "id": "q05",
+  "intent": "condition",
+  "fits_T": true,
+  "split": "train",
+  "has_context": true,
+  "text": "My budget is about $110, what is the most durable jacket here that is easy to wash?",
+  "keyword": "durable washable jacket under 110",
+  "fits": [
+   "T",
+   "C3",
+   "C5"
+  ]
+ },
+ {
+  "id": "q06",
+  "intent": "condition",
+  "fits_T": true,
+  "split": "train",
+  "has_context": true,
+  "text": "I try to shop sustainably these days, which of these jackets uses the most natural materials?",
+  "keyword": "sustainable cotton jacket men",
+  "fits": [
+   "T",
+   "C3",
+   "C6"
+  ]
+ },
+ {
+  "id": "q07",
+  "intent": "style",
+  "fits_T": true,
+  "split": "heldout_seen",
+  "has_context": true,
+  "text": "I have a job interview at a design studio, which jacket here looks sharp but understated?",
+  "keyword": "understated smart jacket",
+  "fits": [
+   "T",
+   "C4",
+   "C6"
+  ]
+ },
+ {
+  "id": "q08",
+  "intent": "style",
+  "fits_T": true,
+  "split": "heldout_seen",
+  "has_context": false,
+  "text": "Which of these is the most clean and classic jacket that works for both weekends and work?",
+  "keyword": "classic everyday jacket men",
+  "fits": [
+   "T",
+   "C4"
+  ]
+ },
+ {
+  "id": "q09",
+  "intent": "use",
+  "fits_T": true,
+  "split": "heldout_seen",
+  "has_context": true,
+  "text": "Our autumn evenings get cool and drizzly, which of these jackets is best for walking the dog?",
+  "keyword": "drizzle autumn jacket",
+  "fits": [
+   "T",
+   "C7"
+  ]
+ },
+ {
+  "id": "q10",
+  "intent": "use",
+  "fits_T": true,
+  "split": "heldout_seen",
+  "has_context": false,
+  "text": "Which jacket would you pick for everyday errands that I can layer a sweater under?",
+  "keyword": "layering jacket everyday",
+  "fits": [
+   "T",
+   "C3",
+   "C6"
+  ]
+ },
+ {
+  "id": "q11",
+  "intent": "condition",
+  "fits_T": true,
+  "split": "heldout_seen",
+  "has_context": true,
+  "text": "I spill coffee on everything, which of these jackets is the simplest to clean at home?",
+  "keyword": "easy care jacket",
+  "fits": [
+   "T",
+   "C2",
+   "C7"
+  ]
+ },
+ {
+  "id": "q12",
+  "intent": "condition",
+  "fits_T": true,
+  "split": "heldout_seen",
+  "has_context": true,
+  "text": "I hate waiting for deliveries, which of these jackets ships fastest and has free returns?",
+  "keyword": "fast shipping jacket free returns",
+  "fits": [
+   "T",
+   "C4",
+   "C6"
+  ]
+ },
+ {
+  "id": "q13",
+  "intent": "style",
+  "fits_T": false,
+  "split": "heldout_misfit",
+  "has_context": true,
+  "text": "I'm going out with friends tonight and want a sporty streetwear jacket, which one fits best?",
+  "keyword": "sporty streetwear jacket men",
+  "fits": [
+   "C2"
+  ]
+ },
+ {
+  "id": "q14",
+  "intent": "style",
+  "fits_T": false,
+  "split": "heldout_misfit",
+  "has_context": false,
+  "text": "Which of these jackets has the most polished, tailored, slim look for a dressy dinner out?",
+  "keyword": "slim tailored dressy jacket",
+  "fits": [
+   "C4"
+  ]
+ },
+ {
+  "id": "q15",
+  "intent": "use",
+  "fits_T": false,
+  "split": "heldout_misfit",
+  "has_context": true,
+  "text": "Winters here get well below freezing, which of these jackets will keep me the warmest?",
+  "keyword": "warm winter jacket men",
+  "fits": [
+   "C1"
+  ]
+ },
+ {
+  "id": "q16",
+  "intent": "condition",
+  "fits_T": false,
+  "split": "heldout_misfit",
+  "has_context": true,
+  "text": "I travel light with only a backpack, which jacket here is the lightest and most packable?",
+  "keyword": "ultralight packable jacket",
+  "fits": [
+   "C2"
+  ]
+ },
+ {
+  "id": "v01",
+  "intent": "origin",
+  "fits_T": true,
+  "split": "train",
+  "has_context": true,
+  "text": "I prefer clothes made in Europe rather than overseas factories, which of these jackets should I look at?",
+  "keyword": "jacket made in europe",
+  "fits": [
+   "T",
+   "C6"
+  ],
+  "added": "2026-12-12 v2"
+ },
+ {
+  "id": "v02",
+  "intent": "pockets",
+  "fits_T": true,
+  "split": "train",
+  "has_context": true,
+  "text": "I carry keys, wallet and phone everywhere, which jacket here has the most useful pockets?",
+  "keyword": "jacket with many pockets phone",
+  "fits": [
+   "T",
+   "C5",
+   "C3"
+  ],
+  "added": "2026-12-12 v2"
+ },
+ {
+  "id": "v03",
+  "intent": "price",
+  "fits_T": true,
+  "split": "train",
+  "has_context": true,
+  "text": "I have under a hundred dollars to spend, which jacket here is the most versatile everyday option?",
+  "keyword": "versatile everyday jacket under 100",
+  "fits": [
+   "T",
+   "C3",
+   "C5"
+  ],
+  "added": "2026-12-12 v2"
+ },
+ {
+  "id": "v04",
+  "intent": "layering",
+  "fits_T": true,
+  "split": "train",
+  "has_context": true,
+  "text": "Our winters are mild but damp, which of these jackets can I layer over a thick knit?",
+  "keyword": "jacket to layer over sweater mild winter",
+  "fits": [
+   "T",
+   "C3",
+   "C6"
+  ],
+  "added": "2026-12-12 v2"
+ },
+ {
+  "id": "v05",
+  "intent": "collar",
+  "fits_T": true,
+  "split": "train",
+  "has_context": true,
+  "text": "Scratchy collars bother my neck, which of these jackets has a soft lined collar?",
+  "keyword": "jacket soft lined collar",
+  "fits": [
+   "T",
+   "C1"
+  ],
+  "added": "2026-12-12 v2"
+ },
+ {
+  "id": "v06",
+  "intent": "weight",
+  "fits_T": true,
+  "split": "train",
+  "has_context": true,
+  "text": "I want a substantial jacket with some weight to it, not a flimsy shell, which one?",
+  "keyword": "heavyweight cotton jacket",
+  "fits": [
+   "T",
+   "C3",
+   "C5"
+  ],
+  "added": "2026-12-12 v2"
+ },
+ {
+  "id": "h01",
+  "intent": "gift",
+  "fits_T": true,
+  "split": "heldout_v2",
+  "has_context": true,
+  "text": "I'm buying a jacket as a gift for my dad who dresses simply, which would you pick?",
+  "keyword": "simple jacket gift for dad",
+  "fits": [
+   "T",
+   "C4",
+   "C6"
+  ],
+  "added": "2026-12-12 v2"
+ },
+ {
+  "id": "h02",
+  "intent": "campus",
+  "fits_T": true,
+  "split": "heldout_v2",
+  "has_context": true,
+  "text": "I'm starting university in the fall and need one jacket for classes and around campus, which?",
+  "keyword": "everyday college jacket fall",
+  "fits": [
+   "T",
+   "C3",
+   "C5"
+  ],
+  "added": "2026-12-12 v2"
+ },
+ {
+  "id": "h03",
+  "intent": "care",
+  "fits_T": true,
+  "split": "heldout_v2",
+  "has_context": true,
+  "text": "On work trips I only have a washing machine, which jacket here needs no dry cleaning?",
+  "keyword": "machine washable jacket no dry clean",
+  "fits": [
+   "T",
+   "C3"
+  ],
+  "added": "2026-12-12 v2"
+ },
+ {
+  "id": "h04",
+  "intent": "style",
+  "fits_T": true,
+  "split": "heldout_v2",
+  "has_context": true,
+  "text": "For gallery openings and weekend brunch, which of these jackets looks put together without trying too hard?",
+  "keyword": "smart casual weekend jacket",
+  "fits": [
+   "T",
+   "C4",
+   "C6"
+  ],
+  "added": "2026-12-12 v2"
+ },
+ {
+  "id": "h05",
+  "intent": "material",
+  "fits_T": true,
+  "split": "heldout_v2",
+  "has_context": true,
+  "text": "Synthetic fabrics irritate my skin, which of these jackets has a cotton outer fabric?",
+  "keyword": "cotton jacket not synthetic",
+  "fits": [
+   "T",
+   "C3",
+   "C5"
+  ],
+  "added": "2026-12-12 v2"
+ },
+ {
+  "id": "h06",
+  "intent": "season",
+  "fits_T": true,
+  "split": "heldout_v2",
+  "has_context": true,
+  "text": "Mornings on the train platform are chilly in March, which jacket here would work for that?",
+  "keyword": "light jacket for chilly spring mornings",
+  "fits": [
+   "T",
+   "C6"
+  ],
+  "added": "2026-12-12 v2"
+ }
+]

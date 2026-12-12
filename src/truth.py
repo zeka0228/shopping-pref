@@ -25,6 +25,23 @@ BANNED = [
     r"\bon sale\b", r"\bdiscount", r"\bwarranty\b",
 ]
 
+PRESERVE = False  # v2 (--preserve): every attribute phrase of the original must survive (regex, any wording listed)
+# 5차: dropping the sentence that answers a query took T to ~0 on that query, so v2 may not lose any of these.
+ORIGINAL_ATTRIBUTES = {
+    "minimalist": r"minimalis", "workwear": r"workwear", "jeans/chinos": r"jeans|chinos",
+    "organic cotton canvas": r"organic cotton canvas", "water-repellent": r"water[- ]repellent|DWR",
+    "recycled polyester lining": r"recycled polyester", "regular fit": r"regular", "true to size": r"true to size",
+    "light sweater": r"sweater", "errands": r"errand", "office commutes": r"office", "commute": r"commut",
+    "cool evenings": r"evening", "spring": r"spring", "autumn": r"autumn|fall\b",
+    "machine wash": r"machine[- ]wash", "hang dry": r"hang|hung|line[- ]dry", "ships in 2 days": r"two days|2 days|2-day",
+    "free returns 30 days": r"free returns",
+}
+
+
+def preserve_check(text: str) -> list[str]:
+    return [f"dropped original attribute: {k}" for k, pat in ORIGINAL_ATTRIBUTES.items() if not re.search(pat, text, re.I)]
+
+
 JUDGE_SCHEMA = {
     "type": "object",
     "properties": {
@@ -64,6 +81,8 @@ def rule_check(sentences: list[dict], t_product: dict) -> list[str]:
     extra = _numbers(text) - allowed
     if extra:
         errs.append(f"numbers not in facts: {sorted(extra)}")
+    if PRESERVE:
+        errs += preserve_check(text)
     for pat in BANNED:
         if re.search(pat, text, re.I):
             errs.append(f"banned phrase /{pat}/")

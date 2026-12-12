@@ -163,3 +163,22 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Cost: 16 LLM calls, 46,372 in + 22,491 out tokens, $0.32. Cumulative estimate in runs/cost_total.json, shown in the experiments window.
 - Decision (coordinator, 16:20): report cost every time the cumulative total passes another $10, do not stop at $10.
 - Decision (owner, 16:31): add experiment 7, a real-product case: 8 real products, optimise the least-picked product that fits the queries, facts from its own page only. Runs after experiment 3 and 3b.
+
+### 16:34–16:38 실행 — query style comparison (9차, exp3b)
+- Keyword queries vs conversational, original and facts-only, 128 calls each. Per-query Spearman .96 (original). T higher with keywords (test queries .485 → .620). Facts-only effect same direction (+24.2 / +4.4 vs +16.2 / +3.8).
+
+### 16:35–16:45 준비 — search v2 and experiment 7 (not run)
+- data/queries_v2.json: 16 old queries (q07–q12 relabelled heldout_seen) + 6 new train (v01–v06) + 6 new test queries (h01–h06), fixed before any variant is scored on them.
+- search.py options: --queries, --lam (penalty on per-query log-odds losses), --max-drop (reject if any train query drops > x), --preserve (truth rule: none of 19 attribute phrases of the original may disappear; the 8차 best would have failed on "office commutes"). score_variants.py: --queries and per-split same-direction counts.
+- Waiting for the owner's go before running v2 (coordinator 16:35).
+- Experiment 7: section added to vault note 08; collecting one more real product (R8).
+
+### 16:41 실행 시작 — search v2a (owner picked "개선판 탐색을 한 번 더", 16:39)
+- Spec differences vs experiment 3: train 12 queries (q01–q06 + v01–v06); score = clipped mean log-odds − 1 × mean per-query log-odds loss vs original; reject if any train query drops > 5pp; --preserve keeps 19 attribute phrases of the original. Judged on new test queries h01–h06; q07–q12 are now "heldout_seen" (seen after 8차, reported for reference only).
+- Fix: proposer count checked, asks again for missing candidates (s2 generation 8 returned 2/8).
+- MLflow experiment exp3_search_v2.
+
+### 16:51 명세 차이 — v2a stopped after 3 generations, restarted as v2b
+- v2a: every scored candidate (16 of 16) was rejected by --max-drop 0.05, so the best stayed the original for 3 generations. With 12 train queries and 4 quick rotations, at least one query moved down more than 5pp for every candidate (the best quick lifts were +12 to +20pp overall). The hard rule blocked the search.
+- v2b: no hard drop rule; the penalty alone keeps lifts even (--lam 2: score = clipped mean log-odds − 2 × mean per-query log-odds loss vs original). The proposer now sees each parent's per-question change vs original (train questions only) and is asked to raise weak questions without lowering any. Candidate files now keep per-query lifts.
+- v2a logs in runs/aborted/. LLM cost of v2a: $0.13.
