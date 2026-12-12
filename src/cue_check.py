@@ -223,6 +223,8 @@ def report():
         all12 = sorted(set(t["original"]) & set(t["drop_answer"]) & set(t["drop_unrelated"]))
         cq = sorted(set(t["cue"]) & set(t["neutral"]) & set(t["drop_answer"]) & set(t["original"])
                     & (keep if keep is not None else set(t["cue"])))
+        if TAG == "cue2":  # 32차 rule (fixed 23:40 before any 32차 call): a pair counts for a model only if that
+            cq = [q for q in cq if t["original"][q] >= 0.25]  # model picks original T >= .25 (something to lose)
         r = {"calls": len(rows), "unparsed_rate": round(sum(x["letter"] is None for x in rows) / len(rows), 4),
              "error_rate": round(sum(x["error"] is not None for x in rows) / len(rows), 4),
              "T_original_12": round(sum(t["original"][q] for q in all12) / max(1, len(all12)), 3),
