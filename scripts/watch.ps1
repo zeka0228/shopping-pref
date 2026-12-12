@@ -1,4 +1,4 @@
-# Experiment window: shows what is running and the newest results, refreshing every 3 s.
+﻿# Experiment window: shows what is running and the newest results, refreshing every 3 s.
 # Run:  powershell -NoExit -ExecutionPolicy Bypass -File scripts\watch.ps1
 $root = Split-Path -Parent $PSScriptRoot
 $runs = Join-Path $root "runs"
@@ -23,6 +23,14 @@ while ($true) {
     if (Test-Path $log) {
         Write-Host "`nprogress.log (last 15 lines):" -ForegroundColor Yellow
         Get-Content $log -Tail 15 | ForEach-Object { "  $_" }
+    }
+    $chk = Join-Path $runs "checks.log"
+    if (Test-Path $chk) {
+        Write-Host "`nRun checks (scripts/check_runs.py, last 8):" -ForegroundColor Yellow
+        Get-Content $chk -Tail 8 | ForEach-Object {
+            $c = if ($_ -match '\[(경고|오류)\]') { "Red" } elseif ($_ -match '\[(이슈|위험)\]') { "Magenta" } elseif ($_ -match '\[성과\]') { "Green" } else { "Gray" }
+            Write-Host "  $_" -ForegroundColor $c
+        }
     }
     Start-Sleep -Seconds 3
 }

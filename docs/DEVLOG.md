@@ -109,3 +109,9 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 
 ### 15:30 작업 — numbered experiment notes (owner: "중간 성과들도 모두 옵시디언에 n차 실험 기록")
 - Vault `프로젝트 플랜\실험 기록\`: `00 실험 기록 목차`, `1차`–`4차 실험 기록` (retroactive). The earlier note `실험 0 과 최종 기준선` now only links to 3차/4차.
+
+### 15:30 작업 — automatic run checks (owner: "mlflow 지속 확인하면서 발견되는 내용들 모두 기록하고 보고")
+- `scripts/check_runs.py`: registers new result files in MLflow (backfill), then flags label_mass < 0.9, call count ≠ 128, unknown query ids, runs measured on an older products file, train-vs-test overfit gap > 15pp, baseline outside 5–50%, and success-level lifts. Writes the `check` tag on each run and `runs/checks.log`; the experiments window shows the last lines in colour.
+- First check: 9 new runs (experiment 2 conditions so far), 1 finding: overfit signal on the common-tricks control (+30.4pp train vs −3.9pp test queries).
+- Note: the experiment-2 process started before `attribute.py` got auto-logging, so its runs reach MLflow through this check's backfill.
+- 오류: watcher `.ps1` with Korean text needs a UTF-8 BOM on Windows PowerShell 5.1; re-saved with BOM.
