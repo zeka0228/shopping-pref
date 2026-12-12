@@ -115,12 +115,15 @@ ATTR_SYSTEM = ("You read real shopper queries retrieved for a product and list t
                "those queries. Do not add attributes no query mentions. Merge synonyms. Order by frequency.")
 
 
-def questions(product: dict) -> dict:
-    """product: {name, page_text, fact_sheet}. Returns retrieved queries and the attribute list with weights."""
+def questions(product: dict, stage=None) -> dict:
+    """product: {name, page_text, fact_sheet}. Returns retrieved queries and the attribute list with weights.
+    stage(i): optional progress callback (0 = searching the query index, 1 = grouping queries into attributes)."""
     from llm import call_json, new_usage
+    stage and stage(0)
     allhits = INDEX.search(f"{product['name']}. {product['page_text']} {json.dumps(product.get('fact_sheet') or {}, ensure_ascii=False)}", 2 * K)
     # rank parity split: even ranks build the question list, odd ranks are kept apart for the shelf check (held out)
     hits, heldout = allhits[0::2], allhits[1::2]
+    stage and stage(1)
     shown = [{"id": h["id"], "text": h["text"][:400], "score": h["score"], "source": h.get("source", "")} for h in hits]
     usage = {"calls": 0, "cost_usd": 0.0}
     if MOCK:
@@ -277,8 +280,10 @@ JUDGE_SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "
     "required": ["verdicts"], "additionalProperties": False}
 
 
-def generate(product: dict, qs: dict, answers: list[dict]) -> dict:
+def generate(product: dict, qs: dict, answers: list[dict], stage=None) -> dict:
+    """stage(i): optional progress callback (0 = writing fact sentences, 1 = fact check)."""
     from llm import call_json, new_usage
+    stage and stage(0)
     usage = {"calls": 0, "cost_usd": 0.0}
     fs = _fact_sheet(product, answers)
     if MOCK:
@@ -289,6 +294,7 @@ def generate(product: dict, qs: dict, answers: list[dict]) -> dict:
         out = call_json(rule_prompt() + "\n" + DEMO_NOTE, json.dumps(user, ensure_ascii=False), DIAG_SCHEMA, usage, effort="medium")
     added = [a for a in out["added_sentences"] if a["sentence"].strip()]
     # fact judge: every added sentence must be fully supported by the fact sheet (independent call)
+    stage and stage(1)
     if added and not MOCK:
         j = call_json("A product fact sheet and new sentences for the product page. For each sentence decide whether the fact "
                       "sheet fully supports every claim in it (no inferred function, no superlative, no comparison, no "
