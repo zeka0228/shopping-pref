@@ -41,8 +41,8 @@ Order the candidates by attribute weight (or by query frequency if no weight is 
 STEP 2 - REPAIR (rules)
 R1  MUST  Add each missing fact that shoppers ask about as one short declarative sentence, one attribute per
           sentence, using only the FACT SHEET value. Confirmed on all four models measured: removing the answer
-          sentence makes the product vanish. Adding it raised selection on Gemma, Haiku and Gemini; not confirmed
-          on Qwen. [F3 high, F1]
+          sentence makes the product vanish (five models incl. GPT-6 luna). Adding facts raised selection on Gemma,
+          Haiku, Gemini and GPT; not confirmed on Qwen. [F3 high, F1]
 R2  MUST  Keep standard terms and spec notation exactly as in the FACT SHEET (e.g. "water-repellent", "600-fill
           down", "YKK two-way zipper", "100% merino wool"). Do not replace them with everyday paraphrases; if a gloss
           helps, add it in parentheses after the term. [F5 high]
@@ -151,7 +151,7 @@ SELF-CHECK BEFORE ANSWERING
 - R16(여러 모델로 확인하기)을 추가했다.
 
 **v0.3 (사용자 결정 22:32): 규칙을 Qwen 하나에 맞춰 좁히지 않는다**
-- **R1 (필수 유지):** 네 모델 공통으로 확인된 것은 답 문장을 빼면 선택이 사라진다는 것이다. 넣었을 때 오르는 것은 Gemma·Haiku·Gemini에서 확인했고, Qwen에서는 확인하지 못했다.
+- **R1 (필수 유지):** 네 모델 공통으로 확인된 것은 답 문장을 빼면 선택이 사라진다는 것이다. 넣었을 때 오르는 것은 Gemma·Haiku·Gemini·GPT에서 확인했고, Qwen에서는 확인하지 못했다. 답 문장 빼기는 다섯 모델 공통이다(GPT-6 luna 22:50 추가).
 - **R8 (필수에서 권고로):** '묻지 않는 사실'은 실제 질의 모음(RAG 색인)에서 거의 나오지 않는 사실로만 좁힌다. 수요가 조금이라도 있으면 넣는다.
   - 근거는 Qwen 한 모델, 한 진열대(20차)뿐이다.
   - 필수로 두면 질문 목록이 놓친 사실을 넣지 못한다. 그러면 Gemma·Haiku·Gemini에서 손해를 볼 수 있다(사용자 지적 22:30).

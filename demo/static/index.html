@@ -27,10 +27,20 @@
 
 <section class="card" id="s1">
   <h2><span class="num">1</span>상품 페이지</h2>
+  <div class="import">
+    <div class="row">
+      <input id="url" placeholder="상품 페이지 주소(https://…)를 넣거나 PDF를 고르세요">
+      <button class="ghost" id="fetch">링크 읽기</button>
+      <label class="file ghost">PDF 올리기<input type="file" id="pdf" accept="application/pdf"></label>
+    </div>
+    <p class="foot" id="import-note">페이지의 설명 글은 쓰인 그대로만 가져오고, 스펙 표·구조화 데이터는 사실표로 가져옵니다. 이미지 속 사실은 추후 구축 예정입니다.</p>
+  </div>
   <div class="row">
     <label class="grow">상품명<input id="name" placeholder="예: Harlow Field Jacket"></label>
   </div>
   <label>상세 설명(지금 손님과 AI가 읽는 글)<textarea id="page" rows="6" placeholder="상품 설명 글을 붙여 넣으세요"></textarea></label>
+  <details id="fs-box"><summary>사실표 (페이지의 스펙 표·구조화 데이터에서 찾은 것, 고칠 수 있음)</summary>
+    <textarea id="facts" rows="6" placeholder='{"material": "100% cotton"}'></textarea></details>
   <div class="row actions">
     <button class="ghost" id="load-sample">예시 상품 불러오기 (가짜 상품 T)</button>
     <select id="saved"><option value="">저장된 시연 다시 보기…</option></select>
