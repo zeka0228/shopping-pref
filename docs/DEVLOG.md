@@ -376,3 +376,10 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 
 ### 23:21 사전 등록 — 32차 (user chose "단서 보강 후 32차 추가" on the decision card)
 - Runs the 23:25 draft as is (`--set v2`, 12 pairs), with the 23:40 per-model rule (original T ≥ .25) and one more rule fixed now: if fewer than 5 pairs meet it for a model, that model is "uninterpretable". Gate: run only if ≥ 8 pairs pass the blind check. One run. Note: 32차 실험 기록.md.
+
+### 23:35 사전 등록 추가 — 32차 서비스 가설 (no 32차 result seen yet; user 23:32: "inference only needs to be shown unreliable")
+- The service claim is "state the fact; do not rely on the model to infer it". Fixed now so that it can fail:
+  - S1 explicit beats cue: pooled over usable (model, pair) units (original T ≥ .25), original − cue ≥ +10pp with sign-flip p < .05.
+  - S2 models disagree: one model "connects" and another "does not connect" under the 31차 rule.
+  - "Inference unreliable" = S1 or S2. "Inference stable" = every interpretable model has original − cue < 10pp and S1 fails → then the service's value for inferable facts is not shown, and the claim narrows to facts that are truly absent.
+  - Neither → inconclusive. Reported in data/cue2_check_report.json "service_hypothesis".

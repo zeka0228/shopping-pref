@@ -258,7 +258,27 @@ def report():
                 verdict = "inconclusive"
             r["verdict"] = verdict
         res[name] = r
+        if TAG == "cue2" and cq:
+            res.setdefault("_pooled_units", []).extend(
+                {"model": name, "q": q, "original_minus_cue": t["original"][q] - t["cue"][q]} for q in cq)
         print(name, json.dumps(r, ensure_ascii=False)[:1800])
+    if TAG == "cue2":  # 32차 service hypothesis, fixed 23:35 before any 32차 result was seen
+        units = res.pop("_pooled_units", [])
+        d = [u["original_minus_cue"] for u in units]
+        s1 = stat(d)
+        s1_ok = bool(d) and s1["pp"] >= 10 and s1["p"] < 0.05
+        v = {m: res[m].get("verdict", "") for m in MODELS if m in res}
+        s2_ok = any(x.startswith("connects") for x in v.values()) and any(x.startswith("does not") for x in v.values())
+        per_model_gap = {m: res[m]["cue_pairs"]["original_minus_cue"]["pp"] for m in MODELS
+                         if m in res and "cue_pairs" in res[m] and not res[m].get("verdict", "").startswith("uninterpretable")}
+        stable = bool(per_model_gap) and all(g < 10 for g in per_model_gap.values()) and not s1_ok
+        res["service_hypothesis"] = {
+            "S1_explicit_beats_cue_pooled": {**s1, "units": len(d), "met": s1_ok},
+            "S2_models_disagree": {"verdicts": v, "met": s2_ok},
+            "inference_unreliable": s1_ok or s2_ok,
+            "inference_stable": stable,
+            "per_model_original_minus_cue_pp": per_model_gap}
+        print("service", json.dumps(res["service_hypothesis"], ensure_ascii=False))
     (ROOT / f"data/{TAG}_check_report.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
