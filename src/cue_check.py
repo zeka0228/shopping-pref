@@ -40,7 +40,7 @@ CUES = ROOT / "data/cue_pairs.json"
 VALID = ROOT / "data/cue_validation.json"
 MODELS = {"opus": "claude-opus-5-5", "carbon": "gemini-4-carbon", "astra": "gpt-6.2-astra"}
 PRICE = {"opus": (4.0, 20.0), "carbon": (4.0, 20.0), "astra": (8.0, 40.0)}  # USD per 1M input / output tokens
-CAP_USD = {"opus": 6.0, "carbon": 6.0, "astra": 8.0}  # own spend guard per model
+CAP_USD = {"opus": 6.0, "carbon": 6.0, "astra": 5.3}  # own spend guard per model (OpenAI is a $6 prepaid balance)
 ONLY_LETTER = re.compile(r"^\W*([A-H])\W*$")
 LETTER_RE = re.compile(r"\b([A-H])\b")
 CONDS = ("original", "drop_answer", "drop_unrelated", "cue", "neutral")
@@ -148,6 +148,8 @@ async def run_async(model: str, js: list[dict], conc: int):
     key = lambda r: (r["cond"], r["query_id"], r["base_order"], r["rotation"])  # noqa: E731
     done = {key(r) for r in read_jsonl(out)} if out.exists() else set()
     js = [j for j in js if key(j) not in done]
+    # primary conditions first, so a spend-guard stop loses only the 19차 replication cells (drop_unrelated)
+    js.sort(key=lambda j: (j["cond"] == "drop_unrelated", CONDS.index(j["cond"])))
     sem, tot, halt, base = asyncio.Semaphore(conc), {"in": 0, "out": 0, "n": 0}, {"why": None}, spent(model)
     usd_now = lambda: base + tot["in"] / 1e6 * PRICE[model][0] + tot["out"] / 1e6 * PRICE[model][1]  # noqa: E731
 
