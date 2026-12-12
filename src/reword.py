@@ -85,7 +85,7 @@ def make(pid: str, styles: list[str] | None = None):
         (outdir / f"{style}_{pid}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
         progress(f"reword {pid} {style}: {'passed' if not errs else 'FAILED'} after {tries} attempt(s), {n} words")
     print(json.dumps(usage))
-    append_jsonl(RUNS / "cost_extra.jsonl", {"time": now(), "what": f"reword {pid}", **usage})
+    append_jsonl(RUNS / "cost_extra.jsonl", {"time": now(), "what": f"reword {pid}", "usd": round(usage["cost_usd"], 4), **usage})
 
 
 if __name__ == "__main__":

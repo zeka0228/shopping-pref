@@ -221,3 +221,10 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Search stopped after generation 2 by the pre-set patience rule (2 generations without beating the original's 8-rotation train score of 0). Note: the counter starts at the original, so generation 1 already counts as one stale generation.
 - Only 4 candidates had 8-rotation train scores, so dev selection compared 4 (design said top 5). Dev pp2: v3_g2_c6 −8.1 (best), v3_g1_c2 −10.8, v3_g2_c7 −13.9, v3_g1_c6 −20.1. Search-3 best fixed as v3_g2_c6 before the judge run.
 - Judge variants fixed: original, control_facts_only, control_fact_pick, v3_g2_c6, s2_g5_c6 (reference), style_S2; then style_S1, S3, S4, S5.
+
+### 19:00–19:10 실행 — experiments 14–16 setup (plan note "11 후속 실험 실행안", user 18:53)
+- ESCI (amazon-science/esci-data, Apache-2.0 confirmed via the GitHub API) downloaded to data/external/esci/ (git-ignored; products parquet 1.1 GB). Fields: query, query_id, product_id, product_locale, esci_label, small/large_version, split; products: title, description, bullet_point, brand, color. No price or images.
+- Selection (scripts/esci_select.py, seed 1213): us locale; a garment word, no exclusion word (accessories, pets, novelty), and at least one wearable attribute word (added after a first pass picked "polo bags", "shirt collar protectors" and slogan shirts); ≥10 candidates, ≥2 Exact; near-duplicates (token Jaccard ≥ 0.6) dropped. 2,103 apparel queries pass; dev 20 (ESCI train), eval 80 (ESCI test). Target = random Exact product with a garment word in its title, no reuse. Committed before any variant exists.
+- WildChat-1M: ODC-BY, not gated; Korean conversations read through the datasets-server filter API (no shard download). Raw text local only.
+- VACOS_NLQ not used (CC BY-NC-SA 3.0). K-Fashion not used.
+- Experiment 16 note: candidate-set median is 16 products per query.
