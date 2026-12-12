@@ -356,3 +356,14 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Issue: the demo-only "answer as the seller" said "yes" to the insulation question while quoting the material line (T's sheet says nothing about insulation). generate did not turn it into a sentence (insulation stayed in the remaining checklist), but the screen showed a wrong "yes". Fixed the auto-answer prompt (yes only when the sheet states exactly that property); not re-run yet. Also seen: remaining_checklist can hold an attribute that was not in the first checklist ("Comfort"); left as is (not shown on screen).
 - Demo spend so far ~$0.19 (runs/cost_extra.jsonl lines "demo …").
 - Production architecture diagram for the talk: docs/figs/service_architecture.png/.svg.
+
+### 23:10 31차 (cue check, other thread's code, branch 12_12_cue_check @097b654) — validate, smoke, main run
+- Read the code before running: only model API calls go out, no key printed or logged, retries finite (first try + 5), per-model spend guard (Opus $6, Carbon $6, luna $2). gpt-6.2-astra never called (user 23:01: use gpt-6-luna).
+- validate (Opus 5.5 blind judge, $0.067): keep 3/9 cue pairs (q01, q07, q09). Dropped q08, q06, q10, w092, w273 (inferable 2) and w094 (cue states the answer). Note: with 3 pairs the exact sign-flip p cannot go below .25, so the pre-registered "connects" verdict (p < .05) is unreachable; "does not connect" (< +10pp) or "inconclusive" remain possible. Flagged to the coordinator; ran as registered (no re-design by me).
+- Smoke (3 calls each): model ids valid; raw answers one letter (Opus once wrote **F**, parsed). Per call: Opus ~$0.010, Carbon ~$0.005, luna ~$0.0001 → main run (432 cells each) ≈ Opus $4.3, Carbon $2.0, luna $0.06.
+
+### 23:20 결과·정리 — Qwen on R8, figures, findings final, README; a bug of mine
+- Qwen R8 real shelf (exploratory): rules v0.1 fit −2.4pp (p .53), RAG v0.2 −1.0pp (p .70); Gemma +1.6 / +1.2. The −13pp Qwen drop on fake T does not show on this shelf. 20차 note.
+- User decision 23:06: the image-facts demo is not built tonight (09 note).
+- scripts/figures.py → figures/ (5 talk figures, copied to the vault 그림/). README gets a results section; FINDINGS gets the five-model table.
+- Bug (mine): `check_notes.py --fix` wrote with Python text mode on Windows, so files that already had CRLF got "\r\r\n" — every line break doubled. Hit 15차 (repaired byte-wise) and docs/FINDINGS.md (committed in PR #23/#26 with doubled blank lines; collapsed now and diffed against the pre-fix version — only intended edits differ). `--fix` now writes bytes and keeps the file's own line ends.

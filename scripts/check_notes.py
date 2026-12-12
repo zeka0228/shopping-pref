@@ -54,7 +54,7 @@ def check(p: Path, fix: bool):
             header = None
         prev = t
     if fix and probs:
-        p.write_text("\n".join(out), encoding="utf-8")
+        p.write_bytes("\n".join(out).encode("utf-8"))  # keep the file's own line ends (no text-mode CRLF doubling)
     return probs
 
 
