@@ -100,3 +100,45 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 
 ### 15:3x 오류 — GitHub CLI not logged in
 - `gh auth status`: not logged in, so the private repository cannot be created from here yet. Waiting for the owner to run `gh auth login` once.
+
+### 15:28 작업 — GitHub
+- `gh auth status`: zeka0228 (owner logged in). Created private repo https://github.com/zeka0228/shopping-pref.
+- Before push: no `.env`, model files, `mlflow.db`, `mlartifacts/`, `runs/` or `data/realistic/raw/` tracked; history scanned for API-key/token patterns (none).
+- Local history rewritten to drop the `Co-Authored-By` trailer from the 2 existing commits (not yet pushed then). Author zeka0228 / jhim0228@gmail.com.
+- Branches: `main` and `develop` = initial work (0d4e2b0); work branch `12_12_develop` → PR #1 → merged into develop.
+
+### 15:30 작업 — numbered experiment notes (owner: "중간 성과들도 모두 옵시디언에 n차 실험 기록")
+- Vault `프로젝트 플랜\실험 기록\`: `00 실험 기록 목차`, `1차`–`4차 실험 기록` (retroactive). The earlier note `실험 0 과 최종 기준선` now only links to 3차/4차.
+
+### 15:30 작업 — automatic run checks (owner: "mlflow 지속 확인하면서 발견되는 내용들 모두 기록하고 보고")
+- `scripts/check_runs.py`: registers new result files in MLflow (backfill), then flags label_mass < 0.9, call count ≠ 128, unknown query ids, runs measured on an older products file, train-vs-test overfit gap > 15pp, baseline outside 5–50%, and success-level lifts. Writes the `check` tag on each run and `runs/checks.log`; the experiments window shows the last lines in colour.
+- First check: 9 new runs (experiment 2 conditions so far), 1 finding: overfit signal on the common-tricks control (+30.4pp train vs −3.9pp test queries).
+- Note: the experiment-2 process started before `attribute.py` got auto-logging, so its runs reach MLflow through this check's backfill.
+- 오류: watcher `.ps1` with Korean text needs a UTF-8 BOM on Windows PowerShell 5.1; re-saved with BOM.
+
+### 15:33 결정 — competitors frozen at round 4
+- No further wording adjustment for the 6 saturated queries (q01, q10, q12 ≥ 90%; q02, q03 0%; q11 4%). More tuning would fit the data to Gemma only.
+- Revisit only if the cloud or Nano baseline lands far outside 5–50%.
+
+### 15:38 오류 — Korean text garbled in the PowerShell windows
+- Cause: Windows PowerShell 5.1 reads BOM-less files with the system code page (CP949) and the console was not in UTF-8. `runs/checks.log` and `runs/progress.log` are UTF-8, so the watcher showed mojibake. The files themselves were fine (all decode as UTF-8; `final_original.jsonl` 128 valid rows).
+- Fix: `watch.ps1`, `mlflow_ui.ps1` and a new `nano_server.ps1` start with `chcp 65001`, `[Console]::OutputEncoding = UTF8`, `$OutputEncoding = UTF8`; Python gets `PYTHONIOENCODING=utf-8`, `PYTHONUTF8=1`; `Get-Content -Encoding UTF8`; scripts saved as UTF-8 with BOM. Restarted the experiments window only (MLflow UI and Nano server left running).
+
+### 15:38 결정 — realistic set: replace R1 and R7
+- R1 (Buck Mason, $248, no rating) and R7 (J.Crew Factory, $149, 24-word copy) are outside the brief; replacing both with in-range products. R2 stays (list $118 in range) and keeps its sale price $59.
+- Fake names R1 Harlowe → Kesterby (too close to T "Harlow") and R2 Brennick → Moranville (C1's name) were renamed; fetch times corrected from UTC-labelled-as-KST to real KST.
+- Copy-derived files (`data/realistic/products.json`, `products_with_T.json`, `raw/`) are git-ignored; only `meta.json` and `SOURCES.md` are committed.
+
+### 15:46 결정 — image analysis deferred
+- Owner decided (15:45) to hold image analysis; listed in vault note `09 추후 계획`. The experiment uses text, price, rating and review count only.
+
+### 15:18–15:40 실행 — experiment 2 (sentence ablation)
+- 24 conditions × 128 = 3,072 calls (T: drop 6 + neutral 6; C3, C4: drop 6). `runs/attr_*.jsonl`, `figs/tables/attribution_*.csv`, `figs/fig2_attribution.png`. Vault: 5차 실험 기록.
+- One sentence answering the query's need decides the pick (e.g. T service sentence removed: q12 .938 → .002). Drop ≈ neutral replacement, so content not length.
+- 명세 차이: neutral replacement only for T; competitors C3 and C4 chosen (most fitting queries, different styles).
+
+### 15:39–15:47 실행 — realistic set baseline (exp3c)
+- Original + 4 controls on T + R1–R7, 128 calls each. T .464 train / .732 test queries / .135 misfit. Facts-only −1.4pp, common tricks +24.1pp train / +2.6pp test. Vault: 6차 실험 기록 (includes the AI-facing page observation from the replaced Buck Mason item).
+
+### 15:48 오류 — check rule misread competitor ablations
+- `check_runs.py` marked competitor sentence removals as T "성과" (removing C4's style sentence raised T +8.1pp on test queries). That is a side effect, not a T variant. Fixed: T-lift rules skip competitor ablations; re-checks only log changed findings.

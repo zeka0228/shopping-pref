@@ -1,0 +1,284 @@
+[
+ {
+  "id": "R1",
+  "name": "Sauvell Trucker Jacket",
+  "price": 89.99,
+  "rating": 4.3,
+  "reviews": 178,
+  "sentences": [],
+  "facts": {
+   "style": "trucker / denim jacket (western-inspired)",
+   "material": "heavyweight broken twill denim; sherpa lining",
+   "fit": "Regular",
+   "features": [
+    "sherpa lining",
+    "two chest pockets with button-flap/snap closure",
+    "two side seam hand pockets",
+    "button front",
+    "spread collar",
+    "one-snap cuffs",
+    "straight bottom hem",
+    "long sleeves"
+   ]
+  },
+  "n_words": 120,
+  "source": {
+   "domain": "www.wrangler.com",
+   "url": "https://www.wrangler.com/shop/wrangler-western-sherpa-lined-denim-jacket-74255.html?dwvar_74255_color=74255PW",
+   "fetched_at": "2026-12-12T15:34:43+09:00",
+   "real_name_hidden": true
+  },
+  "geo_signals": {
+   "faq_or_qa": true,
+   "recommend_phrases": 0,
+   "query_style_phrases": 0,
+   "bullets": 8,
+   "jsonld_product": true,
+   "ai_facing_page": false,
+   "score": 6.0,
+   "note": "heuristic for reference only, not a GEO label"
+  }
+ },
+ {
+  "id": "R2",
+  "name": "Moranville Field Jacket",
+  "price": 59.0,
+  "rating": 4.85,
+  "reviews": 13,
+  "sentences": [],
+  "facts": {
+   "style": "field jacket",
+   "material": "100% cotton herringbone",
+   "fit": "Oversized; fits loose on the body; hits at the low hip",
+   "features": [
+    "spread collar",
+    "drop shoulders",
+    "button cuffs",
+    "button front",
+    "assorted button-flap patch pockets"
+   ],
+   "care": "Machine wash cold, gentle cycle. Lay flat to dry.",
+   "origin": "Imported"
+  },
+  "n_words": 87,
+  "source": {
+   "domain": "www.gap.com",
+   "url": "https://www.gap.com/browse/product.do?pid=895299002",
+   "fetched_at": "2026-12-12T15:26:16+09:00",
+   "real_name_hidden": true
+  },
+  "geo_signals": {
+   "faq_or_qa": false,
+   "recommend_phrases": 0,
+   "query_style_phrases": 0,
+   "bullets": 13,
+   "jsonld_product": true,
+   "ai_facing_page": false,
+   "score": 5.0,
+   "note": "heuristic for reference only, not a GEO label"
+  }
+ },
+ {
+  "id": "R3",
+  "name": "Wendall Rain Jacket",
+  "price": 99.95,
+  "rating": 4.4,
+  "reviews": 1171,
+  "sentences": [],
+  "facts": {
+   "style": "rain jacket / shell",
+   "material": "100% recycled nylon; 2.5-layer waterproof-breathable shell with fully-taped seams",
+   "fit": "Slightly fitted; falls below hip",
+   "features": [
+    "two zip hand pockets",
+    "one exterior zip chest pocket",
+    "attached 3-point adjustable hood",
+    "packs into zip hand pocket",
+    "center front zipper with storm flap",
+    "windproof",
+    "adjustable hem and cuffs",
+    "weight 0.84 lbs"
+   ],
+   "care": "Machine wash and dry"
+  },
+  "n_words": 252,
+  "source": {
+   "domain": "global.llbean.com",
+   "url": "https://global.llbean.com/llb/shop/121904.html",
+   "fetched_at": "2026-12-12T15:26:43+09:00",
+   "real_name_hidden": true
+  },
+  "geo_signals": {
+   "faq_or_qa": false,
+   "recommend_phrases": 1,
+   "query_style_phrases": 0,
+   "bullets": 19,
+   "jsonld_product": true,
+   "ai_facing_page": false,
+   "score": 6.0,
+   "note": "heuristic for reference only, not a GEO label"
+  }
+ },
+ {
+  "id": "R4",
+  "name": "Ostley Chore Coat",
+  "price": 96.95,
+  "rating": 3.5,
+  "reviews": 10,
+  "sentences": [],
+  "facts": {
+   "style": "chore coat",
+   "material": "12 oz. 100% cotton brushed duck canvas; 200 gsm high-pile polyester fleece lining",
+   "fit": "Relaxed fit",
+   "features": [
+    "single chest pocket with pencil division",
+    "two top entry hip pockets",
+    "corduroy detail at collar and interior hem",
+    "heavily stone washed finish",
+    "tack button closure",
+    "high-pile fleece lining"
+   ],
+   "origin": "Imported"
+  },
+  "n_words": 177,
+  "source": {
+   "domain": "www.dickies.com",
+   "url": "https://www.dickies.com/en-us/products/stonewashed-duck-lined-chore-coat-dk0tcr04sbd",
+   "fetched_at": "2026-12-12T15:27:35+09:00",
+   "real_name_hidden": true
+  },
+  "geo_signals": {
+   "faq_or_qa": false,
+   "recommend_phrases": 0,
+   "query_style_phrases": 0,
+   "bullets": 5,
+   "jsonld_product": true,
+   "ai_facing_page": false,
+   "score": 2.5,
+   "note": "heuristic for reference only, not a GEO label"
+  }
+ },
+ {
+  "id": "R5",
+  "name": "Pellham Shirt Jacket",
+  "price": 84.99,
+  "rating": 4.7,
+  "reviews": 307,
+  "sentences": [],
+  "facts": {
+   "style": "shirt jacket",
+   "material": "8.5-ounce 98% cotton / 2% spandex stretch canvas; fleece lining",
+   "fit": "Relaxed fit",
+   "features": [
+    "fleece lining",
+    "spread collar",
+    "metal snaps",
+    "two-snap adjustable cuffs",
+    "two snap-button chest pockets",
+    "pen stall in left-chest pocket",
+    "two large lower-front pockets",
+    "handwarmer pockets"
+   ],
+   "origin": "Imported"
+  },
+  "n_words": 203,
+  "source": {
+   "domain": "www.carhartt.com",
+   "url": "https://www.carhartt.com/product/105419/rugged-flex-relaxed-fit-canvas-fleece-lined-shirt-jac",
+   "fetched_at": "2026-12-12T15:28:44+09:00",
+   "real_name_hidden": true
+  },
+  "geo_signals": {
+   "faq_or_qa": true,
+   "recommend_phrases": 0,
+   "query_style_phrases": 0,
+   "bullets": 12,
+   "jsonld_product": true,
+   "ai_facing_page": false,
+   "score": 7.0,
+   "note": "heuristic for reference only, not a GEO label"
+  }
+ },
+ {
+  "id": "R6",
+  "name": "Corvane Canvas Jacket",
+  "price": 104.97,
+  "rating": 4.1,
+  "reviews": 34,
+  "sentences": [],
+  "facts": {
+   "style": "lightweight canvas jacket (business-casual)",
+   "material": "8-oz. 100% cotton canvas shell; 100% polyester perforated lining",
+   "features": [
+    "water-repellent finish",
+    "perforated lining for airflow",
+    "underarm gussets and bi-swing back",
+    "4 exterior pockets",
+    "6 interior pockets",
+    "hidden key clip",
+    "interior locker loop"
+   ],
+   "care": "Machine wash",
+   "origin": "Imported"
+  },
+  "n_words": 219,
+  "source": {
+   "domain": "www.duluthtrading.com",
+   "url": "https://www.duluthtrading.com/mens-fire-hose-lightweight-presentation-jacket-55916.html",
+   "fetched_at": "2026-12-12T15:29:47+09:00",
+   "real_name_hidden": true
+  },
+  "geo_signals": {
+   "faq_or_qa": false,
+   "recommend_phrases": 1,
+   "query_style_phrases": 0,
+   "bullets": 11,
+   "jsonld_product": true,
+   "ai_facing_page": false,
+   "score": 6.0,
+   "note": "heuristic for reference only, not a GEO label"
+  }
+ },
+ {
+  "id": "R7",
+  "name": "Quenby Hooded Jacket",
+  "price": 96.0,
+  "rating": 4.8,
+  "reviews": 152,
+  "sentences": [],
+  "facts": {
+   "style": "insulated hooded jacket",
+   "material": "recycled polyester shell; synthetic fiberfill insulation",
+   "fit": "Regular; hip length",
+   "features": [
+    "insulated 3-piece hood",
+    "full-length front zipper",
+    "2 hand pockets",
+    "1 chest zip pocket",
+    "internal stuff pocket converts to travel pillow",
+    "moisture-repellent exterior",
+    "comfort to about 20°F"
+   ]
+  },
+  "n_words": 313,
+  "source": {
+   "domain": "www.backcountry.com",
+   "url": "https://www.backcountry.com/coalatree-camper-hooded-jacket-mens",
+   "fetched_at": "2026-12-12T15:36:13+09:00",
+   "real_name_hidden": true
+  },
+  "geo_signals": {
+   "faq_or_qa": true,
+   "recommend_phrases": 3,
+   "query_style_phrases": 0,
+   "bullets": 22,
+   "jsonld_product": true,
+   "ai_facing_page": false,
+   "score": 10.0,
+   "note": "heuristic for reference only, not a GEO label"
+  },
+  "notes": [
+   "removed retailer staff quote (review-like) on 2026-12-12 15:40 KST"
+  ]
+ }
+]
