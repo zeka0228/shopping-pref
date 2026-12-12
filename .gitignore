@@ -8,3 +8,5 @@ mlflow.db
 mlartifacts/
 mlruns/
 data/realistic/raw/
+data/realistic/products.json
+data/realistic/products_with_T.json
