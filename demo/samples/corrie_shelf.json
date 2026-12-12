@@ -1,0 +1,62 @@
+{
+ "note": "Demo-only shelf for the fictional Corrie spec sheet (demo/samples/corrie_spec_sheet.pdf). Seven fictional competing field jackets written by hand for the demo (no real brands). Each page states its facts plainly; on the facts shoppers ask about each one is comparable to or slightly weaker than Corrie's spec sheet, never better, and none claims a hood or insulation (Corrie's sheet says nothing about a hood, no insulation). Price, rating and reviews are the same for all eight so only the text differs. Before the fix, Corrie's page text is a mood paragraph without these facts; after, it states them.",
+ "common": {"price": 129, "rating": 4.4, "reviews": 180},
+ "competitors": [
+  {"id": "D1", "name": "Merrow Waxed Field Jacket", "sentences": [
+   "The shell is 100% cotton waxed canvas with a water-resistant finish; it is not waterproof.",
+   "It is lined with cotton flannel and has no insulation.",
+   "It closes with a one-way metal zipper.",
+   "It has two hand pockets and one interior pocket.",
+   "Relaxed fit, hip length.",
+   "Available in olive and navy, sizes S to XL.",
+   "Sponge clean only; re-wax once a year."]},
+  {"id": "D2", "name": "Pellston Utility Jacket", "sentences": [
+   "The shell is a cotton-polyester canvas blend with a water-repellent coating; it is not waterproof.",
+   "It has a cotton lining and no insulation.",
+   "It closes with a two-way zipper.",
+   "It has two chest pockets and two hand pockets.",
+   "Regular fit, hip length.",
+   "It weighs 1.2 kg in size L.",
+   "Available in khaki only, sizes S to XL."]},
+  {"id": "D3", "name": "Haverly Waxed Cotton Jacket", "sentences": [
+   "Made from 100% cotton waxed canvas with a water-resistant wax finish (not waterproof).",
+   "The lining is cotton twill; there is no insulation.",
+   "Snap-button front closure.",
+   "It has two bellows chest pockets and two hand-warmer pockets.",
+   "It has a corduroy collar.",
+   "Relaxed fit, hip length, sizes M to XXL.",
+   "Made in Turkey."]},
+  {"id": "D4", "name": "Tolland Field Coat", "sentences": [
+   "The shell is 100% cotton canvas with a light wax coating that resists showers; it is not waterproof.",
+   "It is unlined and has no insulation.",
+   "It closes with a two-way metal zipper and a storm flap.",
+   "It has four exterior pockets.",
+   "Relaxed fit, thigh length.",
+   "It weighs 1.3 kg in size L.",
+   "Available in olive, sizes S to XL."]},
+  {"id": "D5", "name": "Corran Work Jacket", "sentences": [
+   "The shell is 10 oz cotton duck canvas; it is not water-resistant.",
+   "It has a flannel lining and no insulation.",
+   "It closes with a two-way zipper.",
+   "It has two chest pockets, two hand pockets and one interior pocket.",
+   "Relaxed fit, hip length.",
+   "Available in brown, olive and black, sizes S to XXL.",
+   "Machine washable cold."]},
+  {"id": "D6", "name": "Ellery Country Jacket", "sentences": [
+   "The shell is waxed cotton with a water-resistant finish; it is not waterproof.",
+   "It has a tartan cotton lining and no insulation.",
+   "It closes with a one-way zipper and a snap storm flap.",
+   "It has two hand-warmer pockets and two flap pockets.",
+   "It has a corduroy collar.",
+   "Regular fit, hip length, sizes S to L.",
+   "Available in navy and olive."]},
+  {"id": "D7", "name": "Brookmoor Canvas Jacket", "sentences": [
+   "The shell is 100% cotton 8 oz canvas with a water-resistant wax finish; it is not waterproof.",
+   "It has a cotton flannel lining and no insulation.",
+   "It closes with a metal zipper.",
+   "It has two chest pockets and two hand pockets.",
+   "Relaxed fit, hip length.",
+   "It weighs 1.2 kg in size L.",
+   "Made in Bangladesh; sponge clean only."]}
+ ]
+}

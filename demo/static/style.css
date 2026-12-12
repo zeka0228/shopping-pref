@@ -168,3 +168,8 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
 .warn-box { border: 1px solid var(--warn); color: var(--text-primary); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; }
 .warn-box b { color: var(--warn); }
 .twocol:has(#misfit-col.hidden) { grid-template-columns: 1fr; }
+
+.rk { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; font-size: 13px; padding: 3px 6px; border-radius: 6px; }
+.rk span { color: var(--text-secondary); }
+.rk.me { background: var(--mark); font-weight: 700; }
+.rank-col { margin-top: 12px; }

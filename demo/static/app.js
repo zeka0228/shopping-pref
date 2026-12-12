@@ -255,7 +255,7 @@ function renderGenerate(g) {
   });
   $("after").innerHTML = html;
   show("s5"); $("lane-demo").classList.remove("hidden");
-  ["verdict", "measure-chart", "misfit-chart", "tiles", "m-table"].forEach((i) => $(i).innerHTML = "");
+  ["verdict", "measure-chart", "misfit-chart", "tiles", "m-table", "shelf-rank"].forEach((i) => $(i).innerHTML = "");
   $("m-legend").classList.add("hidden"); $("m-progress").textContent = "";
   const isT = (S.sample || sample) === "T";
   $("misfit-col").classList.toggle("hidden", !isT);
@@ -302,7 +302,14 @@ function renderMeasure(m) {
   if (hasMis) barRows($("misfit-chart"), rows("misfit"), ser, { min: 0, max: 100 });
   $("m-legend").classList.remove("hidden");
   const nq = m.queries.fit.length + (m.queries.misfit?.length || 0);
-  $("m-progress").textContent = `질의 ${nq}개 × 자리 ${m.rotations.length}회전 × 전/후 = 모델당 ${m.n_calls_per_model}회 호출`;
+  $("m-progress").innerHTML = (m.precomputed ? `<b>사전 측정값</b> · ${esc((m.measured_at || "").slice(0, 16).replace("T", " "))} · ` : "") +
+    `${esc(Object.values(m.model_ids || {}).join(", "))} · 질의 ${nq}개 × 자리 ${m.rotations.length}회전 × 전/후 = 모델당 ${m.n_calls_per_model}회 호출` +
+    (m.precomputed && m.same_page_after === false ? " · 지금 만든 문장과 조금 다른 사전 측정 페이지 기준" : "") +
+    (m.shelf_kind && !m.shelf_kind.startsWith("experiment") ? " · 시연용으로 구성한 진열대(가상 경쟁 상품 7개)" : "");
+  const sb = m.share_by_product || {};
+  $("shelf-rank").innerHTML = Object.entries(sb).map(([k, v]) => `<div class="rank-col"><h3>${esc(name(k))}: 누가 뽑혔나 (맞는 질의)</h3>
+    <div class="twocol">${["before", "after"].map((c) => `<div><div class="sub" style="margin:0 0 4px">${c === "before" ? "개선 전" : "개선 후"}</div>
+      ${(v[c] || []).slice(0, 4).map((x, i) => `<div class="rk ${x.id === "T" ? "me" : ""}"><span>${i + 1}</span>${esc(x.name)}<b>${pct(x.share)}</b></div>`).join("")}</div>`).join("")}</div></div>`).join("");
   const models = Object.keys(m.models);
   const table = (part, title) => `<tr><th colspan="${models.length + 1}">${title}</th></tr>` + m.queries[part].map((q) => `<tr><td>${esc(q.text)}</td>${models.map((k) => {
     const x = m.models[k][part]?.per_query?.[q.id]; return `<td class="n">${x ? `${Math.round(x[0] * 100)} → ${Math.round(x[1] * 100)}` : "–"}</td>`; }).join("")}</tr>`).join("");

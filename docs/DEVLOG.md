@@ -460,3 +460,13 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - "모르겠음" (and unanswered) items show a warning in the checklist and a summary box after the sentences: until supplied they may be invisible to AI recommendations.
 - Demo input 1: fictional spec sheet `demo/samples/corrie_spec_sheet.pdf` (brand "Brindle Peak Apparel", checked by web search that no such brand turns up; marked fictional in the PDF). Description paragraph leaves out the facts that are in the spec table, plus a few facts are absent (hood, …) so both paths show.
 - Mock-mode browser run: PDF upload → all steps → simulation, no console errors.
+
+### 03:00–03:20 시연용 진열대와 사전 측정 (user requests 02:47, 02:48; PRs without asking: 02:48)
+- User: each demo case needs dummy competitors, set up so they lead before the fix and trail after; the simulation numbers are measured in advance and only printed in the talk.
+- How (no numbers are hard-coded; coordinator's constraint): the dummies are fictional jackets whose pages state their facts plainly and are comparable to or slightly weaker than the target on every asked attribute, never better; same price / rating / reviews for all eight so only the text differs. Before the fix the target's page lacks those facts, so the dummies should lead on real model answers; after the fix the target states slightly better facts. The direction is whatever the real models answer.
+  - Case 1 (fictional Corrie spec sheet): 7 dummies written by hand, `demo/samples/corrie_shelf.json` (no hood or insulation claims, since Corrie's sheet has none / says none).
+  - Case 2 and any other imported product: `build_shelf` (Sonnet, effort low) writes 7 fictional competitors from the target's own fact sheet + seller answers, each weaker on 1–2 asked attributes (recorded in `weaker_on`); stored with the session as step `shelf`.
+  - Sample T keeps the real experiment shelf.
+- Pre-measured results: `POST /api/sessions/{id}/pin` stores a session's simulation (with measured_at, model ids, rotations, query set, the after page) in `demo/storage/precomputed/<case>.json` (git-ignored; case = source file name or URL tail). `measure` then returns it at once; the screen marks it "사전 측정값" with time, models and calls, and notes when the live after-page differs from the measured one. `?fresh=1` re-measures.
+- The simulation now also shows who was picked before / after (top 4 by share, target highlighted).
+- If a pre-run does not show the intended direction, the shelf may be changed, and every change is to be logged here.

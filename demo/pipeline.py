@@ -318,8 +318,48 @@ def generate(product: dict, qs: dict, answers: list[dict]) -> dict:
 
 
 # ---------------------------------------------------------------- 4. before / after on the shelf
+SHELF_SCHEMA = {"type": "object", "properties": {"competitors": {"type": "array", "items": {"type": "object", "properties": {
+    "name": {"type": "string"}, "sentences": {"type": "array", "items": {"type": "string"}},
+    "weaker_on": {"type": "array", "items": {"type": "string"}}},
+    "required": ["name", "sentences", "weaker_on"], "additionalProperties": False}}},
+    "required": ["competitors"], "additionalProperties": False}
+SHELF_SYSTEM = (
+    "DEMO ONLY. Write 7 fictional competing products for a shopping-assistant shelf test. Input: the target product's "
+    "facts and the attributes shoppers ask about. Each competitor: an invented product name (no real brand, no brand at "
+    "all), 5-7 short plain sentences, one fact per sentence, stating its own values for the asked attributes that the "
+    "target's facts cover. Each competitor must be comparable to the target and slightly weaker on 1-2 of those attributes "
+    "(list them in weaker_on), and never better than the target on any attribute. Do not mention attributes the target's "
+    "facts do not cover (no hood, insulation, etc. unless the target states it). No superlatives, no prices, no reviews.")
+
+
+def build_shelf(name: str, fact_sheet: dict, qs: dict) -> dict:
+    """DEMO ONLY: seven fictional competitors written from the target's own facts (comparable, slightly weaker)."""
+    from llm import call_json, new_usage
+    if MOCK:
+        comps = [{"name": f"Dummy Jacket {i}", "sentences": ["It has two pockets.", "It is water-resistant."], "weaker_on": ["pockets"]}
+                 for i in range(1, 8)]
+        usage = {"calls": 0, "cost_usd": 0.0}
+    else:
+        usage = new_usage()
+        comps = call_json(SHELF_SYSTEM, json.dumps({"target_name": name, "target_facts": fact_sheet,
+                                                    "asked_attributes": [q["attribute"] for q in qs["questions"]]},
+                                                   ensure_ascii=False), SHELF_SCHEMA, usage, effort="low")["competitors"][:7]
+        log_cost("shelf", usage)
+    return {"note": "generated: fictional competitors written from the target's facts (demo only)",
+            "common": {"price": 129, "rating": 4.4, "reviews": 180},
+            "competitors": [{"id": f"D{i + 1}", **c} for i, c in enumerate(comps)], "cost_usd": round(usage["cost_usd"], 4)}
+
+
+def shelf_products(shelf: dict, name: str) -> list[dict]:
+    c = shelf["common"]
+    out = [{"id": "T", "name": name, **c, "sentences": []}]
+    out += [{"id": d["id"], "name": d["name"], **c, "sentences": [{"type": "free", "text": t} for t in d["sentences"]]}
+            for d in shelf["competitors"]]
+    return out
+
+
 def measure(page_before: str, page_after: str, progress_cb=None, name: str | None = None, qs: dict | None = None,
-            sample: bool = True) -> dict:
+            sample: bool = True, shelf: dict | None = None) -> dict:
     """DEMO ONLY (not part of the service scenario): a real model picks one of 8 jackets; the product sits in T's slot
     with its before / after text, 4 rotations per query, paired. Sample T: 12 held-out fit queries + the 12 misfit queries
     (inflation check). Imported product: up to 12 of its retrieved ESCI queries that were held out from the question list
@@ -336,7 +376,8 @@ def measure(page_before: str, page_after: str, progress_cb=None, name: str | Non
             raise RuntimeError("not enough held-out queries for this product (run the question step with the RAG index)")
         pick = held[:MEASURE_N]
         sets = {"fit": [{"id": h["id"].replace(":", "_"), "text": h["text"], "split": "heldout"} for h in pick]}
-        prods = [dict(p, name=name or p["name"]) if p["id"] == "T" else p for p in prods]
+        prods = shelf_products(shelf, name or "Product") if shelf else \
+            [dict(p, name=name or p["name"]) if p["id"] == "T" else p for p in prods]
     jobs = []
     for part, qset in sets.items():
         for cond, text in (("before", page_before), ("after", page_after)):
@@ -345,10 +386,20 @@ def measure(page_before: str, page_after: str, progress_cb=None, name: str | Non
     res = {"queries": {p: [{"id": q["id"], "text": q["text"]} for q in qs_] for p, qs_ in sets.items()},
            "query_basis": ("held-out fit / misfit queries of the sample shelf (queries_v3)" if sample else
                            "this product's retrieved ESCI queries not used for the question list"),
-           "rotations": list(QUICK_ROTATIONS), "n_calls_per_model": len(jobs), "models": {}, "shelf": [p["name"] for p in prods]}
+           "rotations": list(QUICK_ROTATIONS), "n_calls_per_model": len(jobs), "models": {}, "shelf": [p["name"] for p in prods],
+           "shelf_kind": "experiment shelf (real + fake T)" if sample else ("demo shelf: " + shelf["note"][:120]) if shelf else "experiment shelf",
+           "share_by_product": {}, "measured_at": now(), "model_ids": {}}
     for m in MEASURE_MODELS:
         rows = _mock_measure(jobs, m) if MOCK else asyncio.run(_run_model(m, jobs, progress_cb))
+        from cloud_check import MODELS
+        res["model_ids"][m] = MODELS.get(m, m)
         res["models"][m] = {p: _summarise([r for r in rows if r["part"] == p], [q["id"] for q in sets[p]]) for p in sets}
+        nm = {p["id"]: p["name"] for p in prods}
+        for cond in ("before", "after"):
+            rr = [r for r in rows if r["part"] == "fit" and r["cond"] == cond]
+            cnt = Counter(r["choice_id"] for r in rr if r["choice_id"])
+            res["share_by_product"].setdefault(m, {})[cond] = [{"id": k, "name": nm.get(k, k), "share": round(v / len(rr), 3)}
+                                                               for k, v in cnt.most_common()]
     falls = [m for m, r in res["models"].items() if r["fit"].get("lift_pp") is not None and r["fit"]["lift_pp"] <= -FALL_PP]
     res["verdict"] = ("revert" if len(falls) >= 2 else "warning" if len(falls) == 1 else "keep")
     res["falling_models"] = falls
