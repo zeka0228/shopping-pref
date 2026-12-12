@@ -99,6 +99,24 @@ def report(split: str):
         none=("none", "mean"), err=("err", "mean"), n_rec=("n_rec", "sum"), n_ci=("n_ci", "sum"))
     g["ci_rate"] = (g.n_ci / g.n_rec.where(g.n_rec > 0)).round(3)
     print(g.round(3).to_string())
+    from exp15_retrieval import boot, passed_queries
+    keep = passed_queries()
+    comps = [("A1", "A0"), ("A2", "A1"), ("A3", "A1"), ("A4", "A1"), ("A2", "A4"), ("A3", "A4")]
+    diffs = []
+    for (tag, setting), d in df.groupby(["model_tag", "setting"]):
+        for sub in ("passed", "all"):
+            dd = d[d.query_id.isin(keep)] if sub == "passed" else d
+            for m in ("top1", "top3"):
+                piv = dd.pivot_table(index=["query_id", "group"], columns="cond", values=m).dropna()
+                for x, y in comps:
+                    diff = piv[x] - piv[y]
+                    lo, hi = boot(diff.reset_index(drop=True), pd.Series(piv.index.get_level_values("group")))
+                    diffs.append({"model_tag": tag, "setting": setting, "subset": sub, "metric": m, "comp": f"{x}-{y}",
+                                  "n": len(diff), "diff_pp": round(100 * diff.mean(), 1), "ci_lo": round(100 * lo, 1),
+                                  "ci_hi": round(100 * hi, 1)})
+    dfd = pd.DataFrame(diffs)
+    print(dfd[dfd.subset == "passed"].to_string(index=False))
+    (ROOT / f"data/exp16_diffs_{split}.json").write_text(dfd.to_json(orient="records", indent=1), encoding="utf-8")
     (ROOT / f"data/exp16_report_{split}.json").write_text(g.round(4).reset_index().to_json(orient="records", indent=1),
                                                           encoding="utf-8")
 

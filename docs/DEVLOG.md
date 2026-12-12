@@ -288,3 +288,17 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Rule check (src/apply_rules.py, Sonnet 5.5, $0.20): R8 and 4 random ESCI dev targets (seed 1213). All 5 passed the fact judge; added 5–7 sentences each; seller questions 5–11. Original sentences kept 1/1, 1/1, 9/9, 18/18 and 6/7 for R8 — the R8 "miss" is my own artefact: `truth.original_sentences` appends "." to sentences that already end with ".", so the R8 input had one ".." that the model corrected to "." (no wording change). Texts stay local.
 - Note 09 got the "서비스 방향 연장선" section as dictated (coordinator 20:36).
 - GPU queue rebuilt as one ordered script (runs/gpu_queue7.sh): R8 rules version on the real shelf → Qwen queries (ESCI, VACOS) → Qwen shelf → experiment 16 with Qwen. The two waiting queue scripts (5, 6) were stopped before they ran anything.
+
+### 21:25 사전 등록 — RAG diagnosis check (exploratory, before running v0.2)
+- User decision 21:14: diagnosis rules built with RAG; metric learning recorded as later work (note 09).
+- Compare rules-only (v0.1, apply_rules outputs already made) vs rules + RAG (v0.2) on R8 and the same 4 ESCI dev products: overlap of the question list with the v0.1 attribute list, new attributes found, fact check pass, added sentences, seller questions, copied query text; R8 selection share on the real shelf (original vs v0.1 vs v0.2, 8 rotations, 28 queries; those queries are not in the index). Exploratory, no pass/fail threshold.
+- Index: ESCI train us apparel queries minus dev/eval query ids and every query with a dev/eval target among its candidates, plus VACOS jacket texts minus the 60 used in 13차/16차. BGE-M3 CLS, numpy cosine, k = 30. Glossary: 14 attribute groups, surface forms counted in 115,329 ESCI us apparel bullet lists.
+- Spec choice: the glossary is used only for spelling of a term the fact sheet already states (R14), because frequency ranks "waterproof" above "water-repellent", which are different facts.
+
+### 21:27–21:45 제안서 실험 16 결과, 클라우드 검증 준비, 키 문제
+- Experiment 16 (Gemma, ESCI eval 80 × A0–A4 × 2 settings = 800 generations, 0 parse errors, 0 "none" answers): A2/A3−A1 top-1 +3.0/+1.5pp (fixed candidates), 0 with retrieval; pre-registered +10pp target not met; C/I share 0–0.4% in every condition. A1−A0 fixed top-1 +6.0pp [0, 9.4]. 17차 note, MLflow exp16_recommend.
+- Cloud check code (src/cloud_check.py): claude-haiku-5-5 ($0.10/$0.50, thinking disabled, from Anthropic's model table) and gemini-3.5-flash-lite ($0.30/$2.50 incl. thinking, thinking level minimal; checked on aistudio.google.com/docs/pricing 21:40 — newest Flash-Lite; gemini-2.5-flash-lite $0.10/$0.40 also listed). ~1,300 calls per model; estimate Haiku ~$0.2, Gemini ~$0.8.
+- Blocked: ANTHROPIC_API_KEY now returns 401 invalid x-api-key (worked at 20:44; .env modified 21:22). GEMINI_API_KEY returns 402 prepayment credits depleted. OPENAI_API_KEY empty. Values not printed. Reported to the user. RAG v0.2 run and the cloud check wait for keys.
+
+### 21:32 결과 — rules v0.1 on R8, real shelf (18차)
+- Fit queries (11): R8 .084 → +1.6pp (p .24), 4 up / 3 down; non-fit +0.4pp. Larger than the wording-only styles (±0.4) but not significant. data/exp7/rules_R8_report.json.
