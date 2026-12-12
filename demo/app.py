@@ -14,6 +14,7 @@ import os
 import sys
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -34,6 +35,46 @@ SHELVES = {"corrie_spec_sheet.pdf": json.loads((DEMO / "samples/corrie_shelf.jso
 STEPS = ("questions", "diagnose", "answers", "generate", "measure")
 _progress: dict[str, dict] = {}
 PRE = DEMO / "storage/precomputed"  # user decision 2026-12-13 02:48: show pre-measured simulation numbers in the talk
+PIN_DELAY = float(os.environ.get("DEMO_PIN_DELAY", "2"))  # user 04:30: stored answers of the demo cases appear after ~2 s
+
+# progress stages shown on screen while a step runs (user 04:31); the live path reports where it really is
+STAGES = {
+    "questions": ["실제 손님 질의 색인에서 비슷한 질의 찾기", "질의를 손님이 묻는 속성으로 묶기"],
+    "diagnose": ["페이지 진단·판매자 확인 질문 만들기", "놓칠 위험 계산 (동시에 진행)"],
+    "generate": ["답한 사실로 문장 만들기", "사실 검사 (사실표 밖의 말이 있는지)", "개선 후 놓칠 위험 계산"],
+}
+_stage: dict[str, dict] = {}
+
+
+def set_stage(sid: str, step: str, i, done: list[int] | None = None):
+    """i: the running stage, or a list of stages running at the same time."""
+    st = _stage.setdefault(sid, {})
+    if st.get("step") != step:
+        st.clear(); st.update(step=step, labels=STAGES[step], done=[])
+    st["at"] = i if isinstance(i, list) else [i]
+    if done is not None:
+        st["done"] = sorted(set(st["done"]) | set(done))
+
+
+def pinned_step(s: dict, step: str) -> dict | None:
+    """Stored answer of a demo case for this step (questions / diagnose / generate), or None for any other input."""
+    f = PRE / f"{case_key(s)}.steps.json"
+    if s["sample"] or not f.exists():
+        return None
+    return json.loads(f.read_text(encoding="utf-8")).get(step)
+
+
+def replay(sid: str, step: str, r: dict) -> dict:
+    n = len(STAGES[step])
+    if step == "diagnose":  # live path runs both at once
+        set_stage(sid, step, [0, 1]); time.sleep(PIN_DELAY / 2)
+        set_stage(sid, step, 1, [0]); time.sleep(PIN_DELAY / 2)
+    else:
+        for i in range(n):  # walk the same stages as the live path, ~PIN_DELAY in total
+            set_stage(sid, step, i, list(range(i)))
+            time.sleep(PIN_DELAY / n)
+    set_stage(sid, step, n, list(range(n)))
+    return {**r, "pinned_steps": True}
 
 
 def case_key(s: dict) -> str:
@@ -152,7 +193,12 @@ def _guard(fn, *a):
 @app.post("/api/sessions/{sid}/questions")
 def run_questions(sid: str):
     s = load(sid)
-    r = _guard(P.questions, _product(s))
+    pre = pinned_step(s, "questions")
+    if pre:
+        r = replay(sid, "questions", pre)
+    else:
+        r = _guard(P.questions, _product(s), lambda i: set_stage(sid, "questions", i, list(range(i))))
+        set_stage(sid, "questions", 2, [0, 1])
     save_step(sid, "questions", r)
     return r
 
@@ -160,8 +206,20 @@ def run_questions(sid: str):
 @app.post("/api/sessions/{sid}/diagnose")
 def run_diagnose(sid: str):
     s = load(sid)
-    r = _guard(P.diagnose, _product(s), need(s, "questions"))
-    r["risk"] = _guard(P.risk, s["page_text"], need(s, "questions"))  # before: shopper questions the page cannot answer
+    pre = pinned_step(s, "diagnose")
+    if pre:
+        r = replay(sid, "diagnose", pre)
+    else:
+        qs = need(s, "questions")
+        set_stage(sid, "diagnose", [0, 1])
+        # user 04:31: the risk call does not depend on the diagnosis, so both run at the same time (same results, less wait)
+        with ThreadPoolExecutor(2) as ex:
+            fd = ex.submit(_guard, P.diagnose, _product(s), qs)
+            fr = ex.submit(_guard, P.risk, s["page_text"], qs)  # before: shopper questions the page cannot answer
+            r = fd.result()
+            set_stage(sid, "diagnose", 1, [0])
+            r["risk"] = fr.result()
+        set_stage(sid, "diagnose", 2, [0, 1])
     save_step(sid, "diagnose", r)
     return r
 
@@ -181,8 +239,14 @@ def run_generate(sid: str, body: Answers):
     stamp = time.strftime("%Y-%m-%d %H:%M:%S")
     answers = [{**a, "answered_at": stamp} for a in body.answers]
     save_step(sid, "answers", {"answers": answers})
-    r = _guard(P.generate, _product(s), need(s, "questions"), answers)
-    r["risk_after"] = _guard(P.risk, r["page_after"], need(s, "questions"))
+    pre = pinned_step(s, "generate")
+    if pre:
+        r = replay(sid, "generate", pre)
+    else:
+        r = _guard(P.generate, _product(s), need(s, "questions"), answers, lambda i: set_stage(sid, "generate", i, list(range(i))))
+        set_stage(sid, "generate", 2, [0, 1])  # risk after needs the new page, so it cannot run alongside
+        r["risk_after"] = _guard(P.risk, r["page_after"], need(s, "questions"))
+        set_stage(sid, "generate", 3, [0, 1, 2])
     save_step(sid, "generate", r)
     return r
 
@@ -197,6 +261,25 @@ def pin(sid: str):
     (PRE / f"{key}.json").write_text(json.dumps({**m, "pinned_from_session": sid, "page_after": s["steps"]["generate"]["page_after"]},
                                                 ensure_ascii=False), encoding="utf-8")
     return {"pinned": key}
+
+
+@app.post("/api/sessions/{sid}/pin_steps")
+def pin_steps(sid: str):
+    """Store this session's questions / diagnose / answers / generate as the stored answers of its demo case."""
+    s = load(sid)
+    if s["sample"]:
+        raise HTTPException(400, "only for the demo cases (PDF / link)")
+    st = {k: need(s, k) for k in ("questions", "diagnose", "generate")}
+    st.update(answers=s["steps"].get("answers"), pinned_from_session=sid, pinned_at=time.strftime("%Y-%m-%d %H:%M:%S"))
+    PRE.mkdir(parents=True, exist_ok=True)
+    key = case_key(s)
+    (PRE / f"{key}.steps.json").write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+    return {"pinned": key}
+
+
+@app.get("/api/sessions/{sid}/stage")
+def get_stage(sid: str):
+    return _stage.get(sid) or {}
 
 
 @app.post("/api/sessions/{sid}/measure")

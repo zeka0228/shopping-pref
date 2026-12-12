@@ -28,6 +28,25 @@ function busy(btn, on, label) {
   if (on) { btn.dataset.label = btn.textContent; btn.textContent = label || "처리 중…"; btn.disabled = true; }
   else { btn.textContent = btn.dataset.label || btn.textContent; btn.disabled = false; }
 }
+// progress stages of a running step, read from the server (live path reports where it really is)
+async function withStages(step, btn, run) {
+  const row = btn.closest(".actions") || btn;  // the list goes under the button row
+  let box = row.nextElementSibling?.classList.contains("stages") ? row.nextElementSibling : null;
+  if (!box) { box = document.createElement("ol"); box.className = "stages"; row.insertAdjacentElement("afterend", box); }
+  box.classList.remove("hidden"); box.innerHTML = "";
+  const t0 = Date.now(); let stop = false;
+  const draw = (st) => {
+    if (!st || st.step !== step) return;
+    const sec = ((Date.now() - t0) / 1000).toFixed(0);
+    box.innerHTML = st.labels.map((l, i) => {
+      const cls = st.done.includes(i) ? "done" : (st.at || []).includes(i) ? "now" : "";
+      return `<li class="${cls}">${cls === "done" ? "✓" : cls === "now" ? "●" : "○"} ${esc(l)}${cls === "now" ? ` <span class="sec">${sec}초</span>` : ""}</li>`;
+    }).join("");
+  };
+  const poll = async () => { while (!stop) { try { draw(await api(`/api/sessions/${S.id}/stage`)); } catch {} await new Promise((r) => setTimeout(r, 400)); } };
+  poll();
+  try { return await run(); } finally { stop = true; box.classList.add("hidden"); }
+}
 function fail(where, e) {
   const d = document.createElement("div"); d.className = "err"; d.textContent = `오류: ${e.message}`;
   where.appendChild(d); console.error(e);
@@ -151,10 +170,10 @@ $("start").onclick = async () => {
   const btn = $("start"); hideFrom(2); busy(btn, true, "실제 질의 찾는 중…");
   try {
     S = await api("/api/sessions", { method: "POST", body: JSON.stringify({ name: $("name").value || "상품", page_text: $("page").value, sample, fact_sheet: readFacts(), source }) });
-    const q = await api(`/api/sessions/${S.id}/questions`, { method: "POST" });
+    const q = await withStages("questions", btn, () => api(`/api/sessions/${S.id}/questions`, { method: "POST" }));
     S.steps = { questions: q }; renderQuestions(q);
     btn.textContent = "빠진 사실 진단 중…";
-    const d = await api(`/api/sessions/${S.id}/diagnose`, { method: "POST" });
+    const d = await withStages("diagnose", btn, () => api(`/api/sessions/${S.id}/diagnose`, { method: "POST" }));
     S.steps.diagnose = d; renderDiagnose(d);
   } catch (e) { fail($("s1"), e); }
   busy(btn, false);
@@ -262,7 +281,7 @@ $("gen").onclick = async () => {
   try {
     const ans = readAnswers();
     document.querySelectorAll(".ck").forEach((el) => { el.dataset.touched = "1"; syncWarn(el); });  // empty value boxes = 모름: warn
-    const g = await api(`/api/sessions/${S.id}/generate`, { method: "POST", body: JSON.stringify({ answers: ans }) });
+    const g = await withStages("generate", btn, () => api(`/api/sessions/${S.id}/generate`, { method: "POST", body: JSON.stringify({ answers: ans }) }));
     S.steps.answers = { answers: ans };
     S.steps.generate = g; renderGenerate(g);
   } catch (e) { fail($("s3"), e); }
