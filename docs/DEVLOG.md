@@ -239,3 +239,8 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Query-level paired differences with 95% bootstrap intervals resampled by query group (garment type), 10,000 draws, seed 1213; comparisons A1−A0, A2−A1, A3−A1, A4−A1, A2−A4, A3−A4, reported separately for BM25, BGE-M3 and hybrid RRF. Unclear → "needs larger validation".
 - Added rule: additions that failed the fact check (eval: 13 A2, 1 A4 over the word cap) stay as generated; the main analysis uses queries whose A1–A4 all passed, with all 80 queries as a sensitivity check. Original queries first, generated queries second.
 - Eval variants: $2.76 (estimate $2.7). Mean added words: A1 113.4, A2 40.6, A3 40.1, A4 44.4.
+
+### 19:19–19:29 VACOS_NLQ (user decision 19:19)
+- The earlier "not used" decision is reversed by the user: used for non-commercial research only; neither the data nor anything derived from it is used at a commercial stage. Source: git.gesis.org/papenmaa/chiir21_naturallanguagequeries (v1), public, no login or terms click. License text: "available under a CC BY-NC-SA 3.0 licence". Cite Papenmeier et al., CHIIR 2021 (arXiv:2302.06355). Raw text local only.
+- Pre-registered (before scoring): 60 random jacket texts (seed 1213, ids in data/vacos_ids.json); relaxed fit labels with the queries_v3 judge; label_mass < 0.9 dropped; fixed 13차 variants (facts-only, fact-pick, style_S2). Main comparison: facts-only vs original on fitting queries (mean lift, sign-flip p, share of queries down > 5pp, misfit lift). Interpretation limited to the direction of the +17.8pp seen on synthetic queries.
+- Labels: fit 13, T only 2, misfit 19, no product 26 of 60 ($0.03).
