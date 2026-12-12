@@ -115,3 +115,7 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - First check: 9 new runs (experiment 2 conditions so far), 1 finding: overfit signal on the common-tricks control (+30.4pp train vs −3.9pp test queries).
 - Note: the experiment-2 process started before `attribute.py` got auto-logging, so its runs reach MLflow through this check's backfill.
 - 오류: watcher `.ps1` with Korean text needs a UTF-8 BOM on Windows PowerShell 5.1; re-saved with BOM.
+
+### 15:33 결정 — competitors frozen at round 4
+- No further wording adjustment for the 6 saturated queries (q01, q10, q12 ≥ 90%; q02, q03 0%; q11 4%). More tuning would fit the data to Gemma only.
+- Revisit only if the cloud or Nano baseline lands far outside 5–50%.
