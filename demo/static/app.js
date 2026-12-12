@@ -30,7 +30,18 @@ function fail(where, e) {
   where.appendChild(d); console.error(e);
 }
 function show(id) { $(id).classList.remove("hidden"); }
-function hideFrom(n) { for (let i = n; i <= 5; i++) $("s" + i).classList.add("hidden"); }
+function hideFrom(n) { for (let i = n; i <= 5; i++) $("s" + i).classList.add("hidden"); if (n <= 5) $("lane-demo").classList.add("hidden"); }
+const pct = (x) => `${Math.round(x * 100)}%`;
+function riskHtml(r, before) {
+  const miss = r.attributes.filter((x) => x.status !== "stated");
+  return `<div class="risk"><div><div class="big">${r.n_missing}<small> / ${r.n_questions}개 질문</small></div>
+      <div class="sub" style="margin:0">답이 없음${r.n_partly ? ` · 일부만 ${r.n_partly}` : ""}</div></div>
+    <div><div class="what">${before ? `실제 손님 질의 수요의 <b>${pct(r.demand_at_risk)}</b>에서 이 상품을 고를 근거가 페이지에 없습니다 (추정)`
+      : `개선 후 고를 근거가 없는 수요: <b>${pct(before === false ? r.demand_at_risk : 0)}</b>`}</div>
+      <div class="meter"><div style="width:${r.demand_at_risk * 100}%"></div></div>
+      <div class="tags" style="margin:4px 0 0">${miss.slice(0, 12).map((x) => `<span class="tag ${x.status}">${ko(x.attribute)} · ${x.weight}</span>`).join("")}</div>
+      <details><summary>이 수치의 근거</summary>${esc(r.basis)} 표시 = 답이 없는 질문의 질의 빈도 합 ÷ 전체(일부만 있으면 절반).</details></div></div>`;
+}
 
 // ---------- tooltip
 const tip = $("tip");
@@ -166,6 +177,7 @@ function renderQuestions(q) {
 // ---------- step 3
 function renderDiagnose(d, prev) {
   show("s3");
+  $("risk-before").innerHTML = d.risk ? `<h3>놓칠 위험 (개선 전)</h3>` + riskHtml(d.risk, true) : "";
   const label = { stated: "있음", partly: "일부", missing: "없음" };
   $("diag").innerHTML = `<h3>페이지 진단: 손님이 묻는 속성이 글에 있나</h3><div class="tags">${d.diagnosis.map((x) =>
     `<span class="tag ${x.in_page_text}" data-tip="${esc(x.fact_sheet_value)}">${label[x.in_page_text]} · ${ko(x.attribute)}</span>`).join("")}</div>`;
@@ -176,10 +188,13 @@ function renderDiagnose(d, prev) {
       <div><div class="qk">${esc(c.question_ko)}</div><div class="qe">${esc(c.question)}</div>
         <div class="wt">${ko(c.attribute)}${c.weight ? ` · 묻는 질의 ${c.weight}개` : ""}</div></div>
       <div class="seg">${["yes", "no", "unknown"].map((v) => `<label><input type="radio" name="a${i}" value="${v}"
-        ${(pv[c.attribute]?.answer || "unknown") === v ? "checked" : ""}>${{ yes: "예", no: "아니오", unknown: "모름" }[v]}</label>`).join("")}</div>
+        ${pv[c.attribute]?.answer === v ? "checked" : ""}>${{ yes: "예", no: "아니오", unknown: "모름" }[v]}</label>`).join("")}</div>
+      <div class="warn-unk hidden">이 질문은 보충될 때까지 AI 추천에서 완전히 노출되지 않을 수 있어요. 이 속성을 묻는 손님에게는 고를 근거가 없기 때문이에요(실측: 답 문장이 없으면 선택률이 평균 3~13%로 떨어짐).</div>
       <input class="val" placeholder="${c.needs_value ? "값을 적어 주세요 (예: 생산국, 무게, 색상)" : "보충 설명 (선택)"}" value="${esc(pv[c.attribute]?.value || "")}">
     </div>`).join("");
   $("auto").classList.toggle("hidden", !sample);
+  const sync = (el) => el.querySelector(".warn-unk").classList.toggle("hidden", el.querySelector("input[type=radio]:checked")?.value !== "unknown");
+  document.querySelectorAll(".ck").forEach((el) => { sync(el); el.querySelectorAll("input[type=radio]").forEach((r) => r.addEventListener("change", () => sync(el))); });
 }
 
 function readAnswers() {
@@ -198,6 +213,7 @@ $("auto").onclick = async () => {
     document.querySelectorAll(".ck").forEach((el) => {
       const a = m[el.dataset.attr]; if (!a) return;
       el.querySelector(`input[value=${a.answer}]`).checked = true; el.querySelector(".val").value = a.value || "";
+      el.querySelector(".warn-unk").classList.toggle("hidden", a.answer !== "unknown");
     });
   } catch (e) { fail($("s3"), e); }
   busy(btn, false);
@@ -206,7 +222,9 @@ $("auto").onclick = async () => {
 $("gen").onclick = async () => {
   const btn = $("gen"); hideFrom(4); busy(btn, true, "사실 문장 만들고 검사하는 중…");
   try {
-    const g = await api(`/api/sessions/${S.id}/generate`, { method: "POST", body: JSON.stringify({ answers: readAnswers() }) });
+    const ans = readAnswers();
+    const g = await api(`/api/sessions/${S.id}/generate`, { method: "POST", body: JSON.stringify({ answers: ans }) });
+    S.steps.answers = { answers: ans };
     S.steps.generate = g; renderGenerate(g);
   } catch (e) { fail($("s3"), e); }
   busy(btn, false);
@@ -215,6 +233,10 @@ $("gen").onclick = async () => {
 // ---------- step 4
 function renderGenerate(g) {
   show("s4");
+  const rb = S.steps.diagnose?.risk, ra_ = g.risk_after;
+  const unk = (S.steps.answers?.answers || []).filter((x) => x.answer !== "yes" && x.answer !== "no");
+  const unkHtml = unk.length ? `<div class="warn-box"><b>보충이 필요한 질문 ${unk.length}개</b> · 아래 속성은 판매자가 답할 때까지 AI 추천에서 완전히 노출되지 않을 수 있어요.<div class="tags" style="margin:6px 0 0">${unk.map((x) => `<span class="tag missing">${ko(x.attribute)}</span>`).join("")}</div></div>` : "";
+  $("risk-after").innerHTML = unkHtml + (ra_ ? `<h3>놓칠 위험: 개선 전 ${rb ? pct(rb.demand_at_risk) : "–"} → 개선 후 ${pct(ra_.demand_at_risk)}</h3>` + riskHtml(ra_, true) : "");
   $("added").innerHTML = g.added_sentences.length ? g.added_sentences.map((a) => `<div class="add">
       <div>${esc(a.sentence)}<div class="src">근거: ${esc(a.source_field)} · ${a.n_words}단어</div>
       ${a.unsupported_claims?.length ? `<div class="err">사실표에 없는 주장: ${esc(a.unsupported_claims.join(", "))}</div>` : ""}</div>
@@ -232,10 +254,12 @@ function renderGenerate(g) {
     html = html.replace(esc(a.sentence.trim()), `<mark>${esc(a.sentence.trim())}</mark>`);
   });
   $("after").innerHTML = html;
-  show("s5"); $("verdict").innerHTML = ""; $("measure-chart").innerHTML = ""; $("m-legend").classList.add("hidden");
-  $("m-table").innerHTML = ""; $("m-progress").textContent = "";
-  $("measure").disabled = S.sample !== "T" && sample !== "T";
-  if ($("measure").disabled) $("m-progress").textContent = "전후 비교는 예시 재킷 진열대에서만 준비되어 있습니다.";
+  show("s5"); $("lane-demo").classList.remove("hidden");
+  ["verdict", "measure-chart", "misfit-chart", "tiles", "m-table"].forEach((i) => $(i).innerHTML = "");
+  $("m-legend").classList.add("hidden"); $("m-progress").textContent = "";
+  const isT = (S.sample || sample) === "T";
+  $("misfit-col").classList.toggle("hidden", !isT);
+  $("fit-h").textContent = isT ? "이 상품에 맞는 질의: 최종 채택률" : "이 상품을 찾는 실제 질의(질문 목록에 안 쓴 것): 최종 채택률";
 }
 
 // ---------- step 5
@@ -256,27 +280,34 @@ $("measure").onclick = async () => {
 };
 
 function renderMeasure(m) {
-  show("s5");
+  show("s5"); $("lane-demo").classList.remove("hidden");
+  const name = (k) => MODEL_NAMES[k] || k;
+  const sgn = (x) => `${x > 0 ? "+" : ""}${x}%p`;
+  $("tiles").innerHTML = Object.entries(m.models).map(([k, r]) => r.fit.lift_pp == null ? "" : `<div class="tile">
+      <div class="m">${esc(name(k))} · 최종 채택률</div>
+      <div class="n">${pct(r.fit.before)}<span>→</span>${pct(r.fit.after)}</div>
+      <div class="d">${sgn(r.fit.lift_pp)} · p ${fp(r.fit.p)} · 오른 질의 ${r.fit.up} / 내린 질의 ${r.fit.down}</div></div>`).join("");
   const v = { keep: ["변경 유지", "측정한 모델에서 크게 떨어진 곳이 없습니다."],
-    warning: ["경고: 한 모델에서 떨어짐", `${m.falling_models.map((x) => MODEL_NAMES[x] || x).join(", ")}에서 5%p 넘게 내려갔습니다. 막지는 않고 알려 드립니다(R16).`],
+    warning: ["경고: 한 모델에서 떨어짐", `${m.falling_models.map(name).join(", ")}에서 5%p 넘게 내려갔습니다. 막지는 않고 알려 드립니다(R16).`],
     revert: ["되돌림 권고", "여러 모델에서 함께 떨어졌습니다(R16)."] }[m.verdict];
-  $("verdict").innerHTML = `<div class="verdict ${m.verdict}">${v[0]}<span>${v[1]} 측정하지 않은 모델의 결과는 약속하지 않습니다.</span></div>`;
-  const rows = Object.entries(m.models).map(([k, r]) => ({
-    label: MODEL_NAMES[k] || k,
-    sub: r.lift_pp == null ? "응답 없음" : `${r.lift_pp > 0 ? "+" : ""}${r.lift_pp}%p · p ${fp(r.p)} · 오름 ${r.up} / 내림 ${r.down}`,
-    values: { before: r.before == null ? null : r.before * 100, after: r.after == null ? null : r.after * 100 },
-    tips: { before: `변경 전 선택률 ${(r.before * 100).toFixed(1)}%`, after: `변경 후 선택률 ${(r.after * 100).toFixed(1)}%` },
-  }));
-  barRows($("measure-chart"), rows, [{ key: "before", cls: "--series-before", fmt: (x) => `${x.toFixed(1)}%` },
-    { key: "after", cls: "--series-after", fmt: (x) => `${x.toFixed(1)}%` }], { min: 0, max: 100 });
+  $("verdict").innerHTML = `<div class="verdict ${m.verdict}">${v[0]}<span>${v[1]} 시뮬레이션은 영어 재킷 진열대 하나에서의 선택이며 실제 매출이 아닙니다. 측정하지 않은 모델은 약속하지 않습니다.</span></div>`;
+  const rows = (part) => Object.entries(m.models).filter(([, r]) => r[part] && r[part].before != null).map(([k, r]) => ({
+    label: esc(name(k)), sub: `${sgn(r[part].lift_pp)} · p ${fp(r[part].p)}`,
+    values: { before: r[part].before * 100, after: r[part].after * 100 },
+    tips: { before: `개선 전 ${(r[part].before * 100).toFixed(1)}%`, after: `개선 후 ${(r[part].after * 100).toFixed(1)}%` } }));
+  const ser = [{ key: "before", cls: "--series-before", fmt: (x) => `${x.toFixed(1)}%` }, { key: "after", cls: "--series-after", fmt: (x) => `${x.toFixed(1)}%` }];
+  barRows($("measure-chart"), rows("fit"), ser, { min: 0, max: 100 });
+  const hasMis = m.queries.misfit && Object.values(m.models).some((r) => r.misfit);
+  $("misfit-col").classList.toggle("hidden", !hasMis);
+  if (hasMis) barRows($("misfit-chart"), rows("misfit"), ser, { min: 0, max: 100 });
   $("m-legend").classList.remove("hidden");
-  $("m-progress").textContent = `질의 ${m.queries.length}개 × 자리 ${m.rotations.length}회전 × 전/후 = 모델당 ${m.n_calls_per_model}회`;
-  const qs = Object.fromEntries(m.queries.map((q) => [q.id, q.text]));
+  const nq = m.queries.fit.length + (m.queries.misfit?.length || 0);
+  $("m-progress").textContent = `질의 ${nq}개 × 자리 ${m.rotations.length}회전 × 전/후 = 모델당 ${m.n_calls_per_model}회 호출`;
   const models = Object.keys(m.models);
-  $("m-table").innerHTML = `<summary>질의별 표 보기</summary><table><tr><th>질의</th>${models.map((k) =>
-    `<th>${esc(MODEL_NAMES[k] || k)} 전 → 후</th>`).join("")}</tr>${m.queries.map((q) => `<tr><td>${esc(qs[q.id])}</td>${models.map((k) => {
-      const x = m.models[k].per_query?.[q.id]; return `<td class="n">${x ? `${Math.round(x[0] * 100)} → ${Math.round(x[1] * 100)}` : "–"}</td>`;
-    }).join("")}</tr>`).join("")}</table>`;
+  const table = (part, title) => `<tr><th colspan="${models.length + 1}">${title}</th></tr>` + m.queries[part].map((q) => `<tr><td>${esc(q.text)}</td>${models.map((k) => {
+    const x = m.models[k][part]?.per_query?.[q.id]; return `<td class="n">${x ? `${Math.round(x[0] * 100)} → ${Math.round(x[1] * 100)}` : "–"}</td>`; }).join("")}</tr>`).join("");
+  $("m-table").innerHTML = `<summary>질의별 표 보기 (채택률 %, 전 → 후)</summary><table><tr><th>질의</th>${models.map((k) => `<th>${esc(name(k))}</th>`).join("")}</tr>
+    ${table("fit", "맞는 질의")}${hasMis ? table("misfit", "안 맞는 질의") : ""}</table>`;
 }
 
 init();

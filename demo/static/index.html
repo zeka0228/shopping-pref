@@ -25,6 +25,7 @@
   <p class="foot" id="evidence-src"></p>
 </section>
 
+<div class="lane"><span>실서비스 시나리오</span> 판매자가 상품을 올리면 → 놓칠 위험 진단 → 빠진 사실 확인 → 소개 글 보완</div>
 <section class="card" id="s1">
   <h2><span class="num">1</span>상품 페이지</h2>
   <div class="import">
@@ -58,6 +59,7 @@
 
 <section class="card hidden" id="s3">
   <h2><span class="num">3</span>빠진 사실 체크리스트 <small>판매자에게, 감점 큰 순</small></h2>
+  <div id="risk-before"></div>
   <div id="diag"></div>
   <div id="checklist"></div>
   <div class="row actions">
@@ -69,6 +71,7 @@
 
 <section class="card hidden" id="s4">
   <h2><span class="num">4</span>추가할 사실 문장 <small>사실표 밖 내용 금지, 기존 문장은 그대로</small></h2>
+  <div id="risk-after"></div>
   <div id="added"></div>
   <div id="checks" class="checks"></div>
   <div class="twocol">
@@ -77,13 +80,19 @@
   </div>
 </section>
 
-<section class="card hidden" id="s5">
-  <h2><span class="num">5</span>변경 전후 선택률 <small>여러 모델, 같은 진열대·같은 질의·자리 회전</small></h2>
-  <p class="sub">재킷 8개 진열대에서 이 상품 자리에 변경 전/후 글을 넣고, 이 상품에 맞는 새 질의(질문 목록 만들 때 쓰지 않은 것)마다 손님 역할 모델이 무엇을 고르는지 봅니다.</p>
-  <div class="row actions"><button id="measure">여러 모델로 비교하기</button><span id="m-progress" class="sub"></span></div>
+<div class="lane demo hidden" id="lane-demo"><span>데모 전용</span> 실서비스에는 없는 가시화: 실제 AI에게 경쟁 상품과 함께 고르게 해 봅니다</div>
+<section class="card hidden demo-card" id="s5">
+  <h2><span class="num">5</span>실제 AI 진열대 시뮬레이션 <small>개선 전후, 경쟁 재킷 7개와 함께</small></h2>
+  <p class="sub" id="m-desc">재킷 8개 진열대에 이 상품을 넣고, 손님 질의마다 실제 AI 모델이 하나를 고르게 합니다. 자리를 4번 바꿔 가며 같은 질의로 개선 전/후를 짝지어 잽니다.</p>
+  <div class="row actions"><button id="measure">시뮬레이션 실행</button><span id="m-progress" class="sub"></span></div>
+  <div id="tiles" class="tiles"></div>
   <div id="verdict"></div>
-  <div id="measure-chart" class="bars"></div>
-  <div class="legend hidden" id="m-legend"><span class="sw sw-before"></span>변경 전 <span class="sw sw-after"></span>변경 후</div>
+  <div class="twocol">
+    <div><h3 id="fit-h">이 상품에 맞는 질의: 최종 채택률</h3><div id="measure-chart" class="bars"></div></div>
+    <div id="misfit-col"><h3>안 맞는 질의: 부풀림 확인</h3><div id="misfit-chart" class="bars"></div>
+      <p class="foot">안 맞는 질의에서도 오르면 과대 추천 위험입니다. 그래서 사실만, 상품이 못 하는 것은 못 한다고 씁니다(R4·R5).</p></div>
+  </div>
+  <div class="legend hidden" id="m-legend"><span class="sw sw-before"></span>개선 전 <span class="sw sw-after"></span>개선 후</div>
   <details id="m-table"></details>
 </section>
 

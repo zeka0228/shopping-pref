@@ -143,3 +143,28 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
 .err { color: var(--bad); font-size: 13px; margin-top: 8px; }
 @media (max-width: 760px) { .twocol { grid-template-columns: 1fr; } .q { grid-template-columns: 120px 1fr 44px; }
   .bar-row { grid-template-columns: 1fr; } .top { flex-direction: column; } }
+
+.lane { margin: 26px 0 -4px; font-size: 13px; color: var(--text-secondary); }
+.lane span { display: inline-block; font-weight: 700; color: #fff; background: var(--accent); border-radius: 6px; padding: 2px 9px; margin-right: 8px; }
+.lane.demo span { background: var(--series-drop); }
+.demo-card { border: 1.5px dashed var(--series-drop); }
+.risk { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--bg); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 14px; }
+.risk .big { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.risk .big small { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+.risk .meter { height: 10px; background: var(--surface-1); border-radius: 0 4px 4px 0; margin: 6px 0; }
+.risk .meter div { height: 10px; background: var(--series-drop); border-radius: 0 4px 4px 0; }
+.risk .what { font-size: 14px; }
+.risk details { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.risk .arrow { color: var(--text-secondary); font-weight: 400; margin: 0 6px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.tile { background: var(--bg); border-radius: 10px; padding: 12px 14px; }
+.tile .m { font-size: 13px; color: var(--text-secondary); }
+.tile .n { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tile .n span { color: var(--text-secondary); font-weight: 400; font-size: 20px; margin: 0 4px; }
+.tile .d { font-size: 13px; }
+
+.warn-unk { grid-column: 2 / -1; font-size: 12px; color: var(--warn); border-left: 3px solid var(--warn); padding: 2px 8px; }
+.warn-box { border: 1px solid var(--warn); color: var(--text-primary); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; }
+.warn-box b { color: var(--warn); }
+.twocol:has(#misfit-col.hidden) { grid-template-columns: 1fr; }

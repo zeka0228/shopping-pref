@@ -150,6 +150,7 @@ def run_questions(sid: str):
 def run_diagnose(sid: str):
     s = load(sid)
     r = _guard(P.diagnose, _product(s), need(s, "questions"))
+    r["risk"] = _guard(P.risk, s["page_text"], need(s, "questions"))  # before: shopper questions the page cannot answer
     save_step(sid, "diagnose", r)
     return r
 
@@ -170,6 +171,7 @@ def run_generate(sid: str, body: Answers):
     answers = [{**a, "answered_at": stamp} for a in body.answers]
     save_step(sid, "answers", {"answers": answers})
     r = _guard(P.generate, _product(s), need(s, "questions"), answers)
+    r["risk_after"] = _guard(P.risk, r["page_after"], need(s, "questions"))
     save_step(sid, "generate", r)
     return r
 
@@ -178,8 +180,7 @@ def run_generate(sid: str, body: Answers):
 def run_measure(sid: str):
     s = load(sid)
     g = need(s, "generate")
-    if s["sample"] != "T":
-        raise HTTPException(400, "the shelf check is set up for the sample jacket (T's slot on the 8-jacket shelf)")
+    qs = need(s, "questions")
     if (_progress.get(sid) or {}).get("state") == "running":
         return {"started": False, "progress": _progress[sid]}
     _progress[sid] = {"state": "running", "done": {}, "total": None, "error": None}
@@ -190,7 +191,7 @@ def run_measure(sid: str):
 
     def work():
         try:
-            r = P.measure(g["page_before"], g["page_after"], cb)
+            r = P.measure(g["page_before"], g["page_after"], cb, name=s["name"], qs=qs, sample=s["sample"] == "T")
             save_step(sid, "measure", r)
             _progress[sid]["state"] = "done"
         except Exception as e:  # noqa: BLE001
