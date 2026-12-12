@@ -94,6 +94,21 @@ def sample(name: str):
     return {k: s[k] for k in ("id", "name", "category", "page_text", "fact_sheet", "note")}
 
 
+DEFAULT_URL = os.getenv("DEMO_DEFAULT_URL", "https://www.blankstyle.com/240-eb540-eddie-bauer-stormrepel-soft-shell-jacket")
+DEFAULT_PDF = DEMO / "samples/corrie_spec_sheet.pdf"
+
+
+@app.get("/api/defaults")
+def defaults():
+    """Talk defaults (user 2026-12-13 04:04): '링크 읽기' uses this link, 'PDF 올리기' uploads the sample spec sheet."""
+    return {"url": DEFAULT_URL, "pdf_name": DEFAULT_PDF.name}
+
+
+@app.get("/api/defaults/pdf")
+def default_pdf():
+    return FileResponse(DEFAULT_PDF, media_type="application/pdf", filename=DEFAULT_PDF.name)
+
+
 @app.get("/api/evidence")
 def evidence():
     return P.evidence()
