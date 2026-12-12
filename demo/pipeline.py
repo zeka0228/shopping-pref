@@ -191,8 +191,11 @@ DIAG_SCHEMA = {"type": "object", "properties": {
     "seller_checklist": {"type": "array", "items": {"type": "object", "properties": {
         "attribute": {"type": "string"}, "question": {"type": "string"},
         "question_ko": {"type": "string"},
-        "needs_value": {"type": "boolean"}, "priority": {"type": "integer"}},
-        "required": ["attribute", "question", "question_ko", "needs_value", "priority"], "additionalProperties": False}},
+        "needs_value": {"type": "boolean"}, "priority": {"type": "integer"},
+        "options": {"type": "array", "items": {"type": "object", "properties": {
+            "value": {"type": "string"}, "label_ko": {"type": "string"}},
+            "required": ["value", "label_ko"], "additionalProperties": False}}},
+        "required": ["attribute", "question", "question_ko", "needs_value", "priority", "options"], "additionalProperties": False}},
     "added_sentences": {"type": "array", "items": {"type": "object", "properties": {
         "sentence": {"type": "string"}, "source_field": {"type": "string"}},
         "required": ["sentence", "source_field"], "additionalProperties": False}},
@@ -205,7 +208,11 @@ DEMO FORMAT NOTES (output fields only; every rule above still holds)
 - Fields under "seller_answers" are facts the seller confirmed in the checklist. A "no" answer is a fact too (e.g. not
   waterproof -> state the true limit plainly, R5). A "don't know" answer is not a fact: keep it in the checklist.
 - seller_checklist: one item per attribute; "question" in English, "question_ko" the same question in plain Korean;
-  needs_value = true when a yes/no answer is not enough (e.g. country of origin, weight, colours); priority 1 = highest.
+  needs_value = true when the answer is a value the seller must write (e.g. brand, country of origin, weight, colours):
+  then ask for the value itself ("What is the brand name?"), not yes/no, and options = []; priority 1 = highest.
+- options: when the question has a natural closed set of answers (e.g. men's / women's / unisex; waterproof / water-
+  resistant only / neither), list them (value in English as it would appear on the page, label_ko in Korean) and do not
+  ask it as yes/no; the screen adds "don't know" itself. Otherwise options = [] (a yes / no / don't know question).
 """
 
 
@@ -499,7 +506,10 @@ def _mock_diagnose(product, qs):
                   "warmth / insulation": "보온용 충전재(솜, 다운 등)가 들어 있나요?", "closure": "여밈은 지퍼인가요, 단추인가요?",
                   "water protection": "방수(솔기 처리까지)인가요, 발수 마감만인가요?"}.get(a, f"{a}에 대해 알려 주세요.")
             check.append({"attribute": a, "question": f"About {a}: yes / no / don't know?", "question_ko": ko,
-                          "needs_value": a in ("pockets", "colour", "country of origin", "weight", "closure"), "priority": i + 1})
+                          "needs_value": a in ("pockets", "colour", "country of origin", "weight", "closure"), "priority": i + 1,
+                          "options": [{"value": "waterproof (seam-sealed)", "label_ko": "방수(솔기 처리)"},
+                                      {"value": "water-resistant only", "label_ko": "발수만"},
+                                      {"value": "neither", "label_ko": "둘 다 아님"}] if a == "water protection" else []})
     return {"diagnosis": diag, "seller_checklist": check, "added_sentences": [], "page_after": product["page_text"]}
 
 

@@ -500,3 +500,12 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 ### 04:15 PDF 칸 잠금 (user request 04:14)
 - After a PDF upload the address box shows "PDF: <file name>" and is locked (grey, read-only); the link button turns into "초기화", which clears and unlocks the box and turns back into "링크 읽기". Nothing else changed. The browser does not expose a file's full path, so the box shows the file name.
 - Mock-mode browser run: PDF → full flow → 초기화 → link → full flow, no errors. PC check before merging (lesson from PR #43).
+
+### 04:20 확인 질문 입력 방식 (user requests 04:16, 04:17, 04:18)
+- Each checklist question now shows one kind of input, in both cases (PDF and link) and in saved-session replays:
+  - value questions (`needs_value`, e.g. brand, country of origin, weight, colours): a text box only ("값을 적어 주세요"), no 예/아니오/모름. An empty box is sent as "don't know" and shows the don't-know warning once the seller has left it empty (or presses 문장 만들기).
+  - closed-set questions (new `options` field, e.g. men's / women's / unisex): the options + 모름 as buttons, no text box; the chosen option goes in as the confirmed value.
+  - other questions: 예 / 아니오 / 모름 buttons, no text box.
+- Diagnosis schema gains required `options` [{value, label_ko}]; the demo format note asks for options on closed sets and asks value questions for the value itself. The page rules (rule prompt v0.3) are unchanged.
+- Saved sessions diagnosed before this change have no `options`, so their questions replay as value boxes or 예/아니오/모름. Pre-measured simulation results are untouched (they do not depend on the checklist screen).
+- Mock-mode browser run: PDF lock → kinds opt/val/yn rendered, answers stored as expected, measure ok, replay ok, T auto-answer fills value boxes and options; no page errors.
