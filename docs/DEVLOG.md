@@ -249,3 +249,7 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Primary (v3_g2_c6 vs original, 85 judge_fit queries): +2.5pp, p .32, 24% of queries down > 5pp → fails all three criteria. Pre-registered conclusion: free search wobbles with the queries; only fact addition rises evenly.
 - facts-only +17.8pp (p < .0001, 1% down), fact-pick +13.4pp; misfit +8.4 / +8.2 (over the +2pp overclaim flag). Expression share (search − fact-pick) −10.9pp [−15.6, −6.0].
 - Wording-only styles (same facts): S1 +0.0, S2 −14.8, S3 −4.0, S4 −5.7, S5 +2.5 (Holm p .99, <.0001, .0024, <.0001, .018).
+
+### 19:44 결과 — experiment 15, original queries, eval (15차)
+- Main analysis (67 queries whose A1–A4 passed): Hit@5 A2−A1 / A3−A1 = −1.5 / 0.0 (BM25), +3.0 / 0.0 (BGE-M3), −1.5 / 0.0 (hybrid). None reaches the +10pp exploratory target → pre-registered reading: no added value from style/meaning wording beyond A1; switch to fact-omission and accessibility diagnosis. A1−A0 BM25 +6.0pp [2.2, 9.5]. All 80 queries: same picture.
+- BGE-M3 ran on CPU (the GPU was busy with the 13차 judge); first embedding pass started before the eval variants were finished, so 320 texts were embedded in a second pass.

@@ -178,9 +178,18 @@ def boot(diff: pd.Series, groups: pd.Series, b: int = 10000):
     return ms[int(0.025 * b)], ms[int(0.975 * b)]
 
 
-def report(split: str, which: str = "original"):
+def passed_queries() -> set[int]:
+    """Queries whose target's A1-A4 additions all passed the fact check (pre-registered main analysis)."""
+    _, tg, var, _ = load()
+    return {q for q, t in tg.items() if t in var and all(var[t][f"{c}_passed"] for c in ("A1", "A2", "A3", "A4"))}
+
+
+def report(split: str, which: str = "original", subset: str = "passed"):
     df = pd.read_csv(RUNS / f"exp15_scores_{which}.csv")
     df = df[df.split == split]
+    if subset == "passed":
+        df = df[df.query_id.isin(passed_queries())]
+    print(f"=== {which} queries, {split}, {subset} ===")
     out = {}
     for method in ("bm25", "dense", "hybrid"):
         d = df[df.method == method]
@@ -195,7 +204,7 @@ def report(split: str, which: str = "original"):
         print(f"\n[{which} queries, {split}] {method} (n={piv.shape[0]})\n{means.to_string()}")
         for k, v in comp.items():
             print(f"  {k}: Hit@5 {v['hit5_pp']:+.1f}pp, 95% CI {v['ci95']}")
-    (ROOT / f"data/exp15_report_{which}_{split}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (ROOT / f"data/exp15_report_{which}_{split}_{subset}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -205,4 +214,5 @@ if __name__ == "__main__":
     elif a[1] == "score":
         score(a[a.index("--queries") + 1] if "--queries" in a else "original")
     else:
-        report(a[a.index("--split") + 1], a[a.index("--queries") + 1] if "--queries" in a else "original")
+        for sub in ("passed", "all"):
+            report(a[a.index("--split") + 1], a[a.index("--queries") + 1] if "--queries" in a else "original", sub)
