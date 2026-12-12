@@ -108,12 +108,12 @@ def make():
     print(json.dumps({k: round(v, 4) if isinstance(v, float) else v for k, v in usage.items()}))
 
 
-def score(src: Path = OUT_R8, tag: str = "rules"):
+def score(src: Path | None = OUT_R8, tag: str = "rules", model: str | None = None):
     from exp7_styles import PRODUCTS, QUERIES
     from prompt import iter_jobs, load_products, load_queries
     from score_gemma import LocalScorer
-    v = json.loads(src.read_text(encoding="utf-8"))["variant"]
-    qs, prods, sc = load_queries(QUERIES), load_products(PRODUCTS), LocalScorer()
+    v = json.loads(src.read_text(encoding="utf-8"))["variant"] if src else None
+    qs, prods, sc = load_queries(QUERIES), load_products(PRODUCTS), (LocalScorer(model) if model else LocalScorer())
     rows = [sc.score_job(j) for j in iter_jobs(qs, prods, variant=v, target="R8")]
     out = RUNS / f"exp7_{tag}_R8.jsonl"
     if out.exists():
@@ -122,9 +122,9 @@ def score(src: Path = OUT_R8, tag: str = "rules"):
     progress(f"{tag} R8: {len(rows)} passes")
 
 
-def report(tag: str = "rules"):
+def report(tag: str = "rules", base_file: str = "exp7_base.jsonl"):
     from exp7_styles import FIT, share
-    base = share(read_jsonl(RUNS / "exp7_base.jsonl"))
+    base = share(read_jsonl(RUNS / base_file))
     v = share(read_jsonl(RUNS / f"exp7_{tag}_R8.jsonl"))
     assert set(v) == set(base)
     fit = set(json.loads(FIT.read_text(encoding="utf-8"))["fits"])
@@ -142,7 +142,15 @@ def report(tag: str = "rules"):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["score", "--rag"]:
+    if sys.argv[1:] == ["score", "--qwen"]:  # 20차 follow-up: same shelf on Qwen3-4B (exploratory)
+        q = "Qwen/Qwen3-4B-Instruct-2507"
+        score(None, "qwen_base", q)
+        score(OUT_R8, "qwen_rules", q)
+        score(ROOT / "data/exp7/local/rag_R8.json", "qwen_rag", q)
+    elif sys.argv[1:] == ["report", "--qwen"]:
+        report("qwen_rules", "exp7_qwen_base_R8.jsonl")
+        report("qwen_rag", "exp7_qwen_base_R8.jsonl")
+    elif sys.argv[1:] == ["score", "--rag"]:
         score(ROOT / "data/exp7/local/rag_R8.json", "rag")
     elif sys.argv[1:] == ["report", "--rag"]:
         report("rag")

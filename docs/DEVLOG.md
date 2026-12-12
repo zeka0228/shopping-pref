@@ -330,3 +330,12 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Mistake: I ran `qwen_diag.py report` once before the last three units had finished (nan rows); reran after; only the second output is used.
 - OpenAI still 429 at 22:30 (50 requests/day, free tier; the user's $20 spend limit does not raise it). One check call only, no retry loop. cloud_check.py now has a per-provider spend guard ($5 each, from runs/cost_extra.jsonl plus the running total), at most 5 retries with exponential backoff, and stops at once on daily-quota / credit errors.
 - Spend so far (est.): Anthropic ~$7.10, Gemini ~$0.40, OpenAI ~$0.004; total ~$7.50.
+
+### 22:40 사전 등록 — Qwen on the real R8 shelf (exploratory, 20차 follow-up)
+- Qwen3-4B nf4 on the 7차 real shelf (28 queries × 8 rotations): R8 original vs rules v0.1 vs RAG v0.2 pages, each paired with Qwen's own original. Question: does Qwen's drop under added facts appear on another shelf and another target? `apply_rules.py score --qwen` / `report --qwen`. 672 passes.
+
+### 22:45 결과·변경 — Gemma pairs, RAG R8, rules v0.3, note table fix
+- Gemma nf4 on the 12 pairs: drop answer −60.7pp vs drop unrelated −4.4 (diff p .0005). All four models agree.
+- RAG v0.2 page for R8 (Gemma shelf): fit +1.2pp (p .41), like v0.1 (+1.6).
+- Rules v0.3 (user decision 22:32 — do not narrow rules to one model): R8 back to SHOULD and narrowed to facts the retrieved queries almost never ask about; R16 one-model fall = warning, several = revert; new R17 (core facts in body, rest in spec table / structured data; untested); R1 evidence wording made exact. F11 gets the Qwen limitation (one target, one shelf).
+- Note table bug (reported by the user): the third table of 20차 had its header row in CP949 — I printed it from Python without PYTHONIOENCODING=utf-8 and appended it to a UTF-8 note. New scripts/check_notes.py checks encoding, cell counts, '<'/'>' in cells, a missing blank line before a table, indented tables and unbalanced ** / `; `--fix` repaired my notes (10–20차, 10, 12, 13, docs). Notes 00–07 not touched (03 has one paragraph-before-table spot). I run it after every note write from now on.

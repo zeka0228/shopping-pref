@@ -1,4 +1,79 @@
 {
+ "gemma_nf4": {
+  "calls": 288,
+  "a": {
+   "pairs": 12,
+   "T_original": 0.712,
+   "drop_answer_pp": -60.7,
+   "drop_answer_p": 0.0005,
+   "drop_unrelated_pp": -4.4,
+   "drop_unrelated_p": 0.0024,
+   "answer_minus_unrelated_pp": -56.2,
+   "answer_minus_unrelated_p": 0.0005,
+   "per_pair": {
+    "q01": [
+     0.946,
+     0.007,
+     0.892
+    ],
+    "q06": [
+     0.751,
+     0.0,
+     0.746
+    ],
+    "q07": [
+     0.512,
+     0.002,
+     0.437
+    ],
+    "q08": [
+     0.299,
+     0.0,
+     0.097
+    ],
+    "q09": [
+     0.131,
+     0.0,
+     0.108
+    ],
+    "q10": [
+     0.987,
+     0.436,
+     0.959
+    ],
+    "q12": [
+     0.938,
+     0.002,
+     0.946
+    ],
+    "w092": [
+     0.877,
+     0.254,
+     0.856
+    ],
+    "w094": [
+     0.932,
+     0.465,
+     0.918
+    ],
+    "w211": [
+     0.54,
+     0.002,
+     0.496
+    ],
+    "w212": [
+     0.641,
+     0.096,
+     0.57
+    ],
+    "w273": [
+     0.989,
+     0.0,
+     0.988
+    ]
+   }
+  }
+ },
  "haiku": {
   "calls": 1120,
   "unparsed_rate": 0.0348,
@@ -214,28 +289,6 @@
    "style_S2": {
     "lift_pp": 4.2,
     "p": 1.0
-   }
-  }
- },
- "openai": {
-  "calls": 39,
-  "unparsed_rate": 0.6154,
-  "error_rate": 0.6154,
-  "a": {
-   "pairs": 1,
-   "T_original": 0.75,
-   "drop_answer_pp": -75.0,
-   "drop_answer_p": 1.0,
-   "drop_unrelated_pp": -75.0,
-   "drop_unrelated_p": 1.0,
-   "answer_minus_unrelated_pp": 0.0,
-   "answer_minus_unrelated_p": 1.0,
-   "per_pair": {
-    "q01": [
-     0.75,
-     0.0,
-     0.0
-    ]
    }
   }
  }
