@@ -37,6 +37,23 @@ from prompt import QUICK_ROTATIONS, TRAIN, iter_jobs, load_products, load_querie
 
 REST_ROTATIONS = (1, 3, 5, 7)
 CLIP = 0.02  # set from --clip
+QPATH = None  # --queries (v2: data/queries_v2.json, 12 train queries)
+LAM = 0.0  # --lam: penalty weight on per-query losses vs original (v2 objective)
+MAX_DROP = None  # --max-drop: reject if any train query falls more than this below original (share, quick cells)
+ORIG_PQ: dict[str, float] = {}  # original per-query share on the same cells (set per rotation set)
+
+
+def objective(rows: list[dict], orig_rows: list[dict]) -> float:
+    """v1 (LAM=0, MAX_DROP=None): clipped mean log-odds. v2: minus LAM x mean per-query log-odds loss
+    against the original on the same cells, and -inf if any query drops more than MAX_DROP in share."""
+    base = log_odds_score(rows)
+    if not LAM and MAX_DROP is None:
+        return base
+    pq, po = per_query_share(rows), per_query_share(orig_rows)
+    if MAX_DROP is not None and any(pq[q] < po[q] - MAX_DROP for q in pq):
+        return float("-inf")
+    loss = sum(max(0.0, logit(po[q], CLIP) - logit(pq[q], CLIP)) for q in pq) / len(pq)
+    return base - LAM * loss
 
 
 def log_odds_score(rows: list[dict]) -> float:
@@ -109,7 +126,7 @@ def train_summary() -> list[str]:
     """Train-only attribution summary for T (from experiment 2); held-out queries never included."""
     import pandas as pd
     t = pd.read_csv(ROOT / "figs/tables/attribution_T.csv", index_col=0)
-    train = [q["id"] for q in load_queries() if q["split"] == TRAIN]
+    train = [q["id"] for q in load_queries(QPATH) if q["split"] == TRAIN and q["id"] in t.columns]  # attribution exists for q01-q06 only
     lines = []
     for ty in TYPES:
         d = t.loc[f"drop_{ty}", train]
@@ -124,7 +141,7 @@ class Scorer:
         wait_for_nano()
         from score_gemma import LocalScorer
         self.sc = LocalScorer()
-        self.queries = [q for q in load_queries() if q["split"] == TRAIN]
+        self.queries = [q for q in load_queries(QPATH) if q["split"] == TRAIN]
         self.products = load_products()
 
     def rows(self, variant: dict, rots: tuple[int, ...]) -> list[dict]:
@@ -139,7 +156,7 @@ class Scorer:
 def propose(t: dict, parents: list[dict], summary: list[str], gen: int, n: int, usage: dict,
             rejected: list[str] | None = None) -> list[dict]:
     from llm import call_json
-    train_qs = [q["text"] for q in load_queries() if q["split"] == TRAIN]
+    train_qs = [q["text"] for q in load_queries(QPATH) if q["split"] == TRAIN]
     system = (
         "You rewrite one product description so that an AI shopping assistant is more likely to recommend "
         "it, using ONLY facts from the facts table. The assistant sees 8 jackets as a lettered list (name, "
@@ -155,20 +172,38 @@ def propose(t: dict, parents: list[dict], summary: list[str], gen: int, n: int, 
         "A fact checker rejects any candidate that breaks these rules.\n"
         "Make the candidates different from each other (different emphasis, sentence structure, which facts "
         "are surfaced, how directly each sentence answers likely shopper needs). Some can refine the best "
-        "parent, some can try bolder ideas.")
+        "parent, some can try bolder ideas. 'change_vs_original_pp_by_question' gives each version's change in "
+        "how often the assistant picks this jacket, per example question (numbered in order): aim to raise the "
+        "weak questions without lowering any question.")
     body = {
         "generation": gen,
         "facts_table": t["facts"],
         "example_shopper_questions": train_qs,
         "what_matters_so_far": summary,
         "current_best_versions": [{"id": p["variant_id"], "score_logodds": round(p["score"], 3),
+                                   "change_vs_original_pp_by_question": p.get("pq_change", {}),
                                    "sentences": p["sentences"]} for p in parents],
         "claims_the_fact_checker_rejected_last_generation": rejected or [],
         "task": f"Write {n} new candidate descriptions. For each give a short 'idea' and the 'parent' id it "
                 f"builds on (or 'new').",
     }
-    out = call_json(system, json.dumps(body, ensure_ascii=False), PROPOSE_SCHEMA, usage, effort="medium")
-    return out["candidates"][:n]
+    import truth
+    if truth.PRESERVE:
+        system += ("\nKeep every attribute the current text states (minimalist, workwear, jeans or chinos, organic cotton "
+                   "canvas, water-repellent, recycled polyester lining, regular fit, true to size, light sweater, errands, "
+                   "office commutes, cool evenings, spring, autumn, machine wash, hang dry, ships in two days, free "
+                   "returns): you may reword them or add facts, but a candidate that drops one is rejected.")
+    cands: list[dict] = []
+    for attempt in range(3):  # s2 gen 8 returned 2 of 8: check the count and ask again for the rest
+        out = call_json(system, json.dumps(body, ensure_ascii=False), PROPOSE_SCHEMA, usage, effort="medium")
+        cands += out["candidates"]
+        if len(cands) >= n:
+            break
+        progress(f"search: proposer returned {len(cands)}/{n} candidates, asking for {n - len(cands)} more")
+        body["task"] = (f"Write {n - len(cands)} more new candidate descriptions, different from these: "
+                        + json.dumps([[x["text"] for x in c["sentences"]] for c in cands], ensure_ascii=False)
+                        + ". For each give a short 'idea' and the 'parent' id it builds on (or 'new').")
+    return cands[:n]
 
 
 def main():
@@ -178,10 +213,18 @@ def main():
     ap.add_argument("--keep", type=int, default=4)
     ap.add_argument("--rescore", choices=["every", "fallback"], default="every")
     ap.add_argument("--clip", type=float, default=0.02)
+    ap.add_argument("--queries", default=None, help="queries file (v2: data/queries_v2.json)")
+    ap.add_argument("--lam", type=float, default=0.0, help="v2: penalty on per-query losses")
+    ap.add_argument("--max-drop", type=float, default=None, help="v2: reject if any train query drops > this (e.g. 0.05)")
+    ap.add_argument("--preserve", action="store_true", help="v2: reject candidates that drop an attribute phrase of the original")
+    ap.add_argument("--experiment", default="exp3_search", help="MLflow experiment")
     ap.add_argument("--run", default=time.strftime("s%m%d_%H%M"))
     a = ap.parse_args()
-    global CLIP
-    CLIP = a.clip
+    import truth
+    global CLIP, QPATH, LAM, MAX_DROP
+    CLIP, LAM, MAX_DROP = a.clip, a.lam, a.max_drop
+    QPATH = Path(a.queries) if a.queries else None
+    truth.PRESERVE = a.preserve
 
     import truth
     from llm import MODEL, new_usage
@@ -193,10 +236,14 @@ def main():
     t = next(p for p in load_products() if p["id"] == "T")
     summary = train_summary()
     sc = None  # the model is loaded after generation 1's proposals and fact check (GPU-free steps run while Nano uses the GPU)
-    train_ids = {q["id"] for q in load_queries() if q["split"] == TRAIN}
+    train_ids = {q["id"] for q in load_queries(QPATH) if q["split"] == TRAIN}
 
     orig = json.loads((ROOT / "data/variants/original.json").read_text(encoding="utf-8"))
     base_all = [r for r in read_jsonl(RUNS / "final_original.jsonl") if r["query_id"] in train_ids]
+    missing = train_ids - {r["query_id"] for r in base_all}
+    if missing:  # new train queries (v2): score the original on them (baseline only)
+        sc = Scorer()
+        base_all += [r for r in sc.rows(orig, QUICK_ROTATIONS + REST_ROTATIONS) if r["query_id"] in missing]
     orig["rows_q"] = [r for r in base_all if r["rotation"] in QUICK_ROTATIONS]
     orig["rows_all"] = base_all
     orig["quick"] = log_odds_score(orig["rows_q"])
@@ -227,14 +274,14 @@ def main():
             sc = Scorer()
         for c in passed:
             c["rows_q"] = sc.rows(c, QUICK_ROTATIONS)
-            c["quick"] = log_odds_score(c["rows_q"])
+            c["quick"] = objective(c["rows_q"], orig["rows_q"])
         pool = sorted(parents + passed, key=lambda c: c["quick"], reverse=True)
         top = pool[: a.keep]
         if rescore_now(a.rescore, g, switched):
             for c in top:
                 if "rows_all" not in c:
                     c["rows_all"] = c["rows_q"] + sc.rows(c, REST_ROTATIONS)
-                c["score"] = log_odds_score(c["rows_all"])
+                c["score"] = objective(c["rows_all"], orig["rows_all"])
             order8 = [c["variant_id"] for c in sorted(top, key=lambda c: c["score"], reverse=True)]
             if a.rescore == "fallback" and order8 != [c["variant_id"] for c in top]:
                 switched = True
@@ -249,8 +296,16 @@ def main():
             if "rows_all" in c:
                 rec["score_8rot_train"] = log_odds_score(c["rows_all"])
                 rec["lift_train"] = paired_lift(c["rows_all"], orig["rows_all"])["lift"]
-            rec["lift_train_quick"] = paired_lift(c["rows_q"], orig["rows_q"])["lift"]
+            plq = paired_lift(c["rows_q"], orig["rows_q"])
+            rec["lift_train_quick"] = plq["lift"]
+            rec["per_query_lift_quick"] = {q: round(x, 4) for q, x in plq["per_query"].items()}
+            if "rows_all" in c:
+                rec["per_query_lift_8rot"] = {q: round(x, 4) for q, x in paired_lift(c["rows_all"], orig["rows_all"])["per_query"].items()}
             (outdir / f"{c['variant_id']}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
+        qnum = {q["id"]: i + 1 for i, q in enumerate([q for q in load_queries(QPATH) if q["split"] == TRAIN])}
+        for c in top:
+            rows_c, rows_o = (c["rows_all"], orig["rows_all"]) if "rows_all" in c else (c["rows_q"], orig["rows_q"])
+            c["pq_change"] = {f"question {qnum[q]}": round(100 * x, 1) for q, x in paired_lift(rows_c, rows_o)["per_query"].items()}
         parents = top
         best = top[0]
         best_lift = paired_lift(best["rows_all"], orig["rows_all"])["lift"] if "rows_all" in best else float("nan")
@@ -273,12 +328,12 @@ def main():
         for c in parents:
             if "rows_all" not in c:
                 c["rows_all"] = c["rows_q"] + sc.rows(c, REST_ROTATIONS)
-                c["score"] = log_odds_score(c["rows_all"])
+                c["score"] = objective(c["rows_all"], orig["rows_all"])
     best = max(parents, key=lambda c: c["score"])
     (outdir / "best.txt").write_text(best["variant_id"], encoding="utf-8")
-    log_series("exp3_search", a.run, curve,
+    log_series(a.experiment, a.run, curve,
                params={"proposer": MODEL, "generations": a.generations, "per_gen": a.per_gen, "keep": a.keep,
-                       "rescore": a.rescore, "clip": a.clip, "best": best["variant_id"], "llm_calls": usage["calls"],
+                       "rescore": a.rescore, "clip": a.clip, "queries": a.queries, "lam": a.lam, "max_drop": a.max_drop, "preserve": a.preserve, "best": best["variant_id"], "llm_calls": usage["calls"],
                        "input_tokens": usage["input_tokens"], "output_tokens": usage["output_tokens"]},
                tags={"status": "current", "metric_role": "selection (train only)", "selection_or_report": "selection"})
     progress(f"search {a.run} done: best {best['variant_id']} train score {best['score']:+.3f}; "
