@@ -1,0 +1,55 @@
+{
+ "variant_id": "s2_g1_c4",
+ "parent": "original",
+ "source": "search",
+ "idea": "Workwear look emphasis, canvas heritage and layering for mild winter",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A workwear-inspired field jacket in canvas, with minimalist styling that still pairs well with jeans."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent finish, and the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "It fits regular and true to size, leaving room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Wear it for errands and walking around town from spring to autumn, or on mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Free returns within 30 days, and orders ship within 2 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets and a corduroy-lined collar."
+  },
+  {
+   "type": "colors",
+   "text": "Choose olive, navy, stone, black, or rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets and corduroy-lined collar",
+   "Colors: olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 95,
+ "generation": 1,
+ "score_quick_train": -1.2936572531768977,
+ "lift_train_quick": 0.001986377392507658
+}

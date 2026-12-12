@@ -1,0 +1,57 @@
+{
+ "variant_id": "s2_g5_c5",
+ "parent": "new",
+ "source": "search",
+ "idea": "Bolder: natural materials first, plain wording",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist field jacket with a workwear-inspired look that works with jeans."
+  },
+  {
+   "type": "material",
+   "text": "Natural organic cotton canvas, 100% for the shell, with a water-repellent DWR finish and recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit that runs true to size, with space for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Wear it for errands, commuting, and walking around town from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry for easy care."
+  },
+  {
+   "type": "service",
+   "text": "Orders ship within 2 days, and returns within 30 days are free."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket, and adjustable cuffs."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Adjustable cuffs",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 89,
+ "generation": 5,
+ "score_quick_train": -1.338567695911579,
+ "lift_train_quick": -0.016779126339173445
+}

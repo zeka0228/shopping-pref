@@ -1,0 +1,58 @@
+{
+ "variant_id": "s2_g2_c4",
+ "parent": "s2_g1_c7",
+ "source": "search",
+ "idea": "Water-resistant wording and layering",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "This minimalist field jacket has a workwear-inspired look that works with jeans."
+  },
+  {
+   "type": "material",
+   "text": "The 100% organic cotton canvas shell has a water-repellent DWR finish, and the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "The regular fit is true to size and fits over a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Wear it for commuting, errands, and cool evenings from spring to autumn, or in mild winter with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "It is water-resistant, with four exterior pockets and an interior phone pocket."
+  },
+  {
+   "type": "weight",
+   "text": "Weighs 780 g in size M."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "DWR finish",
+   "water-resistant",
+   "four exterior pockets",
+   "interior phone pocket",
+   "weighs 780 g in size M"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 94,
+ "generation": 2,
+ "score_quick_train": -1.2725457991586462,
+ "lift_train_quick": -0.009925289511580596
+}

@@ -1,0 +1,58 @@
+{
+ "variant_id": "s2_g6_c4",
+ "parent": "s2_g5_c6",
+ "source": "search",
+ "idea": "Water-resistant emphasis (not waterproof) for spring weather, with weight",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs cleanly with jeans or smart casual outfits."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent DWR finish, lined with recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "It works for commuting, errands, and cool evenings in spring and autumn, and on mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry, so care is easy."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "The finish is water-resistant, and it has four exterior pockets and an interior phone pocket."
+  },
+  {
+   "type": "weight",
+   "text": "Weighs 780 g in size M."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Mild winter days with layering",
+   "Water-resistant",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Weight 780 g in size M"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 100,
+ "generation": 6,
+ "score_quick_train": -0.01569988670370785,
+ "lift_train_quick": 0.22016306280351708
+}

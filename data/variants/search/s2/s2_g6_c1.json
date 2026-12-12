@@ -1,0 +1,60 @@
+{
+ "variant_id": "s2_g6_c1",
+ "parent": "s2_g5_c6",
+ "source": "search",
+ "idea": "Pockets and features surfaced for the pocket-seeking shopper, with zipper and cuffs",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that looks right with jeans or smart casual outfits."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent DWR finish, lined with recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "It works for commuting, errands, and walking around town on cool evenings in spring and autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry, so care is easy."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket, a two-way front zipper, and adjustable cuffs."
+  },
+  {
+   "type": "colors",
+   "text": "Choose olive, navy, stone, black, or rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Two-way front zipper",
+   "Adjustable cuffs",
+   "Available colors: olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 97,
+ "generation": 6,
+ "score_quick_train": 0.4528506820187686,
+ "score_8rot_train": 0.4968179769102328,
+ "lift_train": 0.19782577987005037,
+ "lift_train_quick": 0.25748333329729195
+}

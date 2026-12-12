@@ -1,0 +1,59 @@
+{
+ "variant_id": "s2_g3_c4",
+ "parent": "s2_g2_c5",
+ "source": "search",
+ "idea": "Terse, fact-dense style",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "Minimalist, workwear-inspired field jacket that suits smart casual outfits and jeans."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell, water-repellent DWR finish, recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "For commuting, errands, and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, interior phone pocket, corduroy-lined collar, water-resistant."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "DWR finish named",
+   "four exterior pockets",
+   "interior phone pocket",
+   "corduroy-lined collar",
+   "water-resistant",
+   "made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 68,
+ "generation": 3,
+ "score_quick_train": -0.5588704969488497,
+ "lift_train_quick": 0.11231437922331604
+}

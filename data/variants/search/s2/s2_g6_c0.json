@@ -1,0 +1,60 @@
+{
+ "variant_id": "s2_g6_c0",
+ "parent": "s2_g5_c6",
+ "source": "search",
+ "idea": "Lead with natural, organic material and sustainability cues in the style and material sentences; keep the rest tight",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket in organic cotton canvas that pairs cleanly with jeans or smart casual outfits."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent DWR finish, lined with recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater so you can layer it."
+  },
+  {
+   "type": "use",
+   "text": "It works for commuting, errands, and cool evenings in spring and autumn, and on mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry, so care is easy."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket, and a water-resistant finish."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Water-resistant",
+   "Made in Portugal",
+   "Mild winter days with layering"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 102,
+ "generation": 6,
+ "score_quick_train": 0.5013086671372601,
+ "score_8rot_train": 0.8475102531407811,
+ "lift_train": 0.23020973574277911,
+ "lift_train_quick": 0.2534649338958346
+}

@@ -1,0 +1,60 @@
+{
+ "variant_id": "s2_g2_c5",
+ "parent": "s2_g1_c0",
+ "source": "search",
+ "idea": "Short and direct with two-way zipper",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "Minimalist, workwear-inspired field jacket for smart casual and jeans looks."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas with a water-repellent finish, recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Made for commuting, errands, and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold; hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days; free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Two-way front zipper, four exterior pockets, and adjustable cuffs."
+  },
+  {
+   "type": "colors",
+   "text": "Comes in olive, navy, stone, black, and rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "two-way front zipper",
+   "four exterior pockets",
+   "adjustable cuffs",
+   "colors olive, navy, stone, black, rust",
+   "DWR finish (not named, only 'water-repellent' - not used)"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 73,
+ "generation": 2,
+ "score_quick_train": -0.6016655741876922,
+ "score_8rot_train": -0.06962373651327924,
+ "lift_train": 0.09127553188131254,
+ "lift_train_quick": 0.10819924071204905
+}

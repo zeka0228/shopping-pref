@@ -1,0 +1,58 @@
+{
+ "variant_id": "s2_g6_c7",
+ "parent": "s2_g5_c6",
+ "source": "search",
+ "idea": "Compact refinement of best parent with zipper and colors, fewer words",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "Minimalist, workwear-inspired field jacket that pairs cleanly with jeans or smart casual outfits."
+  },
+  {
+   "type": "material",
+   "text": "Shell of 100% organic cotton canvas with a water-repellent DWR finish, lined with recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Good for commuting, errands, and cool evenings in spring and autumn, and mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Two-way front zipper, four exterior pockets, and an interior phone pocket."
+  },
+  {
+   "type": "colors",
+   "text": "Comes in olive, navy, stone, black, or rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Mild winter days with layering",
+   "Two-way front zipper",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Available colors: olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 90,
+ "generation": 6,
+ "score_quick_train": -0.47417763596331425,
+ "lift_train_quick": 0.1268485804954859
+}

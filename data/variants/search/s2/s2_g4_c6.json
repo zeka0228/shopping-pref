@@ -1,0 +1,58 @@
+{
+ "variant_id": "s2_g4_c6",
+ "parent": "s2_g2_c0",
+ "source": "search",
+ "idea": "Short and punchy sentences",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "Minimalist, workwear-inspired field jacket for smart casual outfits and jeans."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell, water-repellent DWR finish, recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits commuting, errands, and cool evenings in spring and autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days; free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, interior phone pocket, two-way front zipper, adjustable cuffs."
+  },
+  {
+   "type": "colors",
+   "text": "Olive, navy, stone, black, or rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Two-way front zipper",
+   "Adjustable cuffs",
+   "Available in olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 72,
+ "generation": 4,
+ "score_quick_train": -0.664095526274589,
+ "lift_train_quick": 0.10120881445256676
+}

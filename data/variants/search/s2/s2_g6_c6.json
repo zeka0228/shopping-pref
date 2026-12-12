@@ -1,0 +1,58 @@
+{
+ "variant_id": "s2_g6_c6",
+ "parent": "s2_g4_c0",
+ "source": "search",
+ "idea": "Direct answers: sentence openers state who it is for",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "For a minimalist look, this workwear-inspired field jacket pairs cleanly with jeans or smart casual outfits."
+  },
+  {
+   "type": "material",
+   "text": "It has a 100% organic cotton canvas shell with a water-repellent DWR finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "If you want a regular, true-to-size fit, it leaves room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "For commuting, errands, and cool evenings in spring and autumn, it fits right in, and mild winter days work with layers."
+  },
+  {
+   "type": "care",
+   "text": "To clean it, machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "It ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "You get four exterior pockets, an interior phone pocket, and a water-resistant finish."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Mild winter days with layering",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Water-resistant",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 105,
+ "generation": 6,
+ "score_quick_train": -0.7251027971785496,
+ "lift_train_quick": 0.08402750808121102
+}

@@ -1,0 +1,57 @@
+{
+ "variant_id": "s2_g1_c0",
+ "parent": "original",
+ "source": "search",
+ "idea": "Lead with natural material and sustainability cues, then minimalist style",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs easily with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent finish, lined with recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "use",
+   "text": "Wear it for errands, commuting, and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket, and a two-way front zipper."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets, interior phone pocket, two-way front zipper",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 82,
+ "generation": 1,
+ "score_quick_train": -0.9117293242597255,
+ "score_8rot_train": -0.4100403310937262,
+ "lift_train": 0.019938484778423637,
+ "lift_train_quick": 0.06759333734245487
+}

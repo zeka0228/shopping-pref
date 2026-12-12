@@ -1,0 +1,58 @@
+{
+ "variant_id": "s2_g7_c6",
+ "parent": "new",
+ "source": "search",
+ "idea": "Bolder: field jacket identity and Portugal origin",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A true field jacket in a minimalist, workwear-inspired design that sits well with jeans or smart casual outfits."
+  },
+  {
+   "type": "material",
+   "text": "Its shell is 100% organic cotton canvas with a water-repellent DWR finish, and the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit that runs true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Wear it for commuting, errands, and cool evenings from spring to autumn, or on mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  },
+  {
+   "type": "features",
+   "text": "Two-way front zipper, four exterior pockets, and a corduroy-lined collar."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "made in Portugal",
+   "two-way front zipper",
+   "four exterior pockets",
+   "corduroy-lined collar",
+   "mild winter days with layers"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 96,
+ "generation": 7,
+ "score_quick_train": -0.3499238439136659,
+ "lift_train_quick": 0.10057659179551592
+}

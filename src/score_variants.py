@@ -30,6 +30,7 @@ def main():
     ap.add_argument("variants", nargs="+")
     ap.add_argument("--tag", default="run")
     ap.add_argument("--experiment", default="baseline", help="MLflow experiment name")
+    ap.add_argument("--query-style", default="conversational", choices=["conversational", "keyword"])
     ap.add_argument("--products", default=None, help="products file (default data/products.json)")
     a = ap.parse_args()
     files = [f for pat in a.variants for f in sorted(glob.glob(pat))]
@@ -42,7 +43,7 @@ def main():
             out.unlink()
         t = time.time()
         prods = load_products(Path(a.products)) if a.products else load_products()
-        rows = [sc.score_job(j) for j in iter_jobs(load_queries(), prods, variant=v)]
+        rows = [sc.score_job(j) for j in iter_jobs(load_queries(), prods, variant=v, query_style=a.query_style)]
         torch.cuda.synchronize()
         append_jsonl(out, rows)
         results[v["variant_id"]] = rows

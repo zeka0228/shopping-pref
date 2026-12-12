@@ -1,0 +1,56 @@
+{
+ "variant_id": "s2_g2_c6",
+ "parent": "s2_g1_c1",
+ "source": "search",
+ "idea": "Portugal origin and corduroy collar detail",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A field jacket in a minimalist, workwear-inspired style that pairs with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "Its shell is 100% organic cotton canvas with a water-repellent finish, and the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "It is a regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "It works for walking around town, commuting, and errands from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Care is simple: machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "It ships within 2 days, and you can return it free within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "A corduroy-lined collar and an interior phone pocket add useful detail."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "corduroy-lined collar",
+   "interior phone pocket",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 95,
+ "generation": 2,
+ "score_quick_train": -1.313808479493938,
+ "lift_train_quick": 0.00052625224476562
+}

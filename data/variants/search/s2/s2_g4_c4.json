@@ -1,0 +1,57 @@
+{
+ "variant_id": "s2_g4_c4",
+ "parent": "s2_g3_c5",
+ "source": "search",
+ "idea": "Season versatility with layering and colors",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that works with smart casual outfits and jeans."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent DWR finish, and the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Wear it for commuting and errands in spring and autumn, or on mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "colors",
+   "text": "Comes in olive, navy, stone, black, or rust."
+  },
+  {
+   "type": "features",
+   "text": "Water-resistant, with four exterior pockets."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Mild winter days with layering",
+   "Available in olive, navy, stone, black, rust",
+   "Water-resistant",
+   "Four exterior pockets"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 86,
+ "generation": 4,
+ "score_quick_train": -0.4691554086271756,
+ "lift_train_quick": 0.12095840108255136
+}

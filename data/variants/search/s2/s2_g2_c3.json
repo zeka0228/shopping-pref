@@ -1,0 +1,57 @@
+{
+ "variant_id": "s2_g2_c3",
+ "parent": "s2_g1_c1",
+ "source": "search",
+ "idea": "Colors and office style",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A clean, minimalist field jacket with workwear-inspired lines that suits a smart casual office."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent DWR finish and recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with space for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "A good pick for commuting, errands, and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, then hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Orders ship within 2 days, and returns are free for 30 days."
+  },
+  {
+   "type": "colors",
+   "text": "Choose olive, navy, stone, black, or rust."
+  },
+  {
+   "type": "features",
+   "text": "A corduroy-lined collar and adjustable cuffs add detail."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "DWR finish",
+   "colors olive, navy, stone, black, rust",
+   "corduroy-lined collar",
+   "adjustable cuffs"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 85,
+ "generation": 2,
+ "score_quick_train": -1.3750040862945916,
+ "lift_train_quick": -0.024573781832292713
+}

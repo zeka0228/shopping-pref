@@ -1,0 +1,57 @@
+{
+ "variant_id": "s2_g6_c5",
+ "parent": "s2_g5_c6",
+ "source": "search",
+ "idea": "Bold: material-first phrasing even in style sentence, natural fabric and easy wash",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist field jacket in workwear-inspired organic cotton canvas, easy to wear with jeans or smart casual outfits."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent DWR finish, and the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "It works for commuting, errands, and walking around town on cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold and hang dry, so it is simple to keep clean."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket, and a two-way front zipper."
+  },
+  {
+   "type": "colors",
+   "text": "Available in olive, navy, stone, black, or rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Two-way front zipper",
+   "Available colors: olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 106,
+ "generation": 6,
+ "score_quick_train": -0.18710627924198767,
+ "lift_train_quick": 0.19034389840182797
+}
