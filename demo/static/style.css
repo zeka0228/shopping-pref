@@ -173,3 +173,5 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
 .rk span { color: var(--text-secondary); }
 .rk.me { background: var(--mark); font-weight: 700; }
 .rank-col { margin-top: 12px; }
+
+.import input.locked { background: var(--line); color: var(--text-secondary); cursor: not-allowed; }

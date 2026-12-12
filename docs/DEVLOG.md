@@ -496,3 +496,7 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 
 ### 04:07 되돌림 — PR #43 (user request 04:06: "더 망가졌잖아 그냥 이전버전으로 돌려")
 - PR #43 (talk defaults for the link / PDF buttons) reverted; the PC demo worktree is back on the PR #42 merge (6c399b9). The user did not say what broke; not investigated before reverting.
+
+### 04:15 PDF 칸 잠금 (user request 04:14)
+- After a PDF upload the address box shows "PDF: <file name>" and is locked (grey, read-only); the link button turns into "초기화", which clears and unlocks the box and turns back into "링크 읽기". Nothing else changed. The browser does not expose a file's full path, so the box shows the file name.
+- Mock-mode browser run: PDF → full flow → 초기화 → link → full flow, no errors. PC check before merging (lesson from PR #43).

@@ -113,7 +113,17 @@ function fillFromExtract(r) {
   $("import-note").innerHTML = esc(bits.join(" ")) + (img ? ` <span class="note-img">이미지 ${img}개는 읽지 않았습니다(이미지 속 사실은 추후 구축).</span>` : "");
   $("sample-note").textContent = "";
 }
+// after a PDF upload the address box shows the file and is locked; the link button becomes "초기화" (user 04:14)
+function lockForPdf(name) {
+  $("url").value = `PDF: ${name}`; $("url").readOnly = true; $("url").classList.add("locked");
+  $("fetch").textContent = "초기화"; $("fetch").dataset.mode = "reset";
+}
+function unlockUrl() {
+  $("url").value = ""; $("url").readOnly = false; $("url").classList.remove("locked");
+  $("fetch").textContent = "링크 읽기"; $("fetch").dataset.mode = "";
+}
 $("fetch").onclick = async () => {
+  if ($("fetch").dataset.mode === "reset") { unlockUrl(); return; }
   const btn = $("fetch"); busy(btn, true, "읽는 중…");
   try { fillFromExtract(await api("/api/extract", { method: "POST", body: JSON.stringify({ url: $("url").value.trim() }) })); }
   catch (e) { $("import-note").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
@@ -125,6 +135,7 @@ $("pdf").onchange = async (e) => {
   try {
     const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
     fillFromExtract(await api("/api/extract", { method: "POST", body: JSON.stringify({ pdf_b64: b64, pdf_name: f.name }) }));
+    lockForPdf(f.name);
   } catch (err) { $("import-note").innerHTML = `<span class="err">${esc(err.message)}</span>`; }
   e.target.value = "";
 };
