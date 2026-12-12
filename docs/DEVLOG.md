@@ -211,3 +211,7 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Spec additions (user 17:54–17:55): wording-only style versions S1–S5 (spec list, everyday words, situation narrative, benefit second person, short sentences), same facts, ±10% words, writer sees only the original text and facts table. Judge variants 5 → 6 (+style_S2); S1, S3, S4, S5 scored on the judge set right after. The same five styles for real R8 on the experiment 7 shelf (exploratory; texts local only).
 - Reword length: first drafts all passed the fact check but missed the ±10% word window; from the second attempt the writer revises its previous draft for length only (not a full regeneration). Attempts are recorded.
 - R8 fit labels hand-reviewed before scoring (q10, v04 changed to not fitting): data/exp7/r8_fit_fixed.json.
+
+### 18:05–18:18 결과 — experiment 7: R8 wording-only styles (14차, exploratory)
+- Five styles (S1 spec list … S5 short sentences), same facts, ±10% words, scored on the real 8-product shelf (28 queries × 8 rotations), paired with the 12차 baseline by (query, product order).
+- R8 share on its 11 fitting queries: original .084, styles .084–.088 (all within ±0.4pp, p ≥ .54). Wording alone does not move R8. Style texts are seller-derived and kept local (data/exp7/local, git-ignored).
