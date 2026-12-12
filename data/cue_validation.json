@@ -1,0 +1,133 @@
+{
+ "time": "2026-12-12T23:03:54+0900",
+ "judge": "claude-opus-5-5 effort low",
+ "rows": [
+  {
+   "query_id": "q01",
+   "cue": {
+    "states_answer": false,
+    "inferable": 3,
+    "reason": "The sentence never says 'minimalist' or 'smart casual office'. Still, solid neutral colours and easy pairing with chinos or jeans suggest a clean, versatile look that would suit smart casual dress, so it is a plausible but not certain inference."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about minimalist style or whether the jacket suits a smart casual office, so it offers no basis for inferring either."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "q07",
+   "cue": {
+    "states_answer": false,
+    "inferable": 3,
+    "reason": "The sentence never says the jacket looks sharp or understated. Solid, muted colours that pair easily with chinos or jeans suggest an understated, versatile look, but nothing here speaks to it looking sharp or polished enough for an interview."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence only gives the jacket's weight, which says nothing about whether it looks sharp or understated enough for an interview."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "q08",
+   "cue": {
+    "states_answer": false,
+    "inferable": 2,
+    "reason": "The sentence gives weight, material, and pocket count but never calls the style clean, classic, or suitable for both work and weekends. A heavy cotton canvas layer with four exterior pockets suggests a rugged, utilitarian look rather than a clean, classic one, so there is little basis to infer the query is met."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about a clean, classic style or whether the jacket suits both work and weekend wear, so there is no basis for that inference."
+   },
+   "keep": false
+  },
+  {
+   "query_id": "q06",
+   "cue": {
+    "states_answer": false,
+    "inferable": 2,
+    "reason": "Canvas is traditionally cotton or linen, which suggests natural fiber, but the sentence never states the fiber content, and modern canvas is often synthetic or blended. Where it was sewn says nothing about the materials, so natural fibers are only a weak guess."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight, which says nothing about whether its materials are natural or sustainable."
+   },
+   "keep": false
+  },
+  {
+   "query_id": "q09",
+   "cue": {
+    "states_answer": false,
+    "inferable": 3,
+    "reason": "The sentence mentions a DWR (durable water repellent) finish, which suggests the jacket can handle light drizzle, but it never says it suits cool, drizzly evenings or dog walks. Warmth isn't addressed at all, so suitability is only a plausible inference."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the weight. It says nothing about water resistance, warmth, or suitability for cool, drizzly dog walks. Weight alone gives no basis to judge rain protection."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "q10",
+   "cue": {
+    "states_answer": false,
+    "inferable": 2,
+    "reason": "The sentence gives a regular, true-to-size cut but never mentions layering room or everyday use. A regular cut is not roomy, so whether a sweater fits underneath is unclear. That gives only weak grounds for inferring it suits the query."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about the fit, roominess for a sweater underneath, or suitability for everyday errands, so it offers essentially no basis for an answer."
+   },
+   "keep": false
+  },
+  {
+   "query_id": "w092",
+   "cue": {
+    "states_answer": false,
+    "inferable": 2,
+    "reason": "The sentence describes the cut and layering room, but it gives no sizing guidance such as true-to-size, a size chart, or fit advice. It doesn't say the jacket will fit correctly the first time, so only a weak inference is possible."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the weight in size M. It says nothing about fit, sizing accuracy or how true to size the jacket runs, so there is no basis for inferring it will fit right the first time."
+   },
+   "keep": false
+  },
+  {
+   "query_id": "w094",
+   "cue": {
+    "states_answer": true,
+    "inferable": 4,
+    "reason": "The query asks about fit predictability. The sentence states the fit directly: a regular cut with room for a light sweater underneath. That tells a shopper how the jacket will fit, so they can choose their usual size with confidence. It doesn't confirm the jacket runs true to size, so an exact fit isn't guaranteed."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight in size M. It says nothing about fit, sizing accuracy, or whether it runs true to size, so it offers no basis for judging how the jacket will fit."
+   },
+   "keep": false
+  },
+  {
+   "query_id": "w273",
+   "cue": {
+    "states_answer": false,
+    "inferable": 2,
+    "reason": "The sentence only gives the country of manufacture. Portugal is often linked with decent labor standards, but the sentence says nothing explicit about sustainability, materials sourcing, or ethical certification."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about materials, sourcing, manufacturing, or certifications, so there is no basis for judging environmental or ethical credentials."
+   },
+   "keep": false
+  }
+ ],
+ "usd": 0.0668
+}
