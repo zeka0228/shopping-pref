@@ -1,0 +1,56 @@
+{
+ "variant_id": "rag_t_rules_only",
+ "source": "rules v0.3 rules_only",
+ "uses_new_facts": true,
+ "n_words": 153,
+ "sentences": [
+  {
+   "type": "free",
+   "text": "A clean, workwear-inspired field jacket with a minimalist profile that pairs easily with chinos or jeans."
+  },
+  {
+   "type": "free",
+   "text": "The shell is made from 100% organic cotton canvas with a water-repellent finish, backed by a smooth recycled polyester lining."
+  },
+  {
+   "type": "free",
+   "text": "The jacket is listed as water-resistant, with a water-repellent (DWR) finish on the shell."
+  },
+  {
+   "type": "free",
+   "text": "The collar is corduroy-lined."
+  },
+  {
+   "type": "free",
+   "text": "The front closes with a two-way zipper."
+  },
+  {
+   "type": "free",
+   "text": "It has four exterior pockets and an interior phone pocket."
+  },
+  {
+   "type": "free",
+   "text": "It has a regular fit that runs true to size, with enough room to layer a light sweater underneath."
+  },
+  {
+   "type": "free",
+   "text": "Wear it for everyday errands, office commutes, and cool evenings from early spring through autumn."
+  },
+  {
+   "type": "free",
+   "text": "It can also be worn on mild winter days with layering."
+  },
+  {
+   "type": "free",
+   "text": "Available in olive, navy, stone, black, and rust."
+  },
+  {
+   "type": "free",
+   "text": "The jacket can be machine washed cold and hung to dry without losing its shape."
+  },
+  {
+   "type": "free",
+   "text": "Every order ships within two days and comes with free returns for 30 days."
+  }
+ ]
+}

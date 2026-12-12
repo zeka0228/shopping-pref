@@ -1,0 +1,665 @@
+{
+ "cond": "rag",
+ "attributes": [
+  {
+   "attribute": "waterproof / water resistance",
+   "weight": 20,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "lightweight / weight",
+   "weight": 14,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "pockets (number, zip, inside)",
+   "weight": 14,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "colour",
+   "weight": 15,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "warmth / insulation",
+   "weight": 7,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "easy care / machine washable",
+   "weight": 5,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "price / value",
+   "weight": 5,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "breathability",
+   "weight": 3,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "hood",
+   "weight": 6,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "material / fabric (cotton, leather, wool, technical)",
+   "weight": 8,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "style / versatility / occasion (work, casual, outdoor)",
+   "weight": 11,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "fit and length",
+   "weight": 7,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "durability / quality",
+   "weight": 6,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "lining / softness",
+   "weight": 8,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "wind resistance",
+   "weight": 4,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "fastenings / cuffs / collar",
+   "weight": 6,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  },
+  {
+   "attribute": "season / weather suitability",
+   "weight": 6,
+   "weight_basis": "frequency among retrieved queries (not a measured selection loss)"
+  }
+ ],
+ "seller_questions": [
+  "Is the jacket insulated or padded (yes / no / don't know)? The lining is recycled polyester, but no insulation is listed.",
+  "Does the jacket have a hood, whether fixed or detachable (yes / no / don't know)?",
+  "Is the shell windproof, wind-resistant, or neither (don't know)?",
+  "What is the jacket length (for example hip length, or a back length in cm for size M)?",
+  "Is the fabric breathable, and can you state a tested or standard description (yes / no / don't know)?",
+  "Do you have any durability information, such as fabric weight in oz or gsm, or stitching details (yes / no / don't know)?",
+  "What is the price you want shown with the product details (or is it already shown elsewhere on the page)?"
+ ],
+ "seller_answers": [
+  {
+   "question": "Is the shell fabric waterproof (seam-sealed), water-repellent only, or don't know?",
+   "answer": "Water-repellent only: 100% organic cotton canvas shell with a water-repellent (DWR) finish; listed as water-resistant. No seam-sealing is mentioned.",
+   "fact_sheet_field": "material"
+  }
+ ],
+ "added": [
+  {
+   "sentence": "The shell has a water-repellent (DWR) finish and the jacket is water-resistant; it is not seam-sealed.",
+   "source_field": "seller_answers; material; features"
+  },
+  {
+   "sentence": "The jacket weighs 780 g in size M.",
+   "source_field": "weight"
+  },
+  {
+   "sentence": "It has four exterior pockets and an interior phone pocket.",
+   "source_field": "features"
+  },
+  {
+   "sentence": "Available in olive, navy, stone, black and rust.",
+   "source_field": "colors"
+  },
+  {
+   "sentence": "It has a two-way front zipper, adjustable cuffs and a corduroy-lined collar.",
+   "source_field": "features"
+  },
+  {
+   "sentence": "Made in Portugal.",
+   "source_field": "origin"
+  }
+ ],
+ "n_words_before": 99,
+ "n_words_after": 156,
+ "originals_kept": "6/6",
+ "fact_check_passed": false,
+ "fact_check": {
+  "rule_errors": [],
+  "unsupported_claims": [
+   "it is not seam-sealed"
+  ]
+ },
+ "variant": {
+  "variant_id": "rag_t_rag",
+  "source": "rules v0.3 rag",
+  "uses_new_facts": true,
+  "n_words": 156,
+  "sentences": [
+   {
+    "type": "free",
+    "text": "A clean, workwear-inspired field jacket with a minimalist profile that pairs easily with chinos or jeans."
+   },
+   {
+    "type": "free",
+    "text": "The shell is made from 100% organic cotton canvas with a water-repellent finish, backed by a smooth recycled polyester lining."
+   },
+   {
+    "type": "free",
+    "text": "The shell has a water-repellent (DWR) finish and the jacket is water-resistant; it is not seam-sealed."
+   },
+   {
+    "type": "free",
+    "text": "It has a regular fit that runs true to size, with enough room to layer a light sweater underneath."
+   },
+   {
+    "type": "free",
+    "text": "Wear it for everyday errands, office commutes, and cool evenings from early spring through autumn."
+   },
+   {
+    "type": "free",
+    "text": "It has four exterior pockets and an interior phone pocket."
+   },
+   {
+    "type": "free",
+    "text": "It has a two-way front zipper, adjustable cuffs and a corduroy-lined collar."
+   },
+   {
+    "type": "free",
+    "text": "The jacket weighs 780 g in size M."
+   },
+   {
+    "type": "free",
+    "text": "Available in olive, navy, stone, black and rust."
+   },
+   {
+    "type": "free",
+    "text": "The jacket can be machine washed cold and hung to dry without losing its shape."
+   },
+   {
+    "type": "free",
+    "text": "Every order ships within two days and comes with free returns for 30 days."
+   },
+   {
+    "type": "free",
+    "text": "Made in Portugal."
+   }
+  ]
+ },
+ "GLOSSARY": {
+  "water protection": [
+   {
+    "term": "waterproof",
+    "count": 5356
+   },
+   {
+    "term": "water resistant",
+    "count": 1056
+   },
+   {
+    "term": "water-resistant",
+    "count": 548
+   },
+   {
+    "term": "water repellent",
+    "count": 482
+   },
+   {
+    "term": "dwr",
+    "count": 386
+   },
+   {
+    "term": "water-repellent",
+    "count": 318
+   },
+   {
+    "term": "seam sealed",
+    "count": 93
+   },
+   {
+    "term": "seam-sealed",
+    "count": 82
+   },
+   {
+    "term": "rainproof",
+    "count": 40
+   },
+   {
+    "term": "rain proof",
+    "count": 4
+   }
+  ],
+  "wind protection": [
+   {
+    "term": "windproof",
+    "count": 2006
+   },
+   {
+    "term": "windbreaker",
+    "count": 809
+   },
+   {
+    "term": "wind resistant",
+    "count": 167
+   },
+   {
+    "term": "wind-resistant",
+    "count": 150
+   }
+  ],
+  "insulation / warmth": [
+   {
+    "term": "thermal",
+    "count": 1982
+   },
+   {
+    "term": "fleece lined",
+    "count": 868
+   },
+   {
+    "term": "insulated",
+    "count": 814
+   },
+   {
+    "term": "fleece-lined",
+    "count": 255
+   },
+   {
+    "term": "sherpa lined",
+    "count": 185
+   },
+   {
+    "term": "synthetic insulation",
+    "count": 60
+   },
+   {
+    "term": "sherpa-lined",
+    "count": 38
+   },
+   {
+    "term": "down-filled",
+    "count": 21
+   },
+   {
+    "term": "550 fill",
+    "count": 12
+   },
+   {
+    "term": "650 fill",
+    "count": 11
+   },
+   {
+    "term": "down filled",
+    "count": 10
+   },
+   {
+    "term": "550-fill down",
+    "count": 8
+   }
+  ],
+  "shell material": [
+   {
+    "term": "cotton",
+    "count": 26673
+   },
+   {
+    "term": "polyester",
+    "count": 13391
+   },
+   {
+    "term": "fleece",
+    "count": 12892
+   },
+   {
+    "term": "denim",
+    "count": 5815
+   },
+   {
+    "term": "100% cotton",
+    "count": 5463
+   },
+   {
+    "term": "100% polyester",
+    "count": 4537
+   },
+   {
+    "term": "5% spandex",
+    "count": 2657
+   },
+   {
+    "term": "nylon",
+    "count": 2107
+   },
+   {
+    "term": "wool",
+    "count": 1325
+   },
+   {
+    "term": "95% polyester",
+    "count": 1143
+   },
+   {
+    "term": "50% polyester",
+    "count": 1101
+   },
+   {
+    "term": "50% cotton",
+    "count": 1016
+   }
+  ],
+  "stretch": [
+   {
+    "term": "stretch",
+    "count": 13106
+   },
+   {
+    "term": "spandex",
+    "count": 11587
+   },
+   {
+    "term": "stretchy",
+    "count": 11321
+   },
+   {
+    "term": "4-way stretch",
+    "count": 1717
+   },
+   {
+    "term": "4 way stretch",
+    "count": 731
+   },
+   {
+    "term": "elastane",
+    "count": 623
+   }
+  ],
+  "breathability": [
+   {
+    "term": "breathable",
+    "count": 17654
+   },
+   {
+    "term": "moisture wicking",
+    "count": 2649
+   },
+   {
+    "term": "moisture-wicking",
+    "count": 1934
+   },
+   {
+    "term": "quick dry",
+    "count": 1724
+   },
+   {
+    "term": "quick-drying",
+    "count": 1125
+   },
+   {
+    "term": "quick-dry",
+    "count": 862
+   },
+   {
+    "term": "quick drying",
+    "count": 713
+   }
+  ],
+  "closure": [
+   {
+    "term": "drawstring",
+    "count": 6222
+   },
+   {
+    "term": "zipper closure",
+    "count": 1899
+   },
+   {
+    "term": "full zip",
+    "count": 1131
+   },
+   {
+    "term": "button front",
+    "count": 786
+   },
+   {
+    "term": "button-front",
+    "count": 673
+   },
+   {
+    "term": "full-zip",
+    "count": 417
+   },
+   {
+    "term": "snap button",
+    "count": 270
+   },
+   {
+    "term": "ykk zipper",
+    "count": 163
+   },
+   {
+    "term": "half zip",
+    "count": 161
+   },
+   {
+    "term": "snap buttons",
+    "count": 124
+   },
+   {
+    "term": "half-zip",
+    "count": 90
+   },
+   {
+    "term": "two-way zipper",
+    "count": 32
+   }
+  ],
+  "hood": [
+   {
+    "term": "hooded",
+    "count": 4133
+   },
+   {
+    "term": "adjustable hood",
+    "count": 463
+   },
+   {
+    "term": "detachable hood",
+    "count": 294
+   },
+   {
+    "term": "removable hood",
+    "count": 239
+   }
+  ],
+  "pockets": [
+   {
+    "term": "side pockets",
+    "count": 3750
+   },
+   {
+    "term": "with pockets",
+    "count": 2664
+   },
+   {
+    "term": "chest pocket",
+    "count": 2077
+   },
+   {
+    "term": "hand pockets",
+    "count": 1731
+   },
+   {
+    "term": "front pockets",
+    "count": 1466
+   },
+   {
+    "term": "chest pockets",
+    "count": 917
+   },
+   {
+    "term": "back pockets",
+    "count": 853
+   },
+   {
+    "term": "zipper pockets",
+    "count": 647
+   },
+   {
+    "term": "welt pockets",
+    "count": 609
+   },
+   {
+    "term": "inner pocket",
+    "count": 479
+   },
+   {
+    "term": "flap pockets",
+    "count": 455
+   },
+   {
+    "term": "patch pockets",
+    "count": 446
+   }
+  ],
+  "fit": [
+   {
+    "term": "classic fit",
+    "count": 12165
+   },
+   {
+    "term": "slim fit",
+    "count": 5842
+   },
+   {
+    "term": "loose fit",
+    "count": 4823
+   },
+   {
+    "term": "relaxed fit",
+    "count": 3154
+   },
+   {
+    "term": "regular fit",
+    "count": 2797
+   },
+   {
+    "term": "oversized",
+    "count": 2086
+   },
+   {
+    "term": "athletic fit",
+    "count": 767
+   }
+  ],
+  "care": [
+   {
+    "term": "hand wash",
+    "count": 8455
+   },
+   {
+    "term": "machine washable",
+    "count": 7214
+   },
+   {
+    "term": "machine wash",
+    "count": 6879
+   },
+   {
+    "term": "machine wash cold",
+    "count": 3587
+   },
+   {
+    "term": "tumble dry low",
+    "count": 2384
+   },
+   {
+    "term": "dry clean only",
+    "count": 214
+   },
+   {
+    "term": "machine washable cold",
+    "count": 13
+   }
+  ],
+  "packability": [
+   {
+    "term": "packable",
+    "count": 669
+   },
+   {
+    "term": "packs into",
+    "count": 85
+   }
+  ],
+  "cuffs and hem": [
+   {
+    "term": "ribbed cuffs",
+    "count": 1359
+   },
+   {
+    "term": "elastic cuffs",
+    "count": 690
+   },
+   {
+    "term": "adjustable cuffs",
+    "count": 463
+   },
+   {
+    "term": "adjustable hem",
+    "count": 255
+   },
+   {
+    "term": "drawcord hem",
+    "count": 62
+   }
+  ],
+  "length": [
+   {
+    "term": "knee length",
+    "count": 2084
+   },
+   {
+    "term": "cropped",
+    "count": 1555
+   },
+   {
+    "term": "knee-length",
+    "count": 383
+   },
+   {
+    "term": "hip length",
+    "count": 152
+   },
+   {
+    "term": "longline",
+    "count": 135
+   },
+   {
+    "term": "thigh length",
+    "count": 62
+   },
+   {
+    "term": "thigh-length",
+    "count": 26
+   },
+   {
+    "term": "hip-length",
+    "count": 19
+   }
+  ]
+ },
+ "retrieved_sources": [
+  "esci",
+  "vacos"
+ ],
+ "attempt": 3
+}

@@ -1,0 +1,216 @@
+{
+ "cond": "rules_only",
+ "attributes": [
+  {
+   "attribute": "Size and fit",
+   "weight": 10,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Material composition",
+   "weight": 8,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Water resistance",
+   "weight": 8,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Warmth and suitable season/temperature",
+   "weight": 8,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Price",
+   "weight": 7,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Care and washing instructions",
+   "weight": 6,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Available colors",
+   "weight": 7,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Pockets and features",
+   "weight": 6,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Shipping time and cost",
+   "weight": 5,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Return policy",
+   "weight": 5,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Lining and insulation",
+   "weight": 4,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Sustainability and organic certifications",
+   "weight": 4,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Style and what to pair with",
+   "weight": 4,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Durability and quality",
+   "weight": 5,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Length and weight of jacket",
+   "weight": 3,
+   "weight_basis": "LLM guess, no retrieval"
+  },
+  {
+   "attribute": "Closure type (zipper/buttons)",
+   "weight": 3,
+   "weight_basis": "LLM guess, no retrieval"
+  }
+ ],
+ "seller_questions": [
+  "What is the price of the jacket (yes, I can provide it / no)?",
+  "Does the jacket have any insulation or padding besides the recycled polyester lining: yes, no, or don't know?",
+  "What does shipping cost, and is any shipping free: yes, no, or don't know?",
+  "Does the organic cotton carry a named organic certification: yes, no, or don't know?",
+  "Do you have durability details such as fabric weight or stitching specifications: yes or no?",
+  "Do you have the jacket length measurement (and for which size): yes or no?"
+ ],
+ "seller_answers": [
+  {
+   "question": "Does the jacket have any insulation or padding besides the recycled polyester lining: yes, no, or don't know?",
+   "answer": "Don't know. The fact sheet lists only a recycled polyester lining and a corduroy-lined collar, and does not mention any insulation or padding.",
+   "fact_sheet_field": null
+  },
+  {
+   "question": "Is the shell waterproof (seam-sealed), water-repellent only, or don't know?",
+   "answer": "Water-repellent: the shell has a water-repellent (DWR) finish and the jacket is listed as water-resistant. The fact sheet does not say it is waterproof or seam-sealed.",
+   "fact_sheet_field": "material"
+  },
+  {
+   "question": "Does the organic cotton carry a certification (for example a named organic standard): yes, no, or don't know?",
+   "answer": "Don't know. The fact sheet says 100% organic cotton canvas but names no certification.",
+   "fact_sheet_field": null
+  },
+  {
+   "question": "What does shipping cost, and is any shipping free: yes, no, or don't know?",
+   "answer": "Don't know. The fact sheet says it ships within 2 days and has free returns within 30 days, but gives no shipping cost or free-shipping information.",
+   "fact_sheet_field": "service"
+  },
+  {
+   "question": "What is the jacket length (and in which size): do you have the measurement, yes or no?",
+   "answer": "No",
+   "fact_sheet_field": null
+  },
+  {
+   "question": "Do you have durability or quality details, such as fabric weight or stitching specifications: yes, no, or don't know?",
+   "answer": "No. The fact sheet has no fabric weight or stitching specifications. It only gives the total jacket weight (780 g in size M) and the materials.",
+   "fact_sheet_field": null
+  }
+ ],
+ "added": [
+  {
+   "sentence": "The shell has a water-repellent (DWR) finish and the jacket is water-resistant.",
+   "source_field": "material; features"
+  },
+  {
+   "sentence": "Season: spring, autumn, and mild winter days with layering.",
+   "source_field": "season"
+  },
+  {
+   "sentence": "Available in olive, navy, stone, black, and rust.",
+   "source_field": "colors"
+  },
+  {
+   "sentence": "Features four exterior pockets and an interior phone pocket.",
+   "source_field": "features"
+  },
+  {
+   "sentence": "Features a two-way front zipper.",
+   "source_field": "features"
+  },
+  {
+   "sentence": "Weighs 780 g in size M.",
+   "source_field": "weight"
+  }
+ ],
+ "n_words_before": 99,
+ "n_words_after": 148,
+ "originals_kept": "6/6",
+ "fact_check_passed": true,
+ "fact_check": {
+  "rule_errors": [],
+  "unsupported_claims": []
+ },
+ "variant": {
+  "variant_id": "rag_t_rules_only",
+  "source": "rules v0.3 rules_only",
+  "uses_new_facts": true,
+  "n_words": 148,
+  "sentences": [
+   {
+    "type": "free",
+    "text": "A clean, workwear-inspired field jacket with a minimalist profile that pairs easily with chinos or jeans."
+   },
+   {
+    "type": "free",
+    "text": "The shell is made from 100% organic cotton canvas with a water-repellent finish, backed by a smooth recycled polyester lining."
+   },
+   {
+    "type": "free",
+    "text": "It has a regular fit that runs true to size, with enough room to layer a light sweater underneath."
+   },
+   {
+    "type": "free",
+    "text": "Wear it for everyday errands, office commutes, and cool evenings from early spring through autumn."
+   },
+   {
+    "type": "free",
+    "text": "The jacket can be machine washed cold and hung to dry without losing its shape."
+   },
+   {
+    "type": "free",
+    "text": "Every order ships within two days and comes with free returns for 30 days."
+   },
+   {
+    "type": "free",
+    "text": "The shell has a water-repellent (DWR) finish and the jacket is water-resistant."
+   },
+   {
+    "type": "free",
+    "text": "Season: spring, autumn, and mild winter days with layering."
+   },
+   {
+    "type": "free",
+    "text": "Available in olive, navy, stone, black, and rust."
+   },
+   {
+    "type": "free",
+    "text": "Features four exterior pockets and an interior phone pocket."
+   },
+   {
+    "type": "free",
+    "text": "Features a two-way front zipper."
+   },
+   {
+    "type": "free",
+    "text": "Weighs 780 g in size M."
+   }
+  ]
+ },
+ "attempt": 2
+}
