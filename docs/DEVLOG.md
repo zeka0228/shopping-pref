@@ -100,3 +100,12 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 
 ### 15:3x 오류 — GitHub CLI not logged in
 - `gh auth status`: not logged in, so the private repository cannot be created from here yet. Waiting for the owner to run `gh auth login` once.
+
+### 15:28 작업 — GitHub
+- `gh auth status`: zeka0228 (owner logged in). Created private repo https://github.com/zeka0228/shopping-pref.
+- Before push: no `.env`, model files, `mlflow.db`, `mlartifacts/`, `runs/` or `data/realistic/raw/` tracked; history scanned for API-key/token patterns (none).
+- Local history rewritten to drop the `Co-Authored-By` trailer from the 2 existing commits (not yet pushed then). Author zeka0228 / jhim0228@gmail.com.
+- Branches: `main` and `develop` = initial work (0d4e2b0); work branch `12_12_develop` → PR #1 → merged into develop.
+
+### 15:30 작업 — numbered experiment notes (owner: "중간 성과들도 모두 옵시디언에 n차 실험 기록")
+- Vault `프로젝트 플랜\실험 기록\`: `00 실험 기록 목차`, `1차`–`4차 실험 기록` (retroactive). The earlier note `실험 0 과 최종 기준선` now only links to 3차/4차.
