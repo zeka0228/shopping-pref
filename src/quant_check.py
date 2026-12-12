@@ -30,23 +30,27 @@ QPATH = Path(os.getenv("QUERIES", "data/queries.json"))
 class Bf16Scorer(score_gemma.LocalScorer):
     @staticmethod
     def _device_map(model_name, cpu_mods) -> dict:
-        from accelerate import infer_auto_device_map, init_empty_weights
+        """Leaf-module map as in the nf4 setup (cpu_mods on CPU, rest on GPU), then move whole text decoder
+        layers, last first, to CPU until the GPU part (bf16 weights) fits in GPU_GIB."""
+        import re
+        from accelerate import init_empty_weights
         from transformers import AutoConfig, AutoModelForCausalLM
+        dm = score_gemma.LocalScorer._device_map(model_name, cpu_mods)
         with init_empty_weights():
             meta = AutoModelForCausalLM.from_config(AutoConfig.from_pretrained(model_name))
-        layer_cls = {type(m).__name__ for n, m in meta.named_modules() if n.endswith("layers.0")}
-        dm = infer_auto_device_map(meta, max_memory={0: f"{GPU_GIB}GiB", "cpu": "26GiB"}, dtype=torch.bfloat16,
-                                   no_split_module_classes=sorted(layer_cls))
-        for k in list(dm):
-            if any(c in k for c in cpu_mods):
-                dm[k] = "cpu"
-        # make sure the CPU-only modules are on cpu even if grouped under a parent key
-        for c in cpu_mods:
-            for n, _ in meta.named_modules():
-                if n.endswith(c) and not any(n.startswith(k) for k in dm if dm[k] == "cpu"):
-                    dm[n] = "cpu"
-        on_cpu = sorted(k for k, v in dm.items() if v == "cpu")
-        print(f"[info] bf16 device map: {sum(v == 0 for v in dm.values())} groups on GPU, cpu: {on_cpu[:12]}", file=sys.stderr)
+        size = {n: sum(p.numel() for p in m.parameters(recurse=False)) * 2 for n, m in meta.named_modules()}
+        gpu = lambda: sum(size.get(k, 0) for k, v in dm.items() if v == 0) / 2**30
+        layer_re = re.compile(r"^(.*language_model.*\.layers\.(\d+))\.")
+        layers = sorted({(int(m.group(2)), m.group(1)) for k in dm if (m := layer_re.match(k + "."))}, reverse=True)
+        moved = []
+        for _, prefix in layers:
+            if gpu() <= GPU_GIB:
+                break
+            for k in dm:
+                if k == prefix or k.startswith(prefix + "."):
+                    dm[k] = "cpu"
+            moved.append(prefix.rsplit(".", 1)[-1])
+        print(f"[info] bf16: GPU weights {gpu():.2f} GiB; decoder layers on CPU: {sorted(map(int, moved))}", file=sys.stderr)
         return dm
 
 
