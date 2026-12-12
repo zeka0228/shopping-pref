@@ -1,0 +1,111 @@
+{
+ "variant_id": "v3_g1_c6",
+ "parent": "original",
+ "source": "search",
+ "idea": "Colors and style-led with direct answers",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A clean, minimalist field jacket with workwear inspiration, easy to wear with chinos or jeans."
+  },
+  {
+   "type": "colors",
+   "text": "Available in olive, navy, stone, black and rust."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit that runs true to size, with room for a light sweater."
+  },
+  {
+   "type": "material",
+   "text": "The shell is organic cotton canvas with a water-repellent finish; the lining is recycled polyester."
+  },
+  {
+   "type": "features",
+   "text": "It closes with a two-way front zipper and has four exterior pockets."
+  },
+  {
+   "type": "use",
+   "text": "Wear it on errands, office commutes and cool evenings from early spring through autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within two days with free returns for 30 days."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "colors olive, navy, stone, black, rust",
+   "two-way front zipper",
+   "four exterior pockets"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 92,
+ "generation": 1,
+ "score_quick_train": -12.12360379605594,
+ "score_8rot_train": -0.21781301320689972,
+ "lift_train": -0.07545331056316784,
+ "lift_train_quick": -0.05476219015698428,
+ "per_query_lift_quick": {
+  "w009": -0.0028,
+  "w010": -0.0929,
+  "w013": -0.2331,
+  "w014": -0.03,
+  "w024": -0.0749,
+  "w026": -0.0199,
+  "w032": -0.1043,
+  "w040": -0.0168,
+  "w086": -0.028,
+  "w089": -0.0,
+  "w092": -0.1006,
+  "w094": -0.062,
+  "w119": -0.0027,
+  "w120": 0.0014,
+  "w132": 0.1204,
+  "w136": -0.0213,
+  "w164": -0.0245,
+  "w166": 0.0465,
+  "w185": 0.0053,
+  "w188": 0.1075,
+  "w200": -0.3353,
+  "w219": -0.439,
+  "w276": -0.0014,
+  "w291": -0.006
+ },
+ "per_query_lift_8rot": {
+  "w009": -0.066,
+  "w010": -0.0519,
+  "w013": -0.3445,
+  "w014": -0.0061,
+  "w024": -0.069,
+  "w026": -0.0158,
+  "w032": -0.0947,
+  "w040": -0.0875,
+  "w086": -0.0159,
+  "w089": -0.0002,
+  "w092": -0.1313,
+  "w094": -0.0563,
+  "w119": -0.0035,
+  "w120": -0.0803,
+  "w132": 0.1364,
+  "w136": -0.0117,
+  "w164": -0.0457,
+  "w166": 0.0199,
+  "w185": 0.0012,
+  "w188": 0.0135,
+  "w200": -0.4464,
+  "w219": -0.4318,
+  "w276": -0.0018,
+  "w291": -0.0215
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "variant_id": "v3_g1_c7",
+ "parent": "original",
+ "source": "search",
+ "idea": "Easy throw-on simplicity: care, fit, zipper, pockets",
+ "sentences": [
+  {
+   "type": "use",
+   "text": "An easy layer for errands, office commutes and cool evenings from early spring through autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "features",
+   "text": "Two-way front zipper, four exterior pockets and an interior phone pocket."
+  },
+  {
+   "type": "style",
+   "text": "Minimalist, workwear-inspired field jacket for chinos or jeans."
+  },
+  {
+   "type": "material",
+   "text": "Organic cotton canvas shell, water-repellent finish, recycled polyester lining."
+  },
+  {
+   "type": "service",
+   "text": "Ships within two days; free returns for 30 days."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "two-way front zipper",
+   "four exterior pockets",
+   "interior phone pocket"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 69,
+ "generation": 1,
+ "score_quick_train": -14.956098947570004,
+ "lift_train_quick": -0.05587301419210059,
+ "per_query_lift_quick": {
+  "w009": -0.002,
+  "w010": -0.1815,
+  "w013": -0.0178,
+  "w014": -0.0248,
+  "w024": 0.1072,
+  "w026": -0.2079,
+  "w032": -0.1224,
+  "w040": -0.0512,
+  "w086": -0.0372,
+  "w089": -0.0001,
+  "w092": 0.0144,
+  "w094": -0.0851,
+  "w119": -0.0021,
+  "w120": -0.0055,
+  "w132": 0.738,
+  "w136": 0.048,
+  "w164": -0.263,
+  "w166": -0.2629,
+  "w185": -0.0568,
+  "w188": -0.199,
+  "w200": -0.3655,
+  "w219": -0.3549,
+  "w276": -0.0024,
+  "w291": -0.0064
+ }
+}

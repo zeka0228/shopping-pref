@@ -1,0 +1,113 @@
+{
+ "variant_id": "v3_g2_c7",
+ "parent": "new",
+ "source": "search",
+ "idea": "Comfort-focused: smooth lining, corduroy collar, layering room, weight, simple care",
+ "sentences": [
+  {
+   "type": "material",
+   "text": "Smooth recycled polyester lining under a 100% organic cotton canvas shell with a water-repellent finish."
+  },
+  {
+   "type": "features",
+   "text": "The collar is corduroy-lined, and the jacket has a two-way front zipper and an interior phone pocket."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "weight",
+   "text": "It weighs 780 g in size M."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "use",
+   "text": "Wear it on errands, office commutes and cool evenings from early spring through autumn, or on mild winter days with layers."
+  },
+  {
+   "type": "style",
+   "text": "Minimalist, workwear-inspired field jacket style that goes with chinos or jeans."
+  },
+  {
+   "type": "service",
+   "text": "Ships within two days; free returns for 30 days."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "corduroy-lined collar",
+   "two-way front zipper",
+   "interior phone pocket",
+   "weighs 780 g in size M",
+   "mild winter days with layering"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 97,
+ "generation": 2,
+ "score_quick_train": -0.04505863189171108,
+ "score_8rot_train": 0.2980351544862026,
+ "lift_train": -0.01036383572120747,
+ "lift_train_quick": 0.04489310546796569,
+ "per_query_lift_quick": {
+  "w009": 0.0015,
+  "w010": 0.0275,
+  "w013": -0.416,
+  "w014": -0.0292,
+  "w024": 0.1132,
+  "w026": 0.238,
+  "w032": 0.16,
+  "w040": 0.6993,
+  "w086": 0.0046,
+  "w089": 0.0001,
+  "w092": 0.0276,
+  "w094": -0.0832,
+  "w119": 0.0007,
+  "w120": 0.0305,
+  "w132": 0.7311,
+  "w136": 0.0482,
+  "w164": -0.0117,
+  "w166": 0.0214,
+  "w185": 0.0043,
+  "w188": 0.0576,
+  "w200": -0.1788,
+  "w219": -0.3583,
+  "w276": -0.0013,
+  "w291": -0.0098
+ },
+ "per_query_lift_8rot": {
+  "w009": -0.0613,
+  "w010": 0.0108,
+  "w013": -0.4597,
+  "w014": -0.0441,
+  "w024": -0.0505,
+  "w026": 0.1122,
+  "w032": 0.1567,
+  "w040": 0.3083,
+  "w086": 0.0014,
+  "w089": -0.0001,
+  "w092": -0.035,
+  "w094": -0.0657,
+  "w119": -0.0001,
+  "w120": 0.0263,
+  "w132": 0.7266,
+  "w136": 0.0471,
+  "w164": -0.1975,
+  "w166": 0.0041,
+  "w185": 0.0022,
+  "w188": 0.0302,
+  "w200": -0.3425,
+  "w219": -0.3923,
+  "w276": -0.0008,
+  "w291": -0.0251
+ }
+}

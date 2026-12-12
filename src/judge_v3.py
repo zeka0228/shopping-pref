@@ -34,13 +34,18 @@ def variant_files(search_best: str | None):
     return {"control_facts_only": ROOT / "data/variants/control_facts_only.json",
             "control_fact_pick": ROOT / "data/variants/v3/control_fact_pick.json",
             "search3_best": Path(sb),
-            "s2_g5_c6": ROOT / "data/variants/search_best_s2.json"}
+            "s2_g5_c6": ROOT / "data/variants/search_best_s2.json",
+            "style_S2": ROOT / "data/variants/v3/style_S2_T.json"}
 
 
-def score(search_best: str):
+STYLE_EXTRA = {f"style_S{i}": ROOT / f"data/variants/v3/style_S{i}_T.json" for i in (1, 3, 4, 5)}
+
+
+def score(search_best: str | None, which: str = "main"):
     from score_gemma import LocalScorer
     qs, prods, sc = judge_queries(), load_products(), LocalScorer()
-    for name, f in variant_files(search_best).items():
+    files = variant_files(search_best) if which == "main" else STYLE_EXTRA
+    for name, f in files.items():
         v = json.loads(f.read_text(encoding="utf-8"))
         rows = [sc.score_job(j) for j in iter_jobs(qs, prods, variant=v)]
         for r in rows:
@@ -77,7 +82,9 @@ def report():
     new_need = {q["id"] for q in qs if q["split"] == "judge_fit" and q["need_judge_only"]}
     base = [r for r in read_jsonl(RUNS / "v3_pool_original.jsonl") if r["query_id"] in fit | mis]
     rep = {}
-    for name in ("control_facts_only", "control_fact_pick", "search3_best", "s2_g5_c6"):
+    names = ["control_facts_only", "control_fact_pick", "search3_best", "s2_g5_c6", "style_S2"]
+    names += [n for n in STYLE_EXTRA if (RUNS / f"judge_v3_{n}.jsonl").exists()]
+    for name in names:
         rows = read_jsonl(RUNS / f"judge_v3_{name}.jsonl")
         rep[name] = {"fit": stats(rows, base, fit), "new_needs": stats(rows, base, new_need),
                      "misfit": stats(rows, base, mis)}
@@ -90,10 +97,22 @@ def report():
     lo, hi = boot_ci(diff)
     rep["expression_share"] = {"mean_pp": round(sum(diff) / len(diff), 2), "ci95": [round(lo, 2), round(hi, 2)],
                                "positive": lo > 0}
+    styles = sorted(n for n in names if n.startswith("style_"))
+    if len(styles) > 1:  # Holm adjustment over the style comparisons (pre-registered addition)
+        ps = sorted((rep[n]["fit"]["p_signflip"], n) for n in styles)
+        m, run = len(ps), 0.0
+        for i, (p, n) in enumerate(ps):
+            run = max(run, min(1.0, (m - i) * p))
+            rep[n]["fit"]["p_holm"] = round(run, 4)
+    base_fit = {q: sum(r["probs"]["T"] for r in base if r["query_id"] == q) / 8 for q in fit}
+    rep["original"] = {"fit_share": round(sum(base_fit.values()) / len(base_fit), 4)}
+    for n in names:
+        rows = [r for r in read_jsonl(RUNS / f"judge_v3_{n}.jsonl") if r["query_id"] in fit]
+        rep[n]["fit"]["share"] = round(sum(r["probs"]["T"] for r in rows) / len(rows), 4)
     OUT.write_text(json.dumps(rep, indent=1), encoding="utf-8")
-    for name in ("control_facts_only", "control_fact_pick", "search3_best", "s2_g5_c6"):
+    for name in names:
         f, nn, mm = rep[name]["fit"], rep[name]["new_needs"], rep[name]["misfit"]
-        print(f"{name:20} fit n={f['n']} {f['lift_pp']:+.1f}pp p={f['p_signflip']:.4f} drop>5pp {f['frac_drop_gt5']:.0%} "
+        print(f"{name:20} share {f['share']:.3f} p_holm {f.get('p_holm', '-')} fit n={f['n']} {f['lift_pp']:+.1f}pp p={f['p_signflip']:.4f} drop>5pp {f['frac_drop_gt5']:.0%} "
               f"(up {f['n_up']}/down {f['n_down']}) | new needs n={nn['n']} {nn['lift_pp']:+.1f} | misfit n={mm['n']} {mm['lift_pp']:+.1f}")
     print("primary:", rep["primary"], "expression share:", rep["expression_share"])
     try:
@@ -101,7 +120,7 @@ def report():
         import mlflow
         from tracking import _setup
         _setup("exp_search3_judge")
-        for name in ("control_facts_only", "control_fact_pick", "search3_best", "s2_g5_c6"):
+        for name in names:
             with mlflow.start_run(run_name=f"judge_{name}"):
                 for part in ("fit", "new_needs", "misfit"):
                     s = rep[name][part]
@@ -134,6 +153,7 @@ def bf16():
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "score":
-        score(sys.argv[sys.argv.index("--search-best") + 1])
+        score(sys.argv[sys.argv.index("--search-best") + 1] if "--search-best" in sys.argv else None,
+              "styles" if "--styles" in sys.argv else "main")
     else:
         {"report": report, "bf16": bf16}[cmd]()

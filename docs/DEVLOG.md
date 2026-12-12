@@ -215,3 +215,9 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 ### 18:05–18:18 결과 — experiment 7: R8 wording-only styles (14차, exploratory)
 - Five styles (S1 spec list … S5 short sentences), same facts, ±10% words, scored on the real 8-product shelf (28 queries × 8 rotations), paired with the 12차 baseline by (query, product order).
 - R8 share on its 11 fitting queries: original .084, styles .084–.088 (all within ±0.4pp, p ≥ .54). Wording alone does not move R8. Style texts are seller-derived and kept local (data/exp7/local, git-ignored).
+
+### 18:24–18:42 실행 — search round 3 (13차)
+- Fact units (train 24 × 4 rotations): all nine positive, +1.8 to +7.5pp; fact-pick control = mild winter + phone pocket + four pockets (119 words).
+- Search stopped after generation 2 by the pre-set patience rule (2 generations without beating the original's 8-rotation train score of 0). Note: the counter starts at the original, so generation 1 already counts as one stale generation.
+- Only 4 candidates had 8-rotation train scores, so dev selection compared 4 (design said top 5). Dev pp2: v3_g2_c6 −8.1 (best), v3_g1_c2 −10.8, v3_g2_c7 −13.9, v3_g1_c6 −20.1. Search-3 best fixed as v3_g2_c6 before the judge run.
+- Judge variants fixed: original, control_facts_only, control_fact_pick, v3_g2_c6, s2_g5_c6 (reference), style_S2; then style_S1, S3, S4, S5.
