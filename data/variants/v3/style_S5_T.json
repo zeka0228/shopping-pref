@@ -1,0 +1,92 @@
+{
+ "variant_id": "style_S5_T",
+ "source": "reword",
+ "style": "style_S5",
+ "sentences": [
+  {
+   "type": "free",
+   "text": "This is a field jacket."
+  },
+  {
+   "type": "free",
+   "text": "The style is clean and workwear-inspired."
+  },
+  {
+   "type": "free",
+   "text": "The profile is minimalist."
+  },
+  {
+   "type": "free",
+   "text": "It pairs easily with chinos or jeans."
+  },
+  {
+   "type": "free",
+   "text": "The shell is 100% organic cotton canvas."
+  },
+  {
+   "type": "free",
+   "text": "The shell has a water-repellent finish."
+  },
+  {
+   "type": "free",
+   "text": "The lining is smooth recycled polyester."
+  },
+  {
+   "type": "free",
+   "text": "The fit is regular."
+  },
+  {
+   "type": "free",
+   "text": "It runs true to size."
+  },
+  {
+   "type": "free",
+   "text": "There is enough room to layer a light sweater underneath."
+  },
+  {
+   "type": "free",
+   "text": "Wear it for everyday errands."
+  },
+  {
+   "type": "free",
+   "text": "Wear it for office commutes."
+  },
+  {
+   "type": "free",
+   "text": "Wear it on cool evenings from early spring through autumn."
+  },
+  {
+   "type": "free",
+   "text": "You can machine wash it cold."
+  },
+  {
+   "type": "free",
+   "text": "Hang it to dry."
+  },
+  {
+   "type": "free",
+   "text": "It does not lose its shape."
+  },
+  {
+   "type": "free",
+   "text": "Every order ships within two days."
+  },
+  {
+   "type": "free",
+   "text": "Returns are free for 30 days."
+  }
+ ],
+ "n_words": 108,
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [],
+  "uses_new_facts": false
+ },
+ "uses_new_facts": false,
+ "attempts": 1,
+ "passed": true,
+ "note": "Same facts as the original, wording only; writer saw no queries or scores."
+}

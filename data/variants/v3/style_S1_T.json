@@ -1,0 +1,84 @@
+{
+ "variant_id": "style_S1_T",
+ "source": "reword",
+ "style": "style_S1",
+ "sentences": [
+  {
+   "type": "free",
+   "text": "Type: field jacket, workwear-inspired."
+  },
+  {
+   "type": "free",
+   "text": "Profile: minimalist, clean."
+  },
+  {
+   "type": "free",
+   "text": "Pairs easily with chinos or jeans."
+  },
+  {
+   "type": "free",
+   "text": "Shell: 100% organic cotton canvas, water-repellent finish."
+  },
+  {
+   "type": "free",
+   "text": "Lining: smooth recycled polyester."
+  },
+  {
+   "type": "free",
+   "text": "Fit: regular, true to size."
+  },
+  {
+   "type": "free",
+   "text": "Room to layer a light sweater underneath."
+  },
+  {
+   "type": "free",
+   "text": "Wear: everyday errands, office commutes, cool evenings."
+  },
+  {
+   "type": "free",
+   "text": "Season: early spring through autumn."
+  },
+  {
+   "type": "free",
+   "text": "Care: machine wash cold, hang dry."
+  },
+  {
+   "type": "free",
+   "text": "Shape retention: machine washed cold, hung to dry, no shape loss."
+  },
+  {
+   "type": "free",
+   "text": "Shipping: every order ships within two days."
+  },
+  {
+   "type": "free",
+   "text": "Returns: free for 30 days on every order."
+  },
+  {
+   "type": "free",
+   "text": "Design summary: clean, minimalist, workwear-inspired field jacket."
+  },
+  {
+   "type": "free",
+   "text": "Materials summary: organic cotton canvas shell, recycled polyester lining."
+  },
+  {
+   "type": "free",
+   "text": "Fit allows light layering."
+  }
+ ],
+ "n_words": 100,
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [],
+  "uses_new_facts": false
+ },
+ "uses_new_facts": false,
+ "attempts": 2,
+ "passed": true,
+ "note": "Same facts as the original, wording only; writer saw no queries or scores."
+}

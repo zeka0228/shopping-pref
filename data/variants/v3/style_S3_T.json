@@ -1,0 +1,44 @@
+{
+ "variant_id": "style_S3_T",
+ "source": "reword",
+ "style": "style_S3",
+ "sentences": [
+  {
+   "type": "free",
+   "text": "Picture a cool early-spring morning on the way to the office, in a clean, workwear-inspired field jacket with a minimalist profile."
+  },
+  {
+   "type": "free",
+   "text": "It pairs easily with chinos or jeans, and the regular fit runs true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "free",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent finish, backed by a smooth recycled polyester lining."
+  },
+  {
+   "type": "free",
+   "text": "The day continues with everyday errands, and as cool evenings arrive through autumn, the jacket stays on."
+  },
+  {
+   "type": "free",
+   "text": "Back home, it can be machine washed cold and hung to dry without losing its shape."
+  },
+  {
+   "type": "free",
+   "text": "Orders ship within two days, with free returns for 30 days."
+  }
+ ],
+ "n_words": 105,
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [],
+  "uses_new_facts": false
+ },
+ "uses_new_facts": false,
+ "attempts": 3,
+ "passed": true,
+ "note": "Same facts as the original, wording only; writer saw no queries or scores."
+}

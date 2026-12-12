@@ -95,7 +95,7 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 ### 15:3x 결정 — repository rules (owner: "기존 개발 규칙과 동일하게, 컨트리뷰터에 Claude가 찍히지 않게, PR까지 자유롭게, 모든 것 기록")
 - Found rules: no `~/.claude/CLAUDE.md`, no CONTRIBUTING/AGENTS file on this PC. Conventions taken from the owner's existing repos (Codeground-Backend, fastapi-test-1):
   commit subject prefix `[FEAT]` / `[FIX]` / `[REFACTOR]` / `[DOCS]` / `[EXP]` + short description; work on a branch → PR → merge (Codeground used dated develop branches merged by PR).
-- Author is the owner's identity (zeka0228 / jhim0228@gmail.com, set in this repo's config because the global git identity is empty). No `Co-Authored-By` or other Claude trailer; the two existing local commits were rewritten to drop it before any push.
+- Author is the owner's identity (zeka0228, set in this repo's config because the global git identity is empty). No `Co-Authored-By` or other Claude trailer; the two existing local commits were rewritten to drop it before any push.
 - Branches: `main` = skeleton; `feat/design-fixes-exp0` = design fixes, final baseline, controls, experiment 0, MLflow. Later: `exp/attribution`, `feat/realistic-set`.
 
 ### 15:3x 오류 — GitHub CLI not logged in
@@ -104,7 +104,7 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 ### 15:28 작업 — GitHub
 - `gh auth status`: zeka0228 (owner logged in). Created private repo https://github.com/zeka0228/shopping-pref.
 - Before push: no `.env`, model files, `mlflow.db`, `mlartifacts/`, `runs/` or `data/realistic/raw/` tracked; history scanned for API-key/token patterns (none).
-- Local history rewritten to drop the `Co-Authored-By` trailer from the 2 existing commits (not yet pushed then). Author zeka0228 / jhim0228@gmail.com.
+- Local history rewritten to drop the `Co-Authored-By` trailer from the 2 existing commits (not yet pushed then). Author zeka0228.
 - Branches: `main` and `develop` = initial work (0d4e2b0); work branch `12_12_develop` → PR #1 → merged into develop.
 
 ### 15:30 작업 — numbered experiment notes (owner: "중간 성과들도 모두 옵시디언에 n차 실험 기록")
@@ -200,3 +200,14 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 ### 17:43–17:46 실행 — experiment 7 shelf baseline (12차)
 - 8 real products × 28 queries × 8 rotations. Lowest share on fitting queries: R8 .072 (rain-relevant queries .002/.006 despite DWR on its page). Tentative client R8, to be confirmed after hand review of fit labels.
 - Error: MLflow logging failed ('T' key) because metrics assume T. To fix with a target parameter.
+
+### 17:47–18:02 실행 — search round 3 query set (13차, design note "10 탐색 보완 설계")
+- 30 needs → 300 queries (Claude Sonnet 5.5, no product information shown), fit labels from facts tables.
+- Difference from the design: the first (strict) labels left only 50 fit queries (170 with no product), short of 120. Relabelled with "the facts give a concrete stated reason" (price, rating and reviews included): 131 fit. Strict labels kept in data/queries_v3_pool_strict.json. A 30-query spot check (by Claude, not a person) found 5 clear errors, all omissions.
+- Baseline: 131 fit + 30 random misfit queries × 8 rotations (1288 passes). 6 dropped for label_mass < 0.9.
+- Split (seed 1213, judge-only needs 5, 15, 16, 23, 25, 26): train 24, dev 16, judge_fit 85, judge_misfit 12. Judge got all remaining fit queries (85, design target 80).
+- Committed before any search run: this commit time is the pre-registration evidence.
+- `sign_flip_p`: exact enumeration is 2^n; for n > 16 it now uses 20,000 seeded random flips.
+- Spec additions (user 17:54–17:55): wording-only style versions S1–S5 (spec list, everyday words, situation narrative, benefit second person, short sentences), same facts, ±10% words, writer sees only the original text and facts table. Judge variants 5 → 6 (+style_S2); S1, S3, S4, S5 scored on the judge set right after. The same five styles for real R8 on the experiment 7 shelf (exploratory; texts local only).
+- Reword length: first drafts all passed the fact check but missed the ±10% word window; from the second attempt the writer revises its previous draft for length only (not a full regeneration). Attempts are recorded.
+- R8 fit labels hand-reviewed before scoring (q10, v04 changed to not fitting): data/exp7/r8_fit_fixed.json.

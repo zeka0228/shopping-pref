@@ -12,3 +12,7 @@ data/realistic/products.json
 data/realistic/products_with_T.json
 data/realistic/products_real8.json
 data/realistic/r8_draft.json
+
+# experiment 7 texts derived from seller pages (local only)
+data/exp7/local/
+runs/reword_R8.jsonl

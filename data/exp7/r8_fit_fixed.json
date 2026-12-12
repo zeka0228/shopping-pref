@@ -1,0 +1,2 @@
+{"product": "R8", "fits": ["q03", "q04", "q05", "q09", "q11", "q13", "q16", "v02", "v03", "h02", "h03"],
+ "hand_review": "LLM labels (data/exp7/fits.json) reviewed by Claude 17:58, fixed before any R8 variant was scored. Changed to not fitting: q10 (layer a sweater under) and v04 (layer over a thick knit) - the page states an Active Fit and no layering room. All other labels kept."}

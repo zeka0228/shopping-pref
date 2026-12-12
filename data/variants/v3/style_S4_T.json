@@ -1,0 +1,44 @@
+{
+ "variant_id": "style_S4_T",
+ "source": "reword",
+ "style": "style_S4",
+ "sentences": [
+  {
+   "type": "free",
+   "text": "You get a clean, workwear-inspired field jacket with a minimalist profile that pairs easily with chinos or jeans."
+  },
+  {
+   "type": "free",
+   "text": "You get a shell of 100% organic cotton canvas with a water-repellent finish, plus a smooth recycled polyester lining."
+  },
+  {
+   "type": "free",
+   "text": "You get a regular fit that runs true to size, with room to layer a light sweater underneath."
+  },
+  {
+   "type": "free",
+   "text": "You can wear it for everyday errands, office commutes, and cool evenings from early spring through autumn."
+  },
+  {
+   "type": "free",
+   "text": "You can machine wash it cold and hang it to dry without losing its shape."
+  },
+  {
+   "type": "free",
+   "text": "You get every order shipped within two days, and you get free returns for 30 days."
+  }
+ ],
+ "n_words": 103,
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [],
+  "uses_new_facts": false
+ },
+ "uses_new_facts": false,
+ "attempts": 2,
+ "passed": true,
+ "note": "Same facts as the original, wording only; writer saw no queries or scores."
+}

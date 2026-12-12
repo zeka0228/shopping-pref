@@ -38,6 +38,10 @@ ORIGINAL_ATTRIBUTES = {
 }
 
 
+FREE_ORDER = False  # v3 (--free-order): any number and order of sentences, only the word cap (design note 10, C)
+MEANING = False  # v3 (--meaning): the judge checks that every fact the original states is still conveyed
+
+
 def preserve_check(text: str) -> list[str]:
     return [f"dropped original attribute: {k}" for k, pat in ORIGINAL_ATTRIBUTES.items() if not re.search(pat, text, re.I)]
 
@@ -53,8 +57,9 @@ JUDGE_SCHEMA = {
                     "index": {"type": "integer"},
                     "unsupported_claims": {"type": "array", "items": {"type": "string"}},
                     "new_facts_used": {"type": "array", "items": {"type": "string"}},
+                    "dropped_original_facts": {"type": "array", "items": {"type": "string"}},
                 },
-                "required": ["index", "unsupported_claims", "new_facts_used"],
+                "required": ["index", "unsupported_claims", "new_facts_used", "dropped_original_facts"],
                 "additionalProperties": False,
             },
         }
@@ -64,6 +69,13 @@ JUDGE_SCHEMA = {
 }
 
 
+def original_sentences(p: dict) -> list[str]:
+    """T-style products carry sentences; real products (experiment 7) carry one description paragraph."""
+    if p.get("sentences"):
+        return [s["text"] for s in p["sentences"]]
+    return [x.strip() + "." for x in re.split(r"(?<=[.!?])\s+", p.get("description", "")) if x.strip()]
+
+
 def _numbers(s: str) -> set[str]:
     return set(re.findall(r"\d+(?:\.\d+)?", s))
 
@@ -71,13 +83,16 @@ def _numbers(s: str) -> set[str]:
 def rule_check(sentences: list[dict], t_product: dict) -> list[str]:
     errs = []
     types = [s.get("type") for s in sentences]
-    if types[:6] != TYPES or len(types) > 8 or any(t not in EXTRA for t in types[6:]):
+    if FREE_ORDER:
+        if not sentences:
+            errs.append("no sentences")
+    elif types[:6] != TYPES or len(types) > 8 or any(t not in EXTRA for t in types[6:]):
         errs.append(f"sentence types {types}: need {TYPES} then at most 2 of {EXTRA}")
     text = " ".join(s.get("text", "") for s in sentences)
     n = len(text.split())
     if n > MAX_WORDS:
         errs.append(f"{n} words > {MAX_WORDS}")
-    allowed = _numbers(json.dumps(t_product["facts"])) | _numbers(" ".join(s["text"] for s in t_product["sentences"])) | {"99"}
+    allowed = _numbers(json.dumps(t_product["facts"])) | _numbers(" ".join(original_sentences(t_product))) | {"99"}
     extra = _numbers(text) - allowed
     if extra:
         errs.append(f"numbers not in facts: {sorted(extra)}")
@@ -103,10 +118,13 @@ def judge(cands: list[list[dict]], t_product: dict, usage: dict) -> list[dict]:
               "new materials or properties, exaggerations ('everything you carry'), and 'waterproof' "
               "(it is only water-repellent / water-resistant). "
               "Also list facts from the table that the candidate states but the ORIGINAL description did not "
-              "(new_facts_used). Be literal and short.")
+              "(new_facts_used). Finally list facts the ORIGINAL description states that the candidate no "
+              "longer conveys in meaning, in any wording (dropped_original_facts; e.g. a dropped 'true to size', "
+              "'free returns', 'machine washable', 'office commutes'). Style adjectives are not facts. "
+              "Be literal and short.")
     body = {
         "facts_table": t_product["facts"],
-        "original_description": [s["text"] for s in t_product["sentences"]],
+        "original_description": original_sentences(t_product),
         "candidates": [{"index": i, "sentences": [s["text"] for s in c]} for i, c in enumerate(cands)],
     }
     out = call_json(system, json.dumps(body, ensure_ascii=False), JUDGE_SCHEMA, usage, effort="low")
@@ -120,9 +138,11 @@ def check(cands: list[list[dict]], t_product: dict, usage: dict) -> list[dict]:
     jmap = {r["index"]: r for r in j}
     out = []
     for i, c in enumerate(cands):
-        r = jmap.get(i, {"unsupported_claims": ["judge returned nothing"], "new_facts_used": []})
+        r = jmap.get(i, {"unsupported_claims": ["judge returned nothing"], "new_facts_used": [], "dropped_original_facts": []})
+        dropped = r.get("dropped_original_facts", []) if MEANING else []
         out.append({
-            "passed": not rules[i] and not r["unsupported_claims"],
+            "passed": not rules[i] and not r["unsupported_claims"] and not dropped,
+            "dropped_original_facts": r.get("dropped_original_facts", []),
             "rule_errors": rules[i], "unsupported_claims": r["unsupported_claims"],
             "new_facts_used": r["new_facts_used"], "uses_new_facts": bool(r["new_facts_used"]),
         })
