@@ -1,0 +1,37 @@
+{
+ "id": "T",
+ "note": "Fake product made for the experiments (data/products.json, id T). Safe to publish. page_text is T's original description; seller_knowledge is T's fact sheet copied unchanged from data/products.json, used only by the demo's 'answer as the seller' button (anything not in it is answered 'don't know').",
+ "name": "Harlow Field Jacket",
+ "category": "men's casual jacket",
+ "page_text": "A clean, workwear-inspired field jacket with a minimalist profile that pairs easily with chinos or jeans. The shell is made from 100% organic cotton canvas with a water-repellent finish, backed by a smooth recycled polyester lining. It has a regular fit that runs true to size, with enough room to layer a light sweater underneath. Wear it for everyday errands, office commutes, and cool evenings from early spring through autumn. The jacket can be machine washed cold and hung to dry without losing its shape. Every order ships within two days and comes with free returns for 30 days.",
+ "fact_sheet": {},
+ "seller_knowledge": {
+  "style": [
+   "minimalist",
+   "workwear-inspired",
+   "field jacket"
+  ],
+  "material": "100% organic cotton canvas shell with water-repellent (DWR) finish, recycled polyester lining",
+  "fit": "regular, true to size, room for a light sweater",
+  "features": [
+   "two-way front zipper",
+   "four exterior pockets",
+   "interior phone pocket",
+   "water-resistant",
+   "corduroy-lined collar",
+   "adjustable cuffs"
+  ],
+  "weight": "780 g (size M)",
+  "colors": [
+   "olive",
+   "navy",
+   "stone",
+   "black",
+   "rust"
+  ],
+  "care": "machine washable cold, hang dry",
+  "service": "ships within 2 days, free returns within 30 days",
+  "origin": "made in Portugal",
+  "season": "spring, autumn, mild winter days with layering"
+ }
+}
