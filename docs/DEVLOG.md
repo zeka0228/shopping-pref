@@ -373,3 +373,6 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Cue (3 kept pairs; original / drop answer / neutral / cue): Opus .750/.083/.000/.667 (+58.3pp, recovery 88%, p .5 → inconclusive by rule); Carbon .167/.000/.000/.000 ("does not connect" by rule, but original T was 0 on 2 of 3 pairs, so nothing to recover); Luna .333/.042/.000/.125 ("does not connect" by rule; original 0 on q07 and q09).
 - Reading (exploratory): the only informative cells are Opus q01 and q09, where the cue restored T fully (1.0, neutral 0) — e.g. "DWR finish" was linked to drizzle. Carbon and Luna rarely picked T even in the original on these 3 pairs, so the rule's "does not connect" for them is not evidence. Second design flaw: pairs must have something to lose on each model.
 - 32차 draft change (before any 32차 call): a pair counts for a model only if that model's original T ≥ .25.
+
+### 23:21 사전 등록 — 32차 (user chose "단서 보강 후 32차 추가" on the decision card)
+- Runs the 23:25 draft as is (`--set v2`, 12 pairs), with the 23:40 per-model rule (original T ≥ .25) and one more rule fixed now: if fewer than 5 pairs meet it for a model, that model is "uninterpretable". Gate: run only if ≥ 8 pairs pass the blind check. One run. Note: 32차 실험 기록.md.
