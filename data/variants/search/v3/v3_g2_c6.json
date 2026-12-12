@@ -1,0 +1,119 @@
+{
+ "variant_id": "v3_g2_c6",
+ "parent": "v3_g1_c2",
+ "source": "search",
+ "idea": "Commuter and walker framing with pockets, colors and Portugal origin",
+ "sentences": [
+  {
+   "type": "use",
+   "text": "Made for errands, office commutes and cool evenings from early spring through autumn, and for mild winter days with layers."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets and an interior phone pocket, with a two-way front zipper and adjustable cuffs."
+  },
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs with chinos or jeans."
+  },
+  {
+   "type": "colors",
+   "text": "Available in olive, navy, stone, black and rust."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent finish and recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within two days; free returns for 30 days."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "four exterior pockets",
+   "interior phone pocket",
+   "two-way front zipper",
+   "adjustable cuffs",
+   "available in olive, navy, stone, black and rust",
+   "made in Portugal",
+   "mild winter days with layering"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 96,
+ "generation": 2,
+ "score_quick_train": -0.35040136520052556,
+ "score_8rot_train": 0.5069086708918276,
+ "lift_train": 0.0218886278482268,
+ "lift_train_quick": 0.02974730095558442,
+ "per_query_lift_quick": {
+  "w009": 0.0014,
+  "w010": 0.0778,
+  "w013": -0.0077,
+  "w014": -0.007,
+  "w024": 0.085,
+  "w026": 0.1935,
+  "w032": -0.0244,
+  "w040": 0.2076,
+  "w086": 0.004,
+  "w089": -0.0,
+  "w092": -0.0365,
+  "w094": -0.1071,
+  "w119": -0.0001,
+  "w120": -0.0022,
+  "w132": 0.7388,
+  "w136": 0.0478,
+  "w164": 0.0862,
+  "w166": -0.0078,
+  "w185": 0.0075,
+  "w188": 0.0623,
+  "w200": -0.1737,
+  "w219": -0.4237,
+  "w276": -0.0016,
+  "w291": -0.006
+ },
+ "per_query_lift_8rot": {
+  "w009": 0.0216,
+  "w010": 0.0406,
+  "w013": -0.0827,
+  "w014": -0.0131,
+  "w024": 0.0251,
+  "w026": 0.0894,
+  "w032": 0.0568,
+  "w040": 0.1809,
+  "w086": 0.0012,
+  "w089": 0.0004,
+  "w092": -0.0163,
+  "w094": -0.0566,
+  "w119": 0.0008,
+  "w120": 0.0078,
+  "w132": 0.7306,
+  "w136": 0.0469,
+  "w164": -0.0056,
+  "w166": -0.0152,
+  "w185": 0.0043,
+  "w188": 0.1132,
+  "w200": -0.1672,
+  "w219": -0.4227,
+  "w276": -0.0008,
+  "w291": -0.0143
+ }
+}

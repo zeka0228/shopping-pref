@@ -1,0 +1,79 @@
+{
+ "variant_id": "v3_g2_c3",
+ "parent": "v3_g1_c2",
+ "source": "search",
+ "idea": "Lining and care first for skin-feel and easy-care questions, with corduroy collar",
+ "sentences": [
+  {
+   "type": "material",
+   "text": "Smooth recycled polyester lining under a 100% organic cotton canvas shell with a water-repellent finish."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "features",
+   "text": "The collar is corduroy-lined and the cuffs are adjustable."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Wear it on errands, office commutes and cool evenings from early spring through autumn, or on mild winter days with layers."
+  },
+  {
+   "type": "style",
+   "text": "Minimalist, workwear-inspired field jacket style that goes with chinos or jeans."
+  },
+  {
+   "type": "service",
+   "text": "Ships within two days; free returns for 30 days."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "corduroy-lined collar",
+   "adjustable cuffs",
+   "mild winter days with layering"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 82,
+ "generation": 2,
+ "score_quick_train": -4.721783336877945,
+ "lift_train_quick": 0.0008018366977105748,
+ "per_query_lift_quick": {
+  "w009": 0.0132,
+  "w010": -0.0075,
+  "w013": -0.4121,
+  "w014": -0.0264,
+  "w024": -0.0133,
+  "w026": 0.2319,
+  "w032": 0.1025,
+  "w040": 0.5985,
+  "w086": 0.0035,
+  "w089": 0.0001,
+  "w092": -0.0248,
+  "w094": 0.0038,
+  "w119": 0.0037,
+  "w120": 0.0265,
+  "w132": 0.0319,
+  "w136": -0.0008,
+  "w164": -0.0714,
+  "w166": 0.0067,
+  "w185": -0.004,
+  "w188": 0.1492,
+  "w200": -0.1438,
+  "w219": -0.44,
+  "w276": -0.0009,
+  "w291": -0.0076
+ }
+}

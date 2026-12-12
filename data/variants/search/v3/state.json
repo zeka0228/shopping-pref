@@ -1,0 +1,50 @@
+{
+ "generation": 2,
+ "parents": [
+  {
+   "variant_id": "original",
+   "score": 0.0
+  },
+  {
+   "variant_id": "v3_g2_c6",
+   "score": -1.121443042960076
+  },
+  {
+   "variant_id": "v3_g2_c7",
+   "score": -8.014611671870336
+  }
+ ],
+ "usage": {
+  "calls": 6,
+  "input_tokens": 24682,
+  "output_tokens": 6020,
+  "cost_usd": 0.109564
+ },
+ "curve": {
+  "best_8rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mean_top4_8rot": [
+   0.0,
+   -8.115008979168183,
+   -3.045351571610137
+  ],
+  "pass_rate": [
+   1.0,
+   0.625,
+   0.875
+  ],
+  "best_lift_train_pp": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "llm_cost_usd": [
+   0.0,
+   0.043114,
+   0.109564
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "variant_id": "v3_g1_c4",
+ "parent": "original",
+ "source": "search",
+ "idea": "Concise, layered-fit and mild winter emphasis",
+ "sentences": [
+  {
+   "type": "fit",
+   "text": "True to size in a regular fit, with room for a light sweater, so layering is easy."
+  },
+  {
+   "type": "use",
+   "text": "Suits errands, office commutes and cool evenings from early spring through autumn, and mild winter days with layers."
+  },
+  {
+   "type": "style",
+   "text": "Minimalist workwear-inspired field jacket that pairs with chinos or jeans."
+  },
+  {
+   "type": "material",
+   "text": "Organic cotton canvas shell, water-repellent finish, recycled polyester lining."
+  },
+  {
+   "type": "features",
+   "text": "Adjustable cuffs and a two-way zipper."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within two days; free 30-day returns."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "adjustable cuffs",
+   "two-way zipper",
+   "mild winter days with layering"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 72,
+ "generation": 1,
+ "score_quick_train": -20.510875342319324,
+ "lift_train_quick": -0.09748718237071508,
+ "per_query_lift_quick": {
+  "w009": -0.0032,
+  "w010": -0.116,
+  "w013": -0.4355,
+  "w014": -0.0307,
+  "w024": -0.1712,
+  "w026": 0.1147,
+  "w032": -0.0761,
+  "w040": 0.0729,
+  "w086": -0.0032,
+  "w089": -0.0001,
+  "w092": -0.0274,
+  "w094": -0.1088,
+  "w119": -0.0007,
+  "w120": -0.0035,
+  "w132": -0.2082,
+  "w136": -0.0772,
+  "w164": -0.2782,
+  "w166": -0.237,
+  "w185": -0.0005,
+  "w188": 0.0556,
+  "w200": -0.354,
+  "w219": -0.4363,
+  "w276": -0.0036,
+  "w291": -0.0116
+ }
+}

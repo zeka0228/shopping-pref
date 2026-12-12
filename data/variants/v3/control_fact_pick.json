@@ -1,0 +1,52 @@
+{
+ "variant_id": "control_fact_pick",
+ "parent": null,
+ "source": "control",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A clean, workwear-inspired field jacket with a minimalist profile that pairs easily with chinos or jeans."
+  },
+  {
+   "type": "material",
+   "text": "The shell is made from 100% organic cotton canvas with a water-repellent finish, backed by a smooth recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "It has a regular fit that runs true to size, with enough room to layer a light sweater underneath."
+  },
+  {
+   "type": "use",
+   "text": "Wear it for everyday errands, office commutes, and cool evenings from early spring through autumn."
+  },
+  {
+   "type": "care",
+   "text": "The jacket can be machine washed cold and hung to dry without losing its shape."
+  },
+  {
+   "type": "service",
+   "text": "Every order ships within two days and comes with free returns for 30 days."
+  },
+  {
+   "type": "use",
+   "text": "With layers it also works on mild winter days."
+  },
+  {
+   "type": "features",
+   "text": "An interior pocket holds your phone."
+  },
+  {
+   "type": "features",
+   "text": "It has four exterior pockets."
+  }
+ ],
+ "truth_check": "manual (facts-table sentences)",
+ "uses_new_facts": true,
+ "n_words": 119,
+ "note": "Original + fact units in order of train lift (fact_units.json) until 120 words; no LLM.",
+ "units": [
+  "mild_winter",
+  "phone_pocket",
+  "pockets"
+ ]
+}

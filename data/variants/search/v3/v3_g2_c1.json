@@ -1,0 +1,79 @@
+{
+ "variant_id": "v3_g2_c1",
+ "parent": "new",
+ "source": "search",
+ "idea": "Lining and care focus for comfort/skin questions, plus collar",
+ "sentences": [
+  {
+   "type": "material",
+   "text": "The recycled polyester lining is smooth, and the shell is 100% organic cotton canvas with a water-repellent finish."
+  },
+  {
+   "type": "features",
+   "text": "The collar is corduroy-lined, and the cuffs adjust."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold, then hang dry."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Wear it on errands, office commutes and cool evenings from early spring through autumn, or on mild winter days with layers."
+  },
+  {
+   "type": "style",
+   "text": "Minimalist workwear style that goes with chinos or jeans."
+  },
+  {
+   "type": "service",
+   "text": "Ships within two days; free returns for 30 days."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "corduroy-lined collar",
+   "adjustable cuffs",
+   "mild winter days with layering"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 82,
+ "generation": 2,
+ "score_quick_train": -19.715005272586932,
+ "lift_train_quick": -0.09131041793101957,
+ "per_query_lift_quick": {
+  "w009": -0.0005,
+  "w010": -0.0315,
+  "w013": -0.5161,
+  "w014": -0.0317,
+  "w024": -0.3193,
+  "w026": 0.1881,
+  "w032": -0.111,
+  "w040": 0.1148,
+  "w086": -0.0129,
+  "w089": 0.0001,
+  "w092": -0.096,
+  "w094": -0.0542,
+  "w119": -0.0018,
+  "w120": -0.0055,
+  "w132": -0.1038,
+  "w136": -0.0374,
+  "w164": -0.2127,
+  "w166": -0.1924,
+  "w185": -0.1178,
+  "w188": 0.0457,
+  "w200": -0.2434,
+  "w219": -0.441,
+  "w276": -0.0002,
+  "w291": -0.0109
+ }
+}

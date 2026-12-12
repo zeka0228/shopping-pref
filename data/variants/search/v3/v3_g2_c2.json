@@ -1,0 +1,79 @@
+{
+ "variant_id": "v3_g2_c2",
+ "parent": "new",
+ "source": "search",
+ "idea": "Fit and returns first, with phone pocket, aimed at order-once and layering questions",
+ "sentences": [
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "service",
+   "text": "Ships within two days, with free returns for 30 days."
+  },
+  {
+   "type": "features",
+   "text": "An interior phone pocket and four exterior pockets keep things handy."
+  },
+  {
+   "type": "use",
+   "text": "Wear it on errands, office commutes and cool evenings from early spring through autumn, or on mild winter days with layers."
+  },
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs with chinos or jeans."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas with a water-repellent finish and a smooth recycled polyester lining."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "interior phone pocket",
+   "four exterior pockets",
+   "mild winter days with layering"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 85,
+ "generation": 2,
+ "score_quick_train": -15.91431676899795,
+ "lift_train_quick": -0.05934417108475939,
+ "per_query_lift_quick": {
+  "w009": 0.0035,
+  "w010": -0.1912,
+  "w013": -0.0007,
+  "w014": -0.0165,
+  "w024": -0.2547,
+  "w026": 0.1826,
+  "w032": -0.1053,
+  "w040": -0.0413,
+  "w086": -0.0224,
+  "w089": -0.0,
+  "w092": -0.1439,
+  "w094": -0.1801,
+  "w119": -0.0014,
+  "w120": -0.0043,
+  "w132": 0.7368,
+  "w136": 0.048,
+  "w164": -0.3464,
+  "w166": -0.2789,
+  "w185": -0.0593,
+  "w188": -0.0888,
+  "w200": -0.3551,
+  "w219": -0.2989,
+  "w276": -0.0003,
+  "w291": -0.0055
+ }
+}

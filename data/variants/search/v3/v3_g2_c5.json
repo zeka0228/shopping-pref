@@ -1,0 +1,80 @@
+{
+ "variant_id": "v3_g2_c5",
+ "parent": "v3_g1_c2",
+ "source": "search",
+ "idea": "Lead with fit and return ease, then pockets, lining and care for the sizing, skin-feel and low-fuss questions",
+ "sentences": [
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "service",
+   "text": "Ships within two days, with free returns for 30 days."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent finish, over a smooth recycled polyester lining."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "features",
+   "text": "An interior phone pocket and four exterior pockets, plus a two-way front zipper."
+  },
+  {
+   "type": "style",
+   "text": "Minimalist, workwear-inspired field jacket that pairs with chinos or jeans."
+  },
+  {
+   "type": "use",
+   "text": "Wear it on errands, office commutes and cool evenings from early spring through autumn, or on mild winter days with layers."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "interior phone pocket",
+   "four exterior pockets",
+   "two-way front zipper",
+   "mild winter days with layering"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 89,
+ "generation": 2,
+ "score_quick_train": -8.93061339722981,
+ "lift_train_quick": -0.022604111446849373,
+ "per_query_lift_quick": {
+  "w009": 0.0002,
+  "w010": -0.0598,
+  "w013": -0.0103,
+  "w014": -0.019,
+  "w024": -0.2192,
+  "w026": 0.1008,
+  "w032": -0.0527,
+  "w040": 0.0457,
+  "w086": 0.003,
+  "w089": -0.0001,
+  "w092": -0.1236,
+  "w094": -0.0682,
+  "w119": -0.0007,
+  "w120": 0.0127,
+  "w132": 0.7367,
+  "w136": 0.0478,
+  "w164": -0.2224,
+  "w166": -0.1163,
+  "w185": 0.0052,
+  "w188": 0.1062,
+  "w200": -0.2648,
+  "w219": -0.436,
+  "w276": -0.0011,
+  "w291": -0.0068
+ }
+}
