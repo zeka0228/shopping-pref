@@ -3,6 +3,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let S = null;          // current session
 let sample = null;     // name of the loaded sample, if any
+let source = null;     // where the page came from (url / pdf), stored with the session
 const MODEL_NAMES = { haiku: "Claude Haiku 5.5", gemini: "Gemini 3.5 Flash-Lite", openai: "GPT", qwen: "Qwen3-4B" };
 const ATTR_KO = {
   "water protection": "방수·발수", "pockets": "주머니", "warmth / insulation": "보온·충전재", "warmth": "보온",
@@ -81,15 +82,50 @@ async function init() {
 // ---------- step 1
 $("load-sample").onclick = async () => {
   const s = await api("/api/samples/T");
-  $("name").value = s.name; $("page").value = s.page_text; sample = "T";
+  $("name").value = s.name; $("page").value = s.page_text; sample = "T"; source = null; $("facts").value = "";
   $("sample-note").textContent = "예시 상품은 실험용 가짜 상품 T입니다. 판매자 자동 응답은 T의 사실표에 있는 내용만 씁니다.";
 };
 $("page").addEventListener("input", () => { sample = null; $("sample-note").textContent = ""; });
 
+// ---------- import from a link or a PDF
+function fillFromExtract(r) {
+  $("name").value = r.name; $("page").value = r.page_text; sample = null;
+  $("facts").value = Object.keys(r.fact_sheet).length ? JSON.stringify(r.fact_sheet, null, 1) : "";
+  if (Object.keys(r.fact_sheet).length) $("fs-box").open = true;
+  source = r.source;
+  const img = r.source.images?.count;
+  const bits = [`${r.source.kind === "url" ? "링크" : "PDF"}에서 설명 문장 ${r.page_text ? r.page_text.split(/(?<=[.!?])\s+/).length : 0}개, 사실 ${Object.keys(r.fact_sheet).length}개를 가져왔습니다.`];
+  if (r.dropped_sentences.length) bits.push(`원문에서 찾을 수 없는 문장 ${r.dropped_sentences.length}개는 뺐습니다.`);
+  if (!r.verbatim_checked) bits.push("글자층이 없는 PDF라 원문 대조는 못 했습니다. 내용을 확인해 주세요.");
+  if (r.not_a_product_page) bits.push("상품 하나의 페이지가 아닌 것 같습니다.");
+  if (r.source.truncated) bits.push("페이지가 길어 앞부분만 읽었습니다.");
+  $("import-note").innerHTML = esc(bits.join(" ")) + (img ? ` <span class="note-img">이미지 ${img}개는 읽지 않았습니다(이미지 속 사실은 추후 구축).</span>` : "");
+  $("sample-note").textContent = "";
+}
+$("fetch").onclick = async () => {
+  const btn = $("fetch"); busy(btn, true, "읽는 중…");
+  try { fillFromExtract(await api("/api/extract", { method: "POST", body: JSON.stringify({ url: $("url").value.trim() }) })); }
+  catch (e) { $("import-note").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  busy(btn, false);
+};
+$("pdf").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  $("import-note").textContent = `${f.name} 읽는 중…`;
+  try {
+    const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
+    fillFromExtract(await api("/api/extract", { method: "POST", body: JSON.stringify({ pdf_b64: b64, pdf_name: f.name }) }));
+  } catch (err) { $("import-note").innerHTML = `<span class="err">${esc(err.message)}</span>`; }
+  e.target.value = "";
+};
+function readFacts() {
+  const t = $("facts").value.trim(); if (!t) return {};
+  try { return JSON.parse(t); } catch { throw new Error("사실표가 올바른 JSON이 아닙니다"); }
+}
+
 $("start").onclick = async () => {
   const btn = $("start"); hideFrom(2); busy(btn, true, "실제 질의 찾는 중…");
   try {
-    S = await api("/api/sessions", { method: "POST", body: JSON.stringify({ name: $("name").value || "상품", page_text: $("page").value, sample }) });
+    S = await api("/api/sessions", { method: "POST", body: JSON.stringify({ name: $("name").value || "상품", page_text: $("page").value, sample, fact_sheet: readFacts(), source }) });
     const q = await api(`/api/sessions/${S.id}/questions`, { method: "POST" });
     S.steps = { questions: q }; renderQuestions(q);
     btn.textContent = "빠진 사실 진단 중…";
@@ -104,6 +140,7 @@ $("saved").onchange = async (e) => {
   hideFrom(2);
   S = await api(`/api/sessions/${e.target.value}`);
   sample = S.sample; $("name").value = S.name; $("page").value = S.page_text;
+  $("facts").value = Object.keys(S.fact_sheet || {}).length ? JSON.stringify(S.fact_sheet, null, 1) : "";
   const st = S.steps;
   if (st.questions) renderQuestions(st.questions);
   if (st.diagnose) renderDiagnose(st.diagnose, st.answers?.answers);
