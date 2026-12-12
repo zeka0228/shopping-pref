@@ -21,6 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import extract as X  # noqa: E402
 import pipeline as P  # noqa: E402
 from store import LocalStore  # noqa: E402
 
@@ -55,6 +56,13 @@ class NewSession(BaseModel):
     page_text: str
     fact_sheet: dict | None = None
     sample: str | None = None
+    source: dict | None = None
+
+
+class ExtractReq(BaseModel):
+    url: str | None = None
+    pdf_b64: str | None = None
+    pdf_name: str | None = None
 
 
 class Answers(BaseModel):
@@ -91,7 +99,23 @@ def new_session(body: NewSession):
         raise HTTPException(400, "page text is empty")
     sid = STORE.create_session(body.name.strip(), body.page_text.strip(), body.fact_sheet or {},
                                body.sample if body.sample in SAMPLES else None)
+    if body.source:
+        STORE.save_step(sid, "source", body.source)
     return load(sid)
+
+
+@app.post("/api/extract")
+def run_extract(body: ExtractReq):
+    if not (body.url or body.pdf_b64):
+        raise HTTPException(400, "url or pdf")
+    try:
+        r = X.run(body.url.strip() if body.url else None, body.pdf_b64, body.pdf_name or "upload.pdf", P.MOCK)
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(502, f"{type(e).__name__}: {str(e)[:300]}") from e
+    P.log_cost("extract", r.pop("_usage"))
+    return r
 
 
 @app.get("/api/sessions/{sid}")

@@ -11,6 +11,11 @@ AI shopping models stop picking a product when the fact a shopper asks about is 
 4. **Before / after on several models** (Haiku 5.5, Gemini 3.5 Flash-Lite) on the 8-jacket shelf, held-out fit queries ×
    4 rotations, paired; R16 verdict (one model falls ≥ 5 pp → warning, several → revert).
 
+0. (optional) **Read the page from a link or a PDF** (`demo/extract.py`): visible text, JSON-LD Product data and spec
+   tables → product name, the description **as written** (every sentence must be found in the source, otherwise dropped),
+   and a fact sheet from structured data (editable on screen). Text-less PDFs go to the model as a document.
+   Images are counted, not read: image facts (R15) are later work. Script-rendered or blocked pages → paste the text.
+
 Image facts (R15) are not in the demo.
 
 ## Run (PC, no GPU)
