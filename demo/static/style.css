@@ -173,6 +173,3 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
 .rk span { color: var(--text-secondary); }
 .rk.me { background: var(--mark); font-weight: 700; }
 .rank-col { margin-top: 12px; }
-
-.file-alt { position: relative; margin: 0; font-size: 12px; color: var(--text-secondary); text-decoration: underline; cursor: pointer; white-space: nowrap; }
-.file-alt input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
