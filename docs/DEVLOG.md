@@ -422,4 +422,11 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Separate the effect of changing only the model (Gemma vs Qwen) from changing only the engine (BM25 vs Dense) on target top-1 recommendation rate. ESCI eval 80 queries, conditions A0 and A1 only (time), original query, top 5 per engine from the experiment 15/16 candidate pools. Candidate order rotated 5 ways when the target is in the top 5 (fixes the experiment 16 position confound); one call otherwise. Paired per query, 95% group bootstrap (67 fact-checked queries, as exp15/16). "Reuse vs new search" cost comparison: not run. Proposal experiment 17: still deferred (user 23:06). Cut-off 00:40.
 - 23:22 timing: Gemma generates at ~4 s each and ~985 generations are needed (target in the top 5 for about half the cells → 5 rotations); sequential Gemma then Qwen would end near 00:50, past the 00:40 cut-off. I started the Qwen run in parallel on the same GPU (7.3 of 8 GB used, no out-of-memory) instead of after Gemma; same code, same output file (rows keyed by model). Design unchanged. The queue's later Qwen step will skip finished cells.
 - 23:25 docs/FAILURE_CASES.md (proposal deliverable: five failure cases, ids only, no product text); vault copy 실험 기록/실패 사례 5개.md.
+<<<<<<< HEAD
 >>>>>>> 16dd5ce ([EXP] proposal exp18 cross comparison (pre-registered, rotated order); five failure cases)
+=======
+
+### 23:40 23차 (RAG-applied fact addition on T, user request 23:25) — generation
+- Leak check: the RAG index (5,920 texts) holds none of the queries_v3 judge texts and none of the 60 VACOS texts of 13/16차 (data/rag_t_leak.json).
+- First generation pass: rules_only passed the fact check on attempt 2; the RAG variant failed all 3 attempts on one claim, "it is not seam-sealed". Cause: my automatic seller-answer step read "seam-sealed" as absent from the fact sheet and answered "no", a negative inferred from absence (not "only what the fact sheet states", spec gap). Fix: the answer prompt now treats unmentioned facts as unknown (null); attempts raised from 3 to 5. Both variants regenerated from scratch with the fixed step (no scores had been computed; the discarded passes are in runs/rag_t_make.jsonl).
+>>>>>>> 8e1a4f8 ([DOCS] DEVLOG: 23차 generation notes)
