@@ -357,6 +357,16 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Demo spend so far ~$0.19 (runs/cost_extra.jsonl lines "demo …").
 - Production architecture diagram for the talk: docs/figs/service_architecture.png/.svg.
 
+### 23:10 31차 (cue check, other thread's code, branch 12_12_cue_check @097b654) — validate, smoke, main run
+- Read the code before running: only model API calls go out, no key printed or logged, retries finite (first try + 5), per-model spend guard (Opus $6, Carbon $6, luna $2). gpt-6.2-astra never called (user 23:01: use gpt-6-luna).
+- validate (Opus 5.5 blind judge, $0.067): keep 3/9 cue pairs (q01, q07, q09). Dropped q08, q06, q10, w092, w273 (inferable 2) and w094 (cue states the answer). Note: with 3 pairs the exact sign-flip p cannot go below .25, so the pre-registered "connects" verdict (p < .05) is unreachable; "does not connect" (< +10pp) or "inconclusive" remain possible. Flagged to the coordinator; ran as registered (no re-design by me).
+- Smoke (3 calls each): model ids valid; raw answers one letter (Opus once wrote **F**, parsed). Per call: Opus ~$0.010, Carbon ~$0.005, luna ~$0.0001 → main run (432 cells each) ≈ Opus $4.3, Carbon $2.0, luna $0.06.
+
+### 23:20 결과·정리 — Qwen on R8, figures, findings final, README; a bug of mine
+- Qwen R8 real shelf (exploratory): rules v0.1 fit −2.4pp (p .53), RAG v0.2 −1.0pp (p .70); Gemma +1.6 / +1.2. The −13pp Qwen drop on fake T does not show on this shelf. 20차 note.
+- User decision 23:06: the image-facts demo is not built tonight (09 note).
+- scripts/figures.py → figures/ (5 talk figures, copied to the vault 그림/). README gets a results section; FINDINGS gets the five-model table.
+- Bug (mine): `check_notes.py --fix` wrote with Python text mode on Windows, so files that already had CRLF got "\r\r\n" — every line break doubled. Hit 15차 (repaired byte-wise) and docs/FINDINGS.md (committed in PR #23/#26 with doubled blank lines; collapsed now and diffed against the pre-fix version — only intended edits differ). `--fix` now writes bytes and keeps the file's own line ends.
 ### 23:04–23:25 데모: 링크·PDF 가져오기 (user request 23:04; branch 12_12_demo_import)
 - `demo/extract.py` + `POST /api/extract`: URL → httpx GET (browser UA) → stdlib HTML parser (drops script/style/nav/header/footer/form), JSON-LD Product, meta, image count; PDF (sent from the browser as base64, so no python-multipart dependency) → pypdf text layer, or the PDF itself to Sonnet when it has < 200 characters of text. One Sonnet call (effort low) returns name, description sentences copied verbatim, and structured facts.
 - Spec choices (mine): description sentences not found in the source text (whitespace/quote-normalised) are dropped and counted on screen; facts come only from structured parts (spec table, bullets, JSON-LD) and are editable before the diagnosis; text-less PDFs cannot be verified and the screen says so. Images: counted only, shown as "추후 구축" (user decision 23:04). The source (URL / file name, JSON-LD, image count) is saved with the session as step `source`; fetched text stays on the PC.

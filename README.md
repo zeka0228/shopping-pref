@@ -4,6 +4,50 @@ Measure which product-page wording makes AI shopping models pick a product, impr
 fact-only rewrites, and check whether the gain transfers across models.
 Design notes: `../크래프톤 해커톤 볼트/프로젝트 플랜/` (00–06).
 
+## Results (2026-12-12, hackathon)
+
+Full list with evidence and confidence: [docs/FINDINGS.md](docs/FINDINGS.md). Page rules built on it:
+[rules/page_rules.md](rules/page_rules.md) (v0.3). Figures: `figures/` (`python scripts/figures.py`).
+
+**1. A missing answer sentence makes the product vanish, on every model measured.** Removing the one sentence that
+answers the shopper's question drops the target's selection by 32–61 pp; removing an unrelated sentence moves it by
+at most ±5 pp (12 fixed pairs × 8 rotations, pre-registered, p ≤ .002 on each model).
+
+| Model | Drop the answer sentence | Drop an unrelated sentence | Add missing facts (40 fit queries) |
+|---|---|---|---|
+| Gemma 4 E4B, 4-bit (local) | −60.7 pp | −4.4 pp | +18.4 pp |
+| GPT-6 luna | −52.1 pp | −5.2 pp | +16.2 pp |
+| Gemini 3.5 Flash-Lite | −45.8 pp | −4.2 pp | +10.0 pp |
+| Qwen3-4B, 4-bit (local) | −33.9 pp | −2.4 pp | **−13.0 pp** |
+| Claude Haiku 5.5 | −32.3 pp | +3.1 pp | +20.0 pp |
+
+![missing answer](figures/1_missing_answer_5models.png)
+
+**2. Adding the missing facts as plain sentences raises selection on four of five models**; Qwen3-4B moves the
+other way (not length; unasked facts hurt it most; one target, one shelf — needs more checks).
+
+![facts added](figures/2_facts_added_5models.png)
+
+**3. Rewording the same facts does not help**; paraphrasing standard terms into everyday words lowers selection
+(−14.8 pp on Gemma, −9 to −11 pp on the cloud models).
+
+![styles](figures/3_styles.png)
+
+**4. LLM wording search failed its held-out test three times**; the facts-only control beat it each time.
+
+![search](figures/4_search_rounds.png)
+
+**5. Retrieval:** extra facts help BM25 candidate entry (+6.0 pp Hit@5) but cost −10.4 pp with model-generated
+search queries on hybrid retrieval; style/meaning sentences add nothing (public ESCI queries).
+
+![retrieval](figures/5_retrieval_entry.png)
+
+**What the service can promise:** "stop losing the shopper's question because the answer is missing from your
+page" — not "rank higher by adding text". Gains must be checked per model (rule R16).
+
+Limits: one product category (men's jackets, English), selection measured from text only (no screenshots or
+images), mostly small models; Korean real queries were not obtained.
+
 ## Setup (already done on this PC)
 
 ```powershell
