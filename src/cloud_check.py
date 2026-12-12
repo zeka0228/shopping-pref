@@ -35,7 +35,10 @@ LETTER_RE = re.compile(r"\b([A-H])\b")
 SUB_VARIANTS = {"original": ROOT / "data/variants/original.json",
                 "control_facts_only": ROOT / "data/variants/control_facts_only.json",
                 "control_fact_pick": ROOT / "data/variants/v3/control_fact_pick.json",
-                "style_S2": ROOT / "data/variants/v3/style_S2_T.json"}
+                "style_S2": ROOT / "data/variants/v3/style_S2_T.json",
+                # 23차 (user 23:25): rules v0.3 without / with RAG, same 40 + 12 queries x 4 rotations
+                "rag_t_rules_only": ROOT / "data/variants/v3/rag_t_rules_only.json",
+                "rag_t_rag": ROOT / "data/variants/v3/rag_t_rag.json"}
 
 
 def t_sentences() -> list[dict]:

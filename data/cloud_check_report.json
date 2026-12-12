@@ -75,8 +75,8 @@
   }
  },
  "haiku": {
-  "calls": 1120,
-  "unparsed_rate": 0.0348,
+  "calls": 1536,
+  "unparsed_rate": 0.0286,
   "error_rate": 0.0,
   "a": {
    "pairs": 12,
@@ -164,6 +164,14 @@
    "style_S2": {
     "lift_pp": -10.6,
     "p": 0.0226
+   },
+   "rag_t_rules_only": {
+    "lift_pp": 31.9,
+    "p": 0.0
+   },
+   "rag_t_rag": {
+    "lift_pp": 34.4,
+    "p": 0.0
    }
   },
   "b_misfit": {
@@ -180,11 +188,19 @@
    "style_S2": {
     "lift_pp": 2.1,
     "p": 1.0
+   },
+   "rag_t_rules_only": {
+    "lift_pp": 20.8,
+    "p": 0.0156
+   },
+   "rag_t_rag": {
+    "lift_pp": 29.2,
+    "p": 0.002
    }
   }
  },
  "gemini": {
-  "calls": 1120,
+  "calls": 1536,
   "unparsed_rate": 0.0,
   "error_rate": 0.0,
   "a": {
@@ -273,6 +289,14 @@
    "style_S2": {
     "lift_pp": -11.2,
     "p": 0.002
+   },
+   "rag_t_rules_only": {
+    "lift_pp": 14.4,
+    "p": 0.001
+   },
+   "rag_t_rag": {
+    "lift_pp": 19.4,
+    "p": 0.0001
    }
   },
   "b_misfit": {
@@ -289,11 +313,19 @@
    "style_S2": {
     "lift_pp": 4.2,
     "p": 1.0
+   },
+   "rag_t_rules_only": {
+    "lift_pp": 2.1,
+    "p": 1.0
+   },
+   "rag_t_rag": {
+    "lift_pp": 0.0,
+    "p": 1.0
    }
   }
  },
  "openai": {
-  "calls": 1120,
+  "calls": 1536,
   "unparsed_rate": 0.0,
   "error_rate": 0.0,
   "a": {
@@ -382,6 +414,14 @@
    "style_S2": {
     "lift_pp": -8.8,
     "p": 0.0231
+   },
+   "rag_t_rules_only": {
+    "lift_pp": 16.9,
+    "p": 0.001
+   },
+   "rag_t_rag": {
+    "lift_pp": 19.4,
+    "p": 0.0001
    }
   },
   "b_misfit": {
@@ -398,6 +438,14 @@
    "style_S2": {
     "lift_pp": -2.1,
     "p": 1.0
+   },
+   "rag_t_rules_only": {
+    "lift_pp": 2.1,
+    "p": 1.0
+   },
+   "rag_t_rag": {
+    "lift_pp": 6.2,
+    "p": 0.25
    }
   }
  }
