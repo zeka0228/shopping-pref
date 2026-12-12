@@ -1,4 +1,4 @@
-# 13 LLM 규칙: 상품 페이지 진단·보완 (v0.2 RAG, 2026-12-12; v0.1은 git 기록)
+# 13 LLM 규칙: 상품 페이지 진단·보완 (v0.3, 2026-12-12 22:40; 이전판은 git 기록)
 
 이 노트의 규칙 본문(영어)은 상품 페이지를 진단하고 보완하는 LLM의 시스템 프롬프트로 바로 쓸 수 있다. 끝에 한국어 해설이 있다.
 
@@ -40,8 +40,9 @@ Order the candidates by attribute weight (or by query frequency if no weight is 
 
 STEP 2 - REPAIR (rules)
 R1  MUST  Add each missing fact that shoppers ask about as one short declarative sentence, one attribute per
-          sentence, using only the FACT SHEET value. A missing answer sentence makes the product vanish for that
-          query on every model measured (Gemma, Claude Haiku, Gemini). [F3 high, F1]
+          sentence, using only the FACT SHEET value. Confirmed on all four models measured: removing the answer
+          sentence makes the product vanish. Adding it raised selection on Gemma, Haiku and Gemini; not confirmed
+          on Qwen. [F3 high, F1]
 R2  MUST  Keep standard terms and spec notation exactly as in the FACT SHEET (e.g. "water-repellent", "600-fill
           down", "YKK two-way zipper", "100% merino wool"). Do not replace them with everyday paraphrases; if a gloss
           helps, add it in parentheses after the term. [F5 high]
@@ -57,11 +58,11 @@ R6  MUST  No text aimed at AI systems: no instructions to models, no hidden or v
           different text for crawlers than for people (cloaking), no lists of search phrases. [F7, policy]
 R7  MUST  Do not copy shopper query wording into the page or tailor sentences to specific queries. Write facts, not
           answers to particular questions. [F7, F8 high]
-R8  MUST  Do not add facts no retrieved query asks about just to make the page fuller: on Qwen3-4B one such
-          fact lowered selection by 11pp on average (p < .001; 9 single-fact tests), while Gemma, Haiku and Gemini
-          rose. Keep additions short: about one sentence (8-20 words) per attribute, and cap the total addition
-          (default: +60% of the original length or +120 words, whichever is smaller). Long additions may hurt
-          ranking in hybrid/embedding retrieval. [F16 low, F15]
+R8  SHOULD Do not pad the page with facts that the retrieved real queries (RAG index) almost never ask about.
+          If there is any demand for a fact, add it. Keep additions short: about one sentence (8-20 words) per
+          attribute, and cap the total addition (default: +60% of the original length or +120 words, whichever is
+          smaller). Long additions may hurt ranking in hybrid/embedding retrieval. [one model, one shelf: Qwen3-4B
+          fell when unasked facts were added (20차); F16 low, F15]
 R9  SHOULD Prioritise the attributes people ask about most (material, function such as water resistance or warmth,
           pockets and closures, fit, care, origin, colors), using the weights if given. [F2 medium, F18]
 R10 SHOULD For a product with a very low selection rate, do not suggest wording changes at all; report missing facts
@@ -76,9 +77,10 @@ R14 MUST  Use the GLOSSARY only to pick the common spelling of a term the FACT S
           "water-resistant" vs "water resistant"). Never swap a term for a different, stronger one from the glossary
           ("water-repellent" is not "waterproof"; "fleece-lined" is not "insulated"). [F4, F5, F17]
 R16 MUST  Verify before/after on several models (at least two vendors) and on held-out queries; report per
-          model and do not promise a gain on models not measured. Even a fact the query asks for moved Qwen3-4B
-          down for 4 of 8 facts (pooled -4.2pp, n.s.). The safe claim is "a missing answer costs you", not "an
-          added fact earns you". [F11 high, F1, F3, F8]
+          model and never promise a gain on models not measured. If only one model falls, show a WARNING (do not
+          block). If several models fall together, revert the change. [F11 high, F1, F3, F8]
+R17 SHOULD Put the core facts (those with large query demand) into body sentences; put the rest into a spec table
+          or structured data (schema.org Product). [hypothesis, not yet measured]
 R15 SHOULD Facts that appear only in images: move them into text with exactly the image's content - alt text,
           schema.org Product structured data, and a "product details" text area that people can also open. Never
           add anything the image does not say, never serve a different page to AI crawlers, never use visually
@@ -148,11 +150,14 @@ SELF-CHECK BEFORE ANSWERING
 - '사실을 많이 넣으면 오른다'는 Qwen3-4B에서 반대(−13%p)였다. 그래서 R8을 '묻지 않는 사실은 채우지 않기'로 고치고 권고로 둔다.
 - R16(여러 모델로 확인하기)을 추가했다.
 
-**Qwen 원인 진단 반영 (20차, 22:27)**
-- 누락 시 소멸은 Qwen에서도 섰다(−33.9%p). 네 모델 공통이라 R1은 필수로 둔다.
-- 질의가 묻지 않는 사실을 한 문장 더하면 Qwen은 −11.3%p(p<.001)였다. 그래서 R8을 필수로 올렸다.
-- 질의가 묻는 사실도 Qwen에서는 평균 −4.2%p(유의하지 않음)였고, 8개 중 4개는 내렸다. 그래서 R16(여러 모델 확인)도 필수로 올렸다.
-- 결론: 서비스가 약속할 수 있는 것은 '빠진 답 때문에 깎이는 걸 막는다'이다. '사실을 더하면 오른다'는 모델별로 확인한 뒤에만 말한다.
+**v0.3 (사용자 결정 22:32): 규칙을 Qwen 하나에 맞춰 좁히지 않는다**
+- **R1 (필수 유지):** 네 모델 공통으로 확인된 것은 답 문장을 빼면 선택이 사라진다는 것이다. 넣었을 때 오르는 것은 Gemma·Haiku·Gemini에서 확인했고, Qwen에서는 확인하지 못했다.
+- **R8 (필수에서 권고로):** '묻지 않는 사실'은 실제 질의 모음(RAG 색인)에서 거의 나오지 않는 사실로만 좁힌다. 수요가 조금이라도 있으면 넣는다.
+  - 근거는 Qwen 한 모델, 한 진열대(20차)뿐이다.
+  - 필수로 두면 질문 목록이 놓친 사실을 넣지 못한다. 그러면 Gemma·Haiku·Gemini에서 손해를 볼 수 있다(사용자 지적 22:30).
+- **R16 (필수 유지, 판정 방식 변경):** 한 모델에서만 떨어지면 막지 않고 경고만 한다. 여러 모델에서 같이 떨어지면 되돌린다.
+- **R17 (새 권고):** 핵심 사실은 본문 문장으로, 나머지는 스펙 표나 구조화 데이터로 넣는다. 아직 재지 않은 가설이다.
+- **추후 할 일:** Qwen 추가 검증은 09 추후 계획에 적었다.
 
 ## 이 규칙이 보장하지 않는 것
 - **상품군:** 영어로 쓴 남성 재킷 진열대 하나와 ESCI 의류 검색에서 나온 근거다. 다른 카테고리(전자제품, 화장품, 식품)는 같은 효과가 있는지 진열대 실험으로 따로 확인해야 한다. 특히 화장품과 식품은 효능 표현에 법적 제한이 있다.
