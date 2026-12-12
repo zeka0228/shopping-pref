@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빠진 사실 진단</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="viz-root">
+<header class="top">
+  <div>
+    <h1>빠진 사실 진단</h1>
+    <p class="lede">AI 쇼핑 도우미는 손님이 묻는 사실이 페이지에 없으면 그 상품을 고르지 않습니다. 문구를 다듬는 대신, 빠진 사실을 찾아 판매자에게 묻고 사실 그대로 채웁니다.</p>
+  </div>
+  <div class="status" id="status">상태 확인 중…</div>
+</header>
+
+<section class="card evidence" id="evidence">
+  <h2>왜 '빠진 사실'인가: 네 모델 실측</h2>
+  <p class="sub">질의가 묻는 답 문장 하나를 빼면 선택률이 사라집니다. 무관한 문장을 빼면 거의 그대로입니다. (가짜 상품 T, 고정한 질의·문장 12쌍, 자리 8회전)</p>
+  <div id="evidence-chart" class="bars"></div>
+  <div class="legend"><span class="sw sw-drop"></span>답 문장 빼기 <span class="sw sw-unrel"></span>무관 문장 빼기</div>
+  <p class="foot" id="evidence-src"></p>
+</section>
+
+<section class="card" id="s1">
+  <h2><span class="num">1</span>상품 페이지</h2>
+  <div class="row">
+    <label class="grow">상품명<input id="name" placeholder="예: Harlow Field Jacket"></label>
+  </div>
+  <label>상세 설명(지금 손님과 AI가 읽는 글)<textarea id="page" rows="6" placeholder="상품 설명 글을 붙여 넣으세요"></textarea></label>
+  <div class="row actions">
+    <button class="ghost" id="load-sample">예시 상품 불러오기 (가짜 상품 T)</button>
+    <select id="saved"><option value="">저장된 시연 다시 보기…</option></select>
+    <span class="spacer"></span>
+    <button id="start">진단 시작</button>
+  </div>
+  <p class="foot" id="sample-note"></p>
+</section>
+
+<section class="card hidden" id="s2">
+  <h2><span class="num">2</span>받을 질문 목록 <small>실제 손님 질의에서 찾은 속성</small></h2>
+  <p class="sub" id="q-meta"></p>
+  <div id="qlist"></div>
+</section>
+
+<section class="card hidden" id="s3">
+  <h2><span class="num">3</span>빠진 사실 체크리스트 <small>판매자에게, 감점 큰 순</small></h2>
+  <div id="diag"></div>
+  <div id="checklist"></div>
+  <div class="row actions">
+    <button class="ghost" id="auto">판매자 역할로 자동 응답 (예시 상품만)</button>
+    <span class="spacer"></span>
+    <button id="gen">답한 사실로 문장 만들기</button>
+  </div>
+</section>
+
+<section class="card hidden" id="s4">
+  <h2><span class="num">4</span>추가할 사실 문장 <small>사실표 밖 내용 금지, 기존 문장은 그대로</small></h2>
+  <div id="added"></div>
+  <div id="checks" class="checks"></div>
+  <div class="twocol">
+    <div><h3>변경 전</h3><div class="page" id="before"></div></div>
+    <div><h3>변경 후</h3><div class="page" id="after"></div></div>
+  </div>
+</section>
+
+<section class="card hidden" id="s5">
+  <h2><span class="num">5</span>변경 전후 선택률 <small>여러 모델, 같은 진열대·같은 질의·자리 회전</small></h2>
+  <p class="sub">재킷 8개 진열대에서 이 상품 자리에 변경 전/후 글을 넣고, 이 상품에 맞는 새 질의(질문 목록 만들 때 쓰지 않은 것)마다 손님 역할 모델이 무엇을 고르는지 봅니다.</p>
+  <div class="row actions"><button id="measure">여러 모델로 비교하기</button><span id="m-progress" class="sub"></span></div>
+  <div id="verdict"></div>
+  <div id="measure-chart" class="bars"></div>
+  <div class="legend hidden" id="m-legend"><span class="sw sw-before"></span>변경 전 <span class="sw sw-after"></span>변경 후</div>
+  <details id="m-table"></details>
+</section>
+
+<footer class="foot">
+  측정 범위: 영어 남성 재킷 진열대 하나, 선택률은 후보 8개 중 하나를 고르는 답으로 잼. 실제 매출이나 웹 전체 검색 노출이 아닙니다. 근거: docs/FINDINGS.md, 규칙: rules/page_rules.md v0.3.
+</footer>
+<div id="tip" class="tip hidden"></div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

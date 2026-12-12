@@ -1,0 +1,190 @@
+"""Missing-fact diagnosis demo server.
+
+    python demo/app.py                 # http://localhost:8800  (keys from .env, RAG index on CPU, no GPU)
+    DEMO_MOCK=1 python demo/app.py     # canned outputs, no keys / index needed (screen test)
+
+Storage (user decision 2026-12-12 22:49 KST): everything stays on this PC in demo/storage/demo.db
+(git-ignored SQLite: sessions and every step's JSON), behind the Store interface in store.py. Nothing is uploaded anywhere except the model calls.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import threading
+import time
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipeline as P  # noqa: E402
+from store import LocalStore  # noqa: E402
+
+DEMO = Path(__file__).resolve().parent
+STORE = LocalStore(DEMO / "storage/demo.db")  # demo: SQLite on this PC; see store.py for the production swap
+SAMPLES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (DEMO / "samples").glob("*.json")}
+STEPS = ("questions", "diagnose", "answers", "generate", "measure")
+_progress: dict[str, dict] = {}
+
+app = FastAPI(title="빠진 사실 진단 데모")
+
+
+def load(sid: str) -> dict:
+    s = STORE.get_session(sid)
+    if not s:
+        raise HTTPException(404, "session not found")
+    return s
+
+
+def save_step(sid: str, step: str, data: dict):
+    STORE.save_step(sid, step, data)
+
+
+def need(s: dict, step: str) -> dict:
+    if step not in s["steps"]:
+        raise HTTPException(409, f"run '{step}' first")
+    return s["steps"][step]
+
+
+class NewSession(BaseModel):
+    name: str
+    page_text: str
+    fact_sheet: dict | None = None
+    sample: str | None = None
+
+
+class Answers(BaseModel):
+    answers: list[dict]
+
+
+@app.get("/api/status")
+def status():
+    return {"mock": P.MOCK, "index": P.INDEX.kind, "index_ready": P.INDEX.ready, "index_note": P.INDEX.err,
+            "models": P.MEASURE_MODELS, "measure_queries": P.MEASURE_N, "k": P.K, "samples": list(SAMPLES)}
+
+
+@app.get("/api/samples/{name}")
+def sample(name: str):
+    if name not in SAMPLES:
+        raise HTTPException(404)
+    s = SAMPLES[name]
+    return {k: s[k] for k in ("id", "name", "category", "page_text", "fact_sheet", "note")}
+
+
+@app.get("/api/evidence")
+def evidence():
+    return P.evidence()
+
+
+@app.get("/api/sessions")
+def sessions():
+    return STORE.list_sessions()
+
+
+@app.post("/api/sessions")
+def new_session(body: NewSession):
+    if not body.page_text.strip():
+        raise HTTPException(400, "page text is empty")
+    sid = STORE.create_session(body.name.strip(), body.page_text.strip(), body.fact_sheet or {},
+                               body.sample if body.sample in SAMPLES else None)
+    return load(sid)
+
+
+@app.get("/api/sessions/{sid}")
+def get_session(sid: str):
+    s = load(sid)
+    s["progress"] = _progress.get(sid)
+    return s
+
+
+def _product(s: dict) -> dict:
+    return {"name": s["name"], "page_text": s["page_text"], "fact_sheet": s["fact_sheet"]}
+
+
+def _guard(fn, *a):
+    try:
+        return fn(*a)
+    except HTTPException:
+        raise
+    except Exception as e:  # noqa: BLE001  shown on screen, logged by the caller
+        raise HTTPException(502, f"{type(e).__name__}: {str(e)[:300]}") from e
+
+
+@app.post("/api/sessions/{sid}/questions")
+def run_questions(sid: str):
+    s = load(sid)
+    r = _guard(P.questions, _product(s))
+    save_step(sid, "questions", r)
+    return r
+
+
+@app.post("/api/sessions/{sid}/diagnose")
+def run_diagnose(sid: str):
+    s = load(sid)
+    r = _guard(P.diagnose, _product(s), need(s, "questions"))
+    save_step(sid, "diagnose", r)
+    return r
+
+
+@app.post("/api/sessions/{sid}/auto_answer")
+def run_auto(sid: str):
+    s = load(sid)
+    if not s["sample"]:
+        raise HTTPException(400, "auto answer is only for the sample product")
+    chk = need(s, "diagnose")["seller_checklist"]
+    return {"answers": _guard(P.auto_answer, chk, SAMPLES[s["sample"]]["seller_knowledge"])}
+
+
+@app.post("/api/sessions/{sid}/generate")
+def run_generate(sid: str, body: Answers):
+    s = load(sid)
+    stamp = time.strftime("%Y-%m-%d %H:%M:%S")
+    answers = [{**a, "answered_at": stamp} for a in body.answers]
+    save_step(sid, "answers", {"answers": answers})
+    r = _guard(P.generate, _product(s), need(s, "questions"), answers)
+    save_step(sid, "generate", r)
+    return r
+
+
+@app.post("/api/sessions/{sid}/measure")
+def run_measure(sid: str):
+    s = load(sid)
+    g = need(s, "generate")
+    if s["sample"] != "T":
+        raise HTTPException(400, "the shelf check is set up for the sample jacket (T's slot on the 8-jacket shelf)")
+    if (_progress.get(sid) or {}).get("state") == "running":
+        return {"started": False, "progress": _progress[sid]}
+    _progress[sid] = {"state": "running", "done": {}, "total": None, "error": None}
+
+    def cb(model, n, total):
+        _progress[sid]["done"][model] = n
+        _progress[sid]["total"] = total
+
+    def work():
+        try:
+            r = P.measure(g["page_before"], g["page_after"], cb)
+            save_step(sid, "measure", r)
+            _progress[sid]["state"] = "done"
+        except Exception as e:  # noqa: BLE001
+            _progress[sid].update(state="error", error=f"{type(e).__name__}: {str(e)[:300]}")
+
+    threading.Thread(target=work, daemon=True).start()
+    return {"started": True, "progress": _progress[sid]}
+
+
+app.mount("/static", StaticFiles(directory=DEMO / "static"), name="static")
+
+
+@app.get("/")
+def index():
+    return FileResponse(DEMO / "static/index.html")
+
+
+if __name__ == "__main__":
+    import uvicorn
+    threading.Thread(target=P.INDEX.load, daemon=True).start()  # load the query encoder in the background (CPU)
+    uvicorn.run(app, host=os.getenv("DEMO_HOST", "127.0.0.1"), port=int(os.getenv("DEMO_PORT", "8800")))
