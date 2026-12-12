@@ -19,3 +19,6 @@ runs/reword_R8.jsonl
 
 # public datasets (not redistributed)
 data/external/
+
+# service demo: local storage (seller inputs, results)
+demo/storage/

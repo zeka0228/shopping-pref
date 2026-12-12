@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif">
+<defs>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+ <style>
+  .box{fill:#fff;stroke:#d6d6d0;stroke-width:1.5}
+  .store{fill:#eef5fd;stroke:#257de0;stroke-width:1.5}
+  .model{fill:#fff4ec;stroke:#f47230;stroke-width:1.5}
+  .t{font-size:22px;font-weight:700;fill:#191919}
+  .s{font-size:16px;fill:#555}
+  .h{font-size:34px;font-weight:800;fill:#191919}
+  .lab{font-size:15px;fill:#333;font-weight:600}
+  .ln{stroke:#555;stroke-width:2;fill:none;marker-end:url(#ar)}
+  .num{fill:#257de0}
+  .numt{font-size:16px;font-weight:700;fill:#fff;text-anchor:middle}
+ </style>
+</defs>
+<rect width="1600" height="900" fill="#f6f6f4"/>
+<text x="60" y="70" class="h">빠진 사실 진단: 실서비스 아키텍처 (설계)</text>
+<text x="60" y="104" class="s">데모는 같은 구조를 PC 한 대에서: 저장은 SQLite(store.py 한 파일), 색인은 numpy, 모델은 API 직접 호출</text>
+
+<!-- seller -->
+<rect x="60" y="300" width="200" height="140" rx="14" class="box"/>
+<text x="160" y="352" class="t" text-anchor="middle">판매자</text>
+<text x="160" y="380" class="s" text-anchor="middle">상품 페이지 입력</text>
+<text x="160" y="402" class="s" text-anchor="middle">체크리스트 응답</text>
+
+<!-- api -->
+<rect x="350" y="250" width="300" height="240" rx="14" class="box"/>
+<text x="500" y="292" class="t" text-anchor="middle">진단 API</text>
+<text x="380" y="330" class="s">① 받을 질문 목록 (RAG)</text>
+<text x="380" y="362" class="s">② 진단 · 체크리스트</text>
+<text x="380" y="394" class="s">③ 사실 문장 + 검사</text>
+<text x="380" y="426" class="s">④ 전후 측정 요청</text>
+<text x="380" y="466" class="s" font-size="14">규칙 v0.3 · 사실표 밖 금지</text>
+<path d="M260,350 L345,350" class="ln"/>
+<path d="M345,395 L265,395" class="ln"/>
+
+<!-- stores -->
+<rect x="700" y="160" width="420" height="120" rx="14" class="store"/>
+<text x="720" y="198" class="t">S3 · 판매자 원문</text>
+<text x="720" y="226" class="s">페이지 글·이미지, 판매자별 경로, KMS 암호화</text>
+<text x="720" y="250" class="s">보관 기한 후 자동 삭제, 다른 판매자·학습에 안 씀</text>
+
+<rect x="700" y="300" width="420" height="140" rx="14" class="store"/>
+<text x="720" y="338" class="t">Postgres</text>
+<text x="720" y="366" class="s">세션, 체크리스트 답변(누가·언제 예라고 했나)</text>
+<text x="720" y="390" class="s">생성 문장과 근거 필드, 측정 결과</text>
+<text x="720" y="414" class="s">→ '지어내지 않음'의 감사 기록</text>
+
+<rect x="700" y="460" width="420" height="160" rx="14" class="store"/>
+<text x="720" y="498" class="t">실제 질의 색인</text>
+<text x="720" y="526" class="s">검색: pgvector (커지면 OpenSearch 혼합)</text>
+<text x="720" y="550" class="s">원본·버전 스냅샷: S3</text>
+<text x="720" y="574" class="s">ESCI(Apache-2.0) + 동의받은 검색 로그</text>
+<text x="720" y="598" class="s">VACOS(비상업) 제외 · 상품군별 목록 캐시</text>
+
+<path d="M650,300 L675,300 L675,220 L695,220" class="ln"/>
+<path d="M650,370 L695,370" class="ln"/>
+<path d="M650,440 L675,440 L675,540 L695,540" class="ln"/>
+
+<!-- models -->
+<rect x="1190" y="160" width="350" height="150" rx="14" class="model"/>
+<text x="1210" y="198" class="t">진단·문장 모델</text>
+<text x="1210" y="226" class="s">질문 묶기, 진단, 사실 문장 (Sonnet)</text>
+<text x="1210" y="250" class="s">독립 사실 검사 (별도 호출)</text>
+<text x="1210" y="274" class="s">임베딩 BGE-M3 (CPU 엔드포인트)</text>
+
+<rect x="1190" y="420" width="350" height="200" rx="14" class="model"/>
+<text x="1210" y="458" class="t">측정 워커</text>
+<text x="1210" y="486" class="s">SQS 큐 → 워커, 판매자별 비용 상한</text>
+<text x="1210" y="510" class="s">손님 역할 모델 여럿 (Haiku, Gemini …)</text>
+<text x="1210" y="534" class="s">재킷 진열대 · 새 질의 · 자리 회전</text>
+<text x="1210" y="558" class="s">한 모델만 하락 → 경고</text>
+<text x="1210" y="582" class="s">여러 모델 하락 → 되돌림 (R16)</text>
+
+<path d="M500,250 L500,138 L1365,138 L1365,155" class="ln"/>
+<text x="1000" y="130" class="lab">①②③ 호출</text>
+<path d="M500,490 L500,660 L1365,660 L1365,625" class="ln"/>
+<text x="1000" y="652" class="lab">④ 측정 작업</text>
+<path d="M1190,520 L1160,520 L1160,380 L1125,380" class="ln" stroke-dasharray="5 5"/>
+<text x="1140" y="300" class="lab" text-anchor="middle"> </text>
+<text x="1168" y="455" class="lab" font-size="13">결과</text>
+
+<rect x="60" y="700" width="560" height="140" rx="14" class="box"/>
+<text x="80" y="738" class="t">보안·라이선스</text>
+<text x="80" y="766" class="s">키: Secrets Manager · 로그에 원문·키 남기지 않음</text>
+<text x="80" y="790" class="s">판매자 원문은 그 판매자 진단에만 사용</text>
+<text x="80" y="814" class="s">한국어 실제 질의 확보는 미해결 (F20)</text>
+
+<rect x="660" y="700" width="880" height="140" rx="14" class="box"/>
+<text x="680" y="738" class="t">근거 (실측)</text>
+<text x="680" y="766" class="s">질의가 묻는 답 문장을 빼면 선택률: Gemma −61, Gemini −46, Qwen −34, Haiku −32%p (12쌍, 네 모델)</text>
+<text x="680" y="790" class="s">빠진 사실을 평서문으로 더하면: Haiku +20, Gemini +10%p · 문구 다듬기는 새 질의에서 실패 (F5, F8)</text>
+<text x="680" y="814" class="s">범위: 영어 재킷 진열대 하나, 8개 중 선택 확률. 매출·웹 전체 노출 아님</text>
+</svg>
