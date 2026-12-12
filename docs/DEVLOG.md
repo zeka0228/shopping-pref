@@ -435,3 +435,8 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - VACOS aux (Gemma): fit 13 +40.6 / +39.4, misfit 19 +36.6 / +37.8.
 - Spend: generation $0.76 (incl. discarded pass), cloud $0.29. FINDINGS F23; rules R12–R14 evidence line.
 - Bootstrap is per query (not grouped by similar queries); stated in the note.
+
+### 00:40–00:55 제안서 실험 18 정리, 많이 넣기 대 골라 넣기 (user 00:39)
+- Experiment 18 stopped at the 00:40 cut-off (my processes). Complete queries only: Qwen 80, Gemma 18 (report filters incomplete queries); 2 of 1,120 counted generations had a JSON parse error. All model-only and engine-only differences have CIs containing 0; target top-1 is .08–.13; first-slot share after rotation Qwen .66, Gemma .35 (chance .20). "Reuse vs new search" cost comparison: not run. data/exp18_cross_report.json, vault 22차.
+- More vs pick (post-hoc, scripts/more_vs_pick.py → data/more_vs_pick.json, figures/6): same cells per model. Qwen facts-only was on a different 40-query subset (qwen_shelf); I re-scored it on the 23차 cells (runs/rag_t_qwen_facts_only.jsonl; −13.0 reproduced). Correction to the brief's framing: the facts-only control appended only 2 sentences (+18 words) while the rules page is longer (+54 words), so the result is "how/which facts", not "fewer facts". FINDINGS F24, README section 6, vault 14 note section appended.
+- Vault 05 note (one link line requested): not written; the auto-mode permission check refused the edit of a protected 00–07 note. Left for the owner.

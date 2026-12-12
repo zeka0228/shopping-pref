@@ -1,0 +1,152 @@
+{
+ "Gemma 4 E4B": {
+  "fit": {
+   "all_facts": 17.8,
+   "rules_v03": 27.3,
+   "rules_minus_all": {
+    "queries": 85,
+    "cells": 680,
+    "pp": 9.5,
+    "ci95": [
+     6.2,
+     13.0
+    ],
+    "p": 0.0
+   }
+  },
+  "misfit": {
+   "all_facts": 8.5,
+   "rules_v03": 16.2,
+   "rules_minus_all": {
+    "queries": 12,
+    "cells": 96,
+    "pp": 7.7,
+    "ci95": [
+     2.8,
+     13.7
+    ],
+    "p": 0.001
+   }
+  }
+ },
+ "Claude Haiku 5.5": {
+  "fit": {
+   "all_facts": 20.0,
+   "rules_v03": 31.9,
+   "rules_minus_all": {
+    "queries": 40,
+    "cells": 160,
+    "pp": 11.9,
+    "ci95": [
+     5.0,
+     19.4
+    ],
+    "p": 0.0053
+   }
+  },
+  "misfit": {
+   "all_facts": 8.3,
+   "rules_v03": 20.8,
+   "rules_minus_all": {
+    "queries": 12,
+    "cells": 48,
+    "pp": 12.5,
+    "ci95": [
+     2.1,
+     22.9
+    ],
+    "p": 0.1094
+   }
+  }
+ },
+ "Gemini 3.5 Flash-Lite": {
+  "fit": {
+   "all_facts": 10.0,
+   "rules_v03": 14.4,
+   "rules_minus_all": {
+    "queries": 40,
+    "cells": 160,
+    "pp": 4.4,
+    "ci95": [
+     0.6,
+     8.8
+    ],
+    "p": 0.0918
+   }
+  },
+  "misfit": {
+   "all_facts": 2.1,
+   "rules_v03": 2.1,
+   "rules_minus_all": {
+    "queries": 12,
+    "cells": 48,
+    "pp": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   }
+  }
+ },
+ "GPT-6 luna": {
+  "fit": {
+   "all_facts": 16.2,
+   "rules_v03": 16.9,
+   "rules_minus_all": {
+    "queries": 40,
+    "cells": 160,
+    "pp": 0.6,
+    "ci95": [
+     -4.4,
+     5.6
+    ],
+    "p": 1.0
+   }
+  },
+  "misfit": {
+   "all_facts": 0.0,
+   "rules_v03": 2.1,
+   "rules_minus_all": {
+    "queries": 12,
+    "cells": 48,
+    "pp": 2.1,
+    "ci95": [
+     0.0,
+     6.2
+    ],
+    "p": 1.0
+   }
+  }
+ },
+ "Qwen3-4B": {
+  "fit": {
+   "all_facts": -13.0,
+   "rules_v03": 10.9,
+   "rules_minus_all": {
+    "queries": 40,
+    "cells": 160,
+    "pp": 23.9,
+    "ci95": [
+     17.5,
+     30.5
+    ],
+    "p": 0.0
+   }
+  },
+  "misfit": {
+   "all_facts": -2.3,
+   "rules_v03": 3.4,
+   "rules_minus_all": {
+    "queries": 12,
+    "cells": 48,
+    "pp": 5.7,
+    "ci95": [
+     0.9,
+     12.2
+    ],
+    "p": 0.0015
+   }
+  }
+ }
+}

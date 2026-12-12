@@ -1,0 +1,161 @@
+{
+ "cells": [
+  {
+   "model_tag": "gemma",
+   "engine": "bm25",
+   "cond": "A0",
+   "top1": 0.111,
+   "target_in": 0.444,
+   "n": 18
+  },
+  {
+   "model_tag": "gemma",
+   "engine": "bm25",
+   "cond": "A1",
+   "top1": 0.1,
+   "target_in": 0.5,
+   "n": 18
+  },
+  {
+   "model_tag": "gemma",
+   "engine": "dense",
+   "cond": "A0",
+   "top1": 0.111,
+   "target_in": 0.444,
+   "n": 18
+  },
+  {
+   "model_tag": "gemma",
+   "engine": "dense",
+   "cond": "A1",
+   "top1": 0.133,
+   "target_in": 0.389,
+   "n": 18
+  },
+  {
+   "model_tag": "qwen",
+   "engine": "bm25",
+   "cond": "A0",
+   "top1": 0.082,
+   "target_in": 0.45,
+   "n": 80
+  },
+  {
+   "model_tag": "qwen",
+   "engine": "bm25",
+   "cond": "A1",
+   "top1": 0.112,
+   "target_in": 0.512,
+   "n": 80
+  },
+  {
+   "model_tag": "qwen",
+   "engine": "dense",
+   "cond": "A0",
+   "top1": 0.082,
+   "target_in": 0.462,
+   "n": 80
+  },
+  {
+   "model_tag": "qwen",
+   "engine": "dense",
+   "cond": "A1",
+   "top1": 0.093,
+   "target_in": 0.45,
+   "n": 80
+  }
+ ],
+ "first_slot_share": {
+  "gemma": 0.35,
+  "qwen": 0.662
+ },
+ "first_slot_share_note": "share of answers whose top-1 is the first-listed candidate (5 rotations: chance .2)",
+ "errors": 2,
+ "generations": 1120,
+ "diffs": [
+  {
+   "comp": "model only (qwen-gemma), bm25, A0",
+   "n": 17,
+   "diff_pp": -1.2,
+   "ci_lo": -6.0,
+   "ci_hi": 4.0
+  },
+  {
+   "comp": "model only (qwen-gemma), dense, A0",
+   "n": 17,
+   "diff_pp": -1.2,
+   "ci_lo": -5.0,
+   "ci_hi": 3.6
+  },
+  {
+   "comp": "engine only (dense-bm25), gemma, A0",
+   "n": 17,
+   "diff_pp": -0.0,
+   "ci_lo": -0.0,
+   "ci_hi": 0.0
+  },
+  {
+   "comp": "engine only (dense-bm25), qwen, A0",
+   "n": 67,
+   "diff_pp": 0.0,
+   "ci_lo": -4.8,
+   "ci_hi": 3.6
+  },
+  {
+   "comp": "model only (qwen-gemma), bm25, A1",
+   "n": 17,
+   "diff_pp": -2.4,
+   "ci_lo": -10.7,
+   "ci_hi": 4.2
+  },
+  {
+   "comp": "model only (qwen-gemma), dense, A1",
+   "n": 17,
+   "diff_pp": -3.5,
+   "ci_lo": -7.8,
+   "ci_hi": 2.2
+  },
+  {
+   "comp": "engine only (dense-bm25), gemma, A1",
+   "n": 17,
+   "diff_pp": 3.5,
+   "ci_lo": -2.9,
+   "ci_hi": 12.7
+  },
+  {
+   "comp": "engine only (dense-bm25), qwen, A1",
+   "n": 67,
+   "diff_pp": -0.9,
+   "ci_lo": -4.7,
+   "ci_hi": 2.3
+  },
+  {
+   "comp": "facts A1-A0, gemma, bm25",
+   "n": 17,
+   "diff_pp": -1.2,
+   "ci_lo": -12.0,
+   "ci_hi": 5.0
+  },
+  {
+   "comp": "facts A1-A0, gemma, dense",
+   "n": 17,
+   "diff_pp": 2.4,
+   "ci_lo": 0.0,
+   "ci_hi": 4.2
+  },
+  {
+   "comp": "facts A1-A0, qwen, bm25",
+   "n": 67,
+   "diff_pp": 1.8,
+   "ci_lo": 0.0,
+   "ci_hi": 3.6
+  },
+  {
+   "comp": "facts A1-A0, qwen, dense",
+   "n": 67,
+   "diff_pp": 0.9,
+   "ci_lo": -1.2,
+   "ci_hi": 3.9
+  }
+ ]
+}
