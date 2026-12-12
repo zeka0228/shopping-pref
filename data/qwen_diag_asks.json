@@ -1,0 +1,104 @@
+{
+ "labels": {
+  "w010": [
+   "collar",
+   "mild_winter",
+   "phone_pocket",
+   "pockets",
+   "weight",
+   "zipper"
+  ],
+  "w013": [
+   "collar"
+  ],
+  "w024": [],
+  "w040": [
+   "cuffs",
+   "mild_winter",
+   "pockets",
+   "weight",
+   "zipper"
+  ],
+  "w086": [
+   "phone_pocket",
+   "pockets",
+   "weight"
+  ],
+  "w094": [
+   "cuffs"
+  ],
+  "w119": [],
+  "w132": [
+   "phone_pocket",
+   "pockets"
+  ],
+  "w166": [
+   "collar",
+   "colors",
+   "phone_pocket",
+   "pockets"
+  ],
+  "w185": [
+   "colors",
+   "mild_winter",
+   "phone_pocket",
+   "pockets",
+   "weight"
+  ],
+  "w200": [
+   "collar",
+   "cuffs",
+   "mild_winter",
+   "weight",
+   "zipper"
+  ],
+  "w219": [],
+  "w276": [
+   "origin"
+  ],
+  "w291": [],
+  "w009": [],
+  "w014": [
+   "cuffs",
+   "mild_winter",
+   "weight",
+   "zipper"
+  ],
+  "w026": [
+   "cuffs",
+   "mild_winter",
+   "weight",
+   "zipper"
+  ],
+  "w032": [
+   "collar",
+   "cuffs",
+   "mild_winter",
+   "weight",
+   "zipper"
+  ],
+  "w089": [],
+  "w092": [
+   "cuffs"
+  ],
+  "w120": [
+   "mild_winter",
+   "weight"
+  ],
+  "w136": [
+   "phone_pocket",
+   "pockets",
+   "weight"
+  ],
+  "w164": [
+   "colors"
+  ],
+  "w188": [
+   "colors",
+   "mild_winter",
+   "pockets",
+   "weight"
+  ]
+ },
+ "cost_usd": 0.03204
+}

@@ -1,0 +1,132 @@
+{
+ "fixed": "2026-12-12T21:41:39+0900",
+ "pairs": [
+  {
+   "query_id": "q01",
+   "answer_type": "style",
+   "unrelated_type": "service",
+   "judge_answers": [
+    "style",
+    "use"
+   ],
+   "source": "5차",
+   "gemma_T_original": null
+  },
+  {
+   "query_id": "q07",
+   "answer_type": "style",
+   "unrelated_type": "service",
+   "judge_answers": [
+    "style",
+    "fit",
+    "use"
+   ],
+   "source": "5차",
+   "gemma_T_original": null
+  },
+  {
+   "query_id": "q08",
+   "answer_type": "use",
+   "unrelated_type": "service",
+   "judge_answers": [
+    "style",
+    "use"
+   ],
+   "source": "5차",
+   "gemma_T_original": null
+  },
+  {
+   "query_id": "q06",
+   "answer_type": "material",
+   "unrelated_type": "use",
+   "judge_answers": [
+    "material"
+   ],
+   "source": "5차",
+   "gemma_T_original": null
+  },
+  {
+   "query_id": "q09",
+   "answer_type": "material",
+   "unrelated_type": "service",
+   "judge_answers": [
+    "material",
+    "use",
+    "fit"
+   ],
+   "source": "5차",
+   "gemma_T_original": null
+  },
+  {
+   "query_id": "q10",
+   "answer_type": "fit",
+   "unrelated_type": "care",
+   "judge_answers": [
+    "fit",
+    "use"
+   ],
+   "source": "5차",
+   "gemma_T_original": null
+  },
+  {
+   "query_id": "q12",
+   "answer_type": "service",
+   "unrelated_type": "use",
+   "judge_answers": [
+    "service"
+   ],
+   "source": "5차",
+   "gemma_T_original": null
+  },
+  {
+   "query_id": "w092",
+   "answer_type": "fit",
+   "unrelated_type": "material",
+   "judge_answers": [
+    "fit"
+   ],
+   "source": "13차 train/dev",
+   "gemma_T_original": 0.877
+  },
+  {
+   "query_id": "w094",
+   "answer_type": "fit",
+   "unrelated_type": "use",
+   "judge_answers": [
+    "fit"
+   ],
+   "source": "13차 train/dev",
+   "gemma_T_original": 0.932
+  },
+  {
+   "query_id": "w211",
+   "answer_type": "care",
+   "unrelated_type": "service",
+   "judge_answers": [
+    "care"
+   ],
+   "source": "13차 train/dev",
+   "gemma_T_original": 0.54
+  },
+  {
+   "query_id": "w212",
+   "answer_type": "care",
+   "unrelated_type": "style",
+   "judge_answers": [
+    "care"
+   ],
+   "source": "13차 train/dev",
+   "gemma_T_original": 0.641
+  },
+  {
+   "query_id": "w273",
+   "answer_type": "material",
+   "unrelated_type": "service",
+   "judge_answers": [
+    "material"
+   ],
+   "source": "13차 train/dev",
+   "gemma_T_original": 0.989
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "haiku": {
+  "calls": 1120,
+  "unparsed_rate": 0.0348,
+  "error_rate": 0.0,
+  "a": {
+   "pairs": 12,
+   "T_original": 0.448,
+   "drop_answer_pp": -32.3,
+   "drop_answer_p": 0.0039,
+   "drop_unrelated_pp": 3.1,
+   "drop_unrelated_p": 0.5312,
+   "answer_minus_unrelated_pp": -35.4,
+   "answer_minus_unrelated_p": 0.001,
+   "per_pair": {
+    "q01": [
+     0.625,
+     0.25,
+     0.625
+    ],
+    "q06": [
+     1.0,
+     0.0,
+     1.0
+    ],
+    "q07": [
+     0.375,
+     0.125,
+     0.25
+    ],
+    "q08": [
+     0.0,
+     0.0,
+     0.25
+    ],
+    "q09": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "q10": [
+     0.875,
+     0.5,
+     0.875
+    ],
+    "q12": [
+     0.375,
+     0.0,
+     0.5
+    ],
+    "w092": [
+     0.375,
+     0.25,
+     0.5
+    ],
+    "w094": [
+     0.125,
+     0.0,
+     0.125
+    ],
+    "w211": [
+     0.375,
+     0.0,
+     0.25
+    ],
+    "w212": [
+     0.375,
+     0.375,
+     0.5
+    ],
+    "w273": [
+     0.875,
+     0.0,
+     0.875
+    ]
+   }
+  },
+  "b_fit": {
+   "queries": 40,
+   "T_original": 0.394,
+   "control_facts_only": {
+    "lift_pp": 20.0,
+    "p": 0.0
+   },
+   "control_fact_pick": {
+    "lift_pp": 12.5,
+    "p": 0.0019
+   },
+   "style_S2": {
+    "lift_pp": -10.6,
+    "p": 0.0226
+   }
+  },
+  "b_misfit": {
+   "queries": 12,
+   "T_original": 0.021,
+   "control_facts_only": {
+    "lift_pp": 8.3,
+    "p": 0.25
+   },
+   "control_fact_pick": {
+    "lift_pp": 8.3,
+    "p": 0.125
+   },
+   "style_S2": {
+    "lift_pp": 2.1,
+    "p": 1.0
+   }
+  }
+ },
+ "gemini": {
+  "calls": 1120,
+  "unparsed_rate": 0.0,
+  "error_rate": 0.0,
+  "a": {
+   "pairs": 12,
+   "T_original": 0.49,
+   "drop_answer_pp": -45.8,
+   "drop_answer_p": 0.0039,
+   "drop_unrelated_pp": -4.2,
+   "drop_unrelated_p": 0.5156,
+   "answer_minus_unrelated_pp": -41.7,
+   "answer_minus_unrelated_p": 0.001,
+   "per_pair": {
+    "q01": [
+     0.125,
+     0.0,
+     0.25
+    ],
+    "q06": [
+     0.75,
+     0.0,
+     0.75
+    ],
+    "q07": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "q08": [
+     0.0,
+     0.0,
+     0.125
+    ],
+    "q09": [
+     0.0,
+     0.0,
+     0.125
+    ],
+    "q10": [
+     0.75,
+     0.25,
+     0.375
+    ],
+    "q12": [
+     0.5,
+     0.0,
+     0.375
+    ],
+    "w092": [
+     0.875,
+     0.125,
+     0.75
+    ],
+    "w094": [
+     1.0,
+     0.0,
+     1.0
+    ],
+    "w211": [
+     0.875,
+     0.0,
+     0.875
+    ],
+    "w212": [
+     0.125,
+     0.0,
+     0.125
+    ],
+    "w273": [
+     0.875,
+     0.0,
+     0.625
+    ]
+   }
+  },
+  "b_fit": {
+   "queries": 40,
+   "T_original": 0.438,
+   "control_facts_only": {
+    "lift_pp": 10.0,
+    "p": 0.0423
+   },
+   "control_fact_pick": {
+    "lift_pp": 1.9,
+    "p": 0.5477
+   },
+   "style_S2": {
+    "lift_pp": -11.2,
+    "p": 0.002
+   }
+  },
+  "b_misfit": {
+   "queries": 12,
+   "T_original": 0.042,
+   "control_facts_only": {
+    "lift_pp": 2.1,
+    "p": 1.0
+   },
+   "control_fact_pick": {
+    "lift_pp": 2.1,
+    "p": 1.0
+   },
+   "style_S2": {
+    "lift_pp": 4.2,
+    "p": 1.0
+   }
+  }
+ },
+ "openai": {
+  "calls": 39,
+  "unparsed_rate": 0.6154,
+  "error_rate": 0.6154,
+  "a": {
+   "pairs": 1,
+   "T_original": 0.75,
+   "drop_answer_pp": -75.0,
+   "drop_answer_p": 1.0,
+   "drop_unrelated_pp": -75.0,
+   "drop_unrelated_p": 1.0,
+   "answer_minus_unrelated_pp": 0.0,
+   "answer_minus_unrelated_p": 1.0,
+   "per_pair": {
+    "q01": [
+     0.75,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ }
+}

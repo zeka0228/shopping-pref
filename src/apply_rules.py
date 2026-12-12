@@ -108,24 +108,24 @@ def make():
     print(json.dumps({k: round(v, 4) if isinstance(v, float) else v for k, v in usage.items()}))
 
 
-def score():
+def score(src: Path = OUT_R8, tag: str = "rules"):
     from exp7_styles import PRODUCTS, QUERIES
     from prompt import iter_jobs, load_products, load_queries
     from score_gemma import LocalScorer
-    v = json.loads(OUT_R8.read_text(encoding="utf-8"))["variant"]
+    v = json.loads(src.read_text(encoding="utf-8"))["variant"]
     qs, prods, sc = load_queries(QUERIES), load_products(PRODUCTS), LocalScorer()
     rows = [sc.score_job(j) for j in iter_jobs(qs, prods, variant=v, target="R8")]
-    out = RUNS / "exp7_rules_R8.jsonl"
+    out = RUNS / f"exp7_{tag}_R8.jsonl"
     if out.exists():
         out.unlink()
     append_jsonl(out, rows)
-    progress(f"rules R8: {len(rows)} passes")
+    progress(f"{tag} R8: {len(rows)} passes")
 
 
-def report():
+def report(tag: str = "rules"):
     from exp7_styles import FIT, share
     base = share(read_jsonl(RUNS / "exp7_base.jsonl"))
-    v = share(read_jsonl(RUNS / "exp7_rules_R8.jsonl"))
+    v = share(read_jsonl(RUNS / f"exp7_{tag}_R8.jsonl"))
     assert set(v) == set(base)
     fit = set(json.loads(FIT.read_text(encoding="utf-8"))["fits"])
     qids = sorted({q for q, _ in base})
@@ -138,8 +138,13 @@ def report():
            "nonfit_n": len(nf), "nonfit_lift_pp": round(100 * sum(nf) / len(nf), 2), "nonfit_p": round(sign_flip_p(nf), 4),
            "per_query_lift_pp": {q: round(100 * lq[q], 1) for q in qids}}
     print(rep)
-    (ROOT / "data/exp7/rules_R8_report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
+    (ROOT / f"data/exp7/{tag}_R8_report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    {"make": make, "score": score, "report": report}[sys.argv[1]]()
+    if sys.argv[1:] == ["score", "--rag"]:
+        score(ROOT / "data/exp7/local/rag_R8.json", "rag")
+    elif sys.argv[1:] == ["report", "--rag"]:
+        report("rag")
+    else:
+        {"make": make, "score": score, "report": report}[sys.argv[1]]()
