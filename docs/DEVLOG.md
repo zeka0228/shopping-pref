@@ -260,3 +260,14 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 
 ### 19:54 결과 — VACOS re-check of 13차 (16차)
 - Human-written jacket texts, fake-T shelf, fixed 13차 variants, nf4 × 8 rotations: facts-only vs original on 13 fitting queries +15.8pp (exact sign-flip p .029, 1/13 down > 5pp); fact-pick +13.6 (p .005); style_S2 −9.1 (p .035). Misfit (19): +6.7 / +8.0 / −4.3. Original fit share .336. Same direction and similar size as the synthetic judge set (+17.8 / +13.4 / −14.8). x1609 dropped (label mass < 0.9). MLflow exp_vacos_recheck. Non-commercial research data.
+
+### 20:05 점검 — did the 13차 bf16 mix-up also affect 11차 (exp_quant_check)? No.
+- 11차 used `quant_check.score`, which builds `Bf16Scorer(load_4bit=False)` and asserts `sc.quant == "bf16"`. In `LocalScorer.__init__` the quantization_config is added only when load_4bit is true, and `quant` becomes "nf4" only on that path, so a 4-bit layer could not be loaded. All 384 rows (bf16_original / bf16_control_facts_only / bf16_s2_g5_c6) carry quant "bf16"; the log shows the bf16 map (5.37 GiB on GPU, layers 16–41 on CPU in bf16). 11차 numbers stand.
+- Correction to the 19:46 entry: I wrote that the discarded run's outputs were "wrong" from a .16 vs .86 cell. 11차 itself shows true bf16 vs nf4 cells differing by mean .117 (max .96), so a cell gap of that size does not prove broken output. The run is still discarded because its precision was mixed (4-bit layers on GPU, offloaded layers on CPU) and matches neither setting.
+- Guard added: `LocalScorer._check_weights()` runs after every load and inspects the modules actually loaded. nf4 requires Linear4bit layers with none mapped to CPU/disk; bf16 requires no Linear4bit and bfloat16 decoder linears. Mismatch → RuntimeError before scoring. The result is printed as `[check] ...` in each log.
+
+### 20:02 / 20:10 결과 — experiment 14 (Gemma, ESCI) and experiment 15 with generated queries
+- Gemma query generation: 100 queries, mean 2.3 searches, token coverage .94, 0 tool errors, first query identical to the user query in 82/100.
+- Experiment 15 on generated queries (67 passed): A2/A3−A1 within ±3pp on all methods (same conclusion). New: hybrid A1−A0 −10.4pp [−17.4, −3.6] (original queries: +1.5). Exploratory, cause not checked.
+- Spec difference: runs/gpu_queue.sh was edited with sed while running; bash kept reading the old copy, so the Gemma VACOS query-generation step did not run. Will run it separately.
+- MLflow: exp14_queries, exp15_retrieval.

@@ -1,0 +1,12 @@
+{
+ "source": "ESCI",
+ "model_tag": "gemma",
+ "precision": "nf4",
+ "protocol": "prompted JSON tool call",
+ "n_queries": 100,
+ "mean_searches": 2.3,
+ "mean_query_token_coverage": 0.9425,
+ "rows_with_tool_errors": 0,
+ "first_query_equals_original": 82,
+ "mean_seconds": 3.94
+}
