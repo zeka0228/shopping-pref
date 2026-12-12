@@ -244,3 +244,8 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - The earlier "not used" decision is reversed by the user: used for non-commercial research only; neither the data nor anything derived from it is used at a commercial stage. Source: git.gesis.org/papenmaa/chiir21_naturallanguagequeries (v1), public, no login or terms click. License text: "available under a CC BY-NC-SA 3.0 licence". Cite Papenmeier et al., CHIIR 2021 (arXiv:2302.06355). Raw text local only.
 - Pre-registered (before scoring): 60 random jacket texts (seed 1213, ids in data/vacos_ids.json); relaxed fit labels with the queries_v3 judge; label_mass < 0.9 dropped; fixed 13차 variants (facts-only, fact-pick, style_S2). Main comparison: facts-only vs original on fitting queries (mean lift, sign-flip p, share of queries down > 5pp, misfit lift). Interpretation limited to the direction of the +17.8pp seen on synthetic queries.
 - Labels: fit 13, T only 2, misfit 19, no product 26 of 60 ($0.03).
+
+### 19:11 / 19:33 결과 — search round 3 judgement (13차)
+- Primary (v3_g2_c6 vs original, 85 judge_fit queries): +2.5pp, p .32, 24% of queries down > 5pp → fails all three criteria. Pre-registered conclusion: free search wobbles with the queries; only fact addition rises evenly.
+- facts-only +17.8pp (p < .0001, 1% down), fact-pick +13.4pp; misfit +8.4 / +8.2 (over the +2pp overclaim flag). Expression share (search − fact-pick) −10.9pp [−15.6, −6.0].
+- Wording-only styles (same facts): S1 +0.0, S2 −14.8, S3 −4.0, S4 −5.7, S5 +2.5 (Holm p .99, <.0001, .0024, <.0001, .018).

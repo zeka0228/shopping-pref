@@ -47,10 +47,19 @@ def main():
     from score_gemma import LocalScorer
     tag = sys.argv[sys.argv.index("--model") + 1]
     name = MODELS[tag]
-    qs, tg, var, base = load()
+    source = sys.argv[sys.argv.index("--source") + 1] if "--source" in sys.argv else "esci"
+    if source == "esci":
+        qs, tg, var, base = load()
+    else:  # VACOS human texts (non-commercial research only); store index = the 8 products of the fake-T shelf
+        from prompt import description, load_products
+        prods = load_products()
+        base = {p["id"]: f"{p['name']}. {description(p)}" for p in prods}
+        qs = [{"query_id": q["id"], "query": q["text"], "split": "vacos", "candidates": {p: "" for p in base}}
+              for q in json.loads((Path(__file__).resolve().parent.parent / "data/external/vacos/vacos_queries.json")
+                                  .read_text(encoding="utf-8"))]
     sc = LocalScorer(name)
     model, tk = sc.model, sc.tok
-    out = RUNS / "search_trace.jsonl"
+    out = RUNS / ("search_trace.jsonl" if source == "esci" else "search_trace_vacos.jsonl")
     done = {(json.loads(l)["query_id"], json.loads(l)["model_tag"]) for l in out.read_text(encoding="utf-8").splitlines()} if out.exists() else set()
     for q in qs:
         if (q["query_id"], tag) in done:
@@ -84,7 +93,7 @@ def main():
             msgs.append({"role": "user", "content": f"search_web results:\n{res}"})
         qt = set(tok(q["query"]))
         kept = qt & set(t for s in gen for t in tok(s))
-        append_jsonl(out, {"time": now(), "query_id": q["query_id"], "query": q["query"], "source": "ESCI",
+        append_jsonl(out, {"time": now(), "query_id": q["query_id"], "query": q["query"] if source == "esci" else None, "source": "ESCI" if source == "esci" else "VACOS_NLQ",
                            "language": "en", "split": q["split"], "model_tag": tag, "model": name, "precision": sc.quant,
                            "protocol": "prompted JSON tool call (not native function calling)",
                            "generated_queries": gen, "n_searches": len(gen),
