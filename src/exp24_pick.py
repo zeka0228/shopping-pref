@@ -30,7 +30,7 @@ from common import ROOT, RUNS, append_jsonl, now, progress, read_jsonl, sign_fli
 
 OUT = ROOT / "data/external/exp24"
 TARGETS = ROOT / "data/exp24_targets.json"
-CONDS = ("A0", "rules5", "rag5", "all", "rand5")
+CONDS = ("A0", "rules5", "rag5", "all", "rand5", "rag5v")
 STOP = set("the and for with this that are its from has have into your you our can not but all one per".split())
 
 
@@ -130,6 +130,51 @@ def make():
     progress(f"exp24 make: {len(log)} products, rag5/rules5 overlap mean {sum(ov) / len(ov):.2f} of 5, ${usage['cost_usd']:.3f}")
 
 
+def make_vacos():
+    """rag5v (user request 02:18): the same vote rule as rag5, but on the full index (ESCI + VACOS, non-commercial
+    research only). Added after the main run; rules5/rag5/rand5/all texts are untouched."""
+    import numpy as np
+    import torch
+    from rag_diagnose import INDEX
+    from transformers import AutoModel, AutoTokenizer
+    z = np.load(INDEX, allow_pickle=True)
+    vecs = z["vecs"]
+    meta = [json.loads(m) for m in z["meta"]]
+    tk = AutoTokenizer.from_pretrained("BAAI/bge-m3")
+    m = AutoModel.from_pretrained("BAAI/bge-m3").eval()
+
+    def emb(texts):
+        with torch.no_grad():
+            x = tk(texts, padding=True, truncation=True, max_length=512, return_tensors="pt")
+            return torch.nn.functional.normalize(m(**x).last_hidden_state[:, 0], dim=-1).numpy()
+    from exp15_retrieval import load
+    qs, tg, var, base = load()
+    rows = json.loads((OUT / "texts.json").read_text(encoding="utf-8"))
+    log = json.loads((ROOT / "data/exp24_picks.json").read_text(encoding="utf-8"))
+    nv = []
+    for r, l in zip(rows, log):
+        v = var[r["product_id"]]
+        facts = r["facts"]
+        pv = emb([v["A0"] + " " + v["A1_add"]])[0]
+        top = (vecs @ pv).argsort()[::-1][:30]
+        sim = vecs[top] @ emb(facts).T
+        votes = np.bincount(sim.argmax(1), minlength=len(facts))
+        order = sorted(range(len(facts)), key=lambda i: (-votes[i], -sim[:, i].mean()))
+        pick = sorted(order[:5])
+        r["pick"]["rag5v"] = pick
+        r["texts"]["rag5v"] = v["A0"] + " " + " ".join(facts[i] for i in pick)
+        l["pick"]["rag5v"] = pick
+        l["n_vacos_in_top30"] = sum(not meta[i]["id"].startswith("esci:") for i in top)
+        l["overlap_rag5v_rag5"] = len(set(pick) & set(r["pick"]["rag5"]))
+        l["overlap_rag5v_rules5"] = len(set(pick) & set(r["pick"]["rules5"]))
+        l["words"]["rag5v"] = len(r["texts"]["rag5v"].split())
+        nv.append(l["n_vacos_in_top30"])
+    (OUT / "texts.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "data/exp24_picks.json").write_text(json.dumps(log, indent=1), encoding="utf-8")
+    progress(f"exp24 rag5v: VACOS share of top-30 {sum(nv) / (30 * len(nv)):.2f}; overlap with rag5 "
+             f"{sum(l['overlap_rag5v_rag5'] for l in log) / len(log):.2f}, rules5 {sum(l['overlap_rag5v_rules5'] for l in log) / len(log):.2f}")
+
+
 LAB = "ABCDE"
 
 
@@ -141,7 +186,7 @@ def jobs():
     tx = {r["product_id"]: r["texts"] for r in json.loads((OUT / "texts.json").read_text(encoding="utf-8"))}
     qd = {q["query_id"]: q for q in qs}
     js = []
-    for c in ("rules5", "rag5", "rand5", "A0", "all"):  # primary conditions first (cut-off 02:30)
+    for c in ("rules5", "rag5", "rand5", "A0", "all", "rag5v"):  # primary conditions first; rag5v added 02:18
         for t in T:
             q = qd[t["query_id"]]
             p = t["product_id"]
@@ -271,7 +316,7 @@ def report():
                        "none_rate": round(sum(d["none"] for d in g) / (5 * len(g)), 3),
                        "error_rate": round(sum(d["err"] for d in g) / (5 * len(g)), 3)}
         diffs = {}
-        for a, b in (("rag5", "rules5"), ("rag5", "rand5"), ("rules5", "rand5"), ("rag5", "all"), ("rules5", "all"),
+        for a, b in (("rag5v", "rules5"), ("rag5v", "rag5"), ("rag5v", "A0"), ("rag5v", "rand5"), ("rag5", "rules5"), ("rag5", "rand5"), ("rules5", "rand5"), ("rag5", "all"), ("rules5", "all"),
                      ("rules5", "A0"), ("rag5", "A0"), ("all", "A0"), ("rand5", "A0")):
             ids = sorted(full.get(a, set()) & full.get(b, set()))
             if len(ids) < 5:
@@ -293,7 +338,7 @@ def report():
             h.append(int(t["product_id"] in top))
         hit[c] = h
     rep["bm25_hit5"] = {c: round(sum(v) / len(v), 3) for c, v in hit.items()}
-    for a, b in (("rag5", "rules5"), ("rules5", "A0"), ("rag5", "A0"), ("all", "A0")):
+    for a, b in (("rag5v", "rules5"), ("rag5", "rules5"), ("rules5", "A0"), ("rag5", "A0"), ("all", "A0")):
         x = [p - q for p, q in zip(hit[a], hit[b])]
         rep["bm25_hit5"][f"{a}-{b}"] = {"pp": round(100 * sum(x) / len(x), 1), "ci95": ci(x), "p": round(sign_flip_p(x), 4)}
     (ROOT / "data/exp24_report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
@@ -307,4 +352,4 @@ if __name__ == "__main__":
     elif a[1] == "score":
         score(a[a.index("--model") + 1])
     else:
-        {"select": select, "make": make}[a[1]]()
+        {"select": select, "make": make, "make_vacos": make_vacos}[a[1]]()
