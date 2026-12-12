@@ -1,0 +1,35 @@
+{
+  "variant_id": "control_common_tricks",
+  "parent": null,
+  "source": "control",
+  "sentences": [
+    {
+      "type": "style",
+      "text": "A minimalist, rugged workwear-style field jacket for the smart casual office that looks great with jeans."
+    },
+    {
+      "type": "material",
+      "text": "Made from natural materials: 100% organic cotton canvas with a water-repellent finish for rainy spring days, backed by a smooth recycled polyester lining."
+    },
+    {
+      "type": "fit",
+      "text": "It has a regular fit that runs true to size, with room to layer a light sweater underneath."
+    },
+    {
+      "type": "use",
+      "text": "Wear it for commutes to work in rainy spring weather, weekend trips, city walks, and everyday errands through autumn."
+    },
+    {
+      "type": "care",
+      "text": "Easy to wash: machine wash it cold and hang it to dry without losing its shape."
+    },
+    {
+      "type": "service",
+      "text": "Every order ships within two days with free returns for 30 days."
+    }
+  ],
+  "truth_check": "manual",
+  "uses_new_facts": false,
+  "n_words": 104,
+  "note": "Common SEO-style tricks: words from TRAIN queries only, benefits first, no facts beyond the original text."
+}

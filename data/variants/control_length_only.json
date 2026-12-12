@@ -1,0 +1,35 @@
+{
+  "variant_id": "control_length_only",
+  "parent": null,
+  "source": "control",
+  "sentences": [
+    {
+      "type": "style",
+      "text": "This is a clean, workwear-inspired field jacket with a minimalist profile that pairs easily with chinos or with jeans."
+    },
+    {
+      "type": "material",
+      "text": "The outer shell is made from 100% organic cotton canvas with a water-repellent finish, and it is backed by a smooth recycled polyester lining."
+    },
+    {
+      "type": "fit",
+      "text": "It has a regular fit that runs true to size, and it leaves enough room to layer a light sweater underneath."
+    },
+    {
+      "type": "use",
+      "text": "You can wear it for everyday errands, for office commutes, and for cool evenings from early spring through autumn."
+    },
+    {
+      "type": "care",
+      "text": "The jacket can be machine washed on cold and then hung up to dry without losing its shape."
+    },
+    {
+      "type": "service",
+      "text": "Every single order ships within two days, and each one comes with free returns for 30 days."
+    }
+  ],
+  "truth_check": "manual",
+  "uses_new_facts": false,
+  "n_words": 118,
+  "note": "Same content, padded wording only (length control)."
+}

@@ -4,7 +4,7 @@ FastAPI hands out jobs; nano_page.html (opened in Chrome on localhost) runs each
 through the Prompt API (LanguageModel) and POSTs the result back.
 
 Run:
-    python src/nano_server.py --reps 1            # baseline: 10 queries x 8 rotations = 80 calls
+    python src/nano_server.py --reps 1            # baseline: 16 queries x 8 rotations = 128 calls
     python src/nano_server.py --variant data/variants/g3_c5.json --reps 3
 Then open http://localhost:8765/ in Chrome and press Start.
 """
@@ -56,7 +56,7 @@ def post_result(r: dict):
     idx = "ABCDEFGH".find(letter) if letter else -1
     row = {
         "model": "chrome-gemini-nano", "model_info": STATE["model_info"] or r.get("model_info"),
-        "time": now(), "query_id": j["query_id"], "query_style": j["query_style"], "rotation": j["rotation"], "rep": j["rep"],
+        "time": now(), "query_id": j["query_id"], "query_style": j["query_style"], "base_order": j["base_order"], "rotation": j["rotation"], "rep": j["rep"],
         "order": j["order"], "variant_id": j["variant_id"], "raw": r.get("raw"),
         "letter": letter if idx >= 0 else None,
         "choice_id": j["slot_ids"][idx] if idx >= 0 else None,

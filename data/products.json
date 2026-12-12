@@ -173,15 +173,15 @@
     "sentences": [
       {
         "type": "style",
-        "text": "A traditional chore coat with three roomy patch pockets and a simple, understated point collar."
+        "text": "A relaxed chore coat with three roomy patch pockets and a simple, understated point collar."
       },
       {
         "type": "material",
-        "text": "It is cut from heavyweight 12 oz cotton twill that softens and fades with every wear."
+        "text": "It is cut from heavyweight 12 oz organic cotton twill that feels soft from the first wear."
       },
       {
         "type": "fit",
-        "text": "The straight, boxy fit is meant to be worn open over a shirt or buttoned up on cooler days."
+        "text": "The straight, boxy fit is meant to be worn open over a shirt or buttoned up over a light sweater."
       },
       {
         "type": "use",
@@ -189,7 +189,7 @@
       },
       {
         "type": "care",
-        "text": "Wash it cold and inside out, then line dry to limit shrinking."
+        "text": "Machine wash it cold and tumble dry low, and the heavy twill will hold up for years."
       },
       {
         "type": "service",
@@ -200,15 +200,16 @@
       "style": [
         "workwear",
         "chore coat",
-        "heritage"
+        "relaxed"
       ],
-      "material": "12 oz cotton twill, unlined",
-      "fit": "straight, boxy",
+      "material": "12 oz organic cotton twill, unlined",
+      "fit": "straight, boxy, room for a light sweater",
       "features": [
         "button front",
-        "three patch pockets"
+        "three patch pockets",
+        "durable heavyweight twill"
       ],
-      "care": "wash cold inside out, line dry",
+      "care": "machine wash cold, tumble dry low",
       "service": "ships in 3 days, free exchanges and returns within 30 days",
       "origin": "made in India"
     }
@@ -234,7 +235,7 @@
       },
       {
         "type": "use",
-        "text": "It suits smart casual offices, weekend lunches, and evenings out in mild weather."
+        "text": "It suits weekend lunches, relaxed workdays, and evenings out in mild weather."
       },
       {
         "type": "care",
@@ -274,7 +275,7 @@
     "sentences": [
       {
         "type": "style",
-        "text": "A rugged denim trucker jacket with pleated front panels, flap chest pockets, and copper buttons."
+        "text": "A classic denim trucker jacket with pleated front panels, flap chest pockets, and copper buttons."
       },
       {
         "type": "material",
@@ -290,7 +291,7 @@
       },
       {
         "type": "care",
-        "text": "Wash it rarely, cold and inside out, to keep the indigo color deep."
+        "text": "It can go in the washing machine on cold, and the tough denim only looks better with age."
       },
       {
         "type": "service",
@@ -299,7 +300,7 @@
     ],
     "facts": {
       "style": [
-        "rugged",
+        "classic",
         "denim",
         "trucker"
       ],
@@ -309,9 +310,10 @@
         "button front",
         "two chest pockets",
         "two hand pockets",
-        "adjustable waist tabs"
+        "adjustable waist tabs",
+        "durable rigid denim"
       ],
-      "care": "wash rarely, cold, inside out",
+      "care": "machine wash cold",
       "service": "ships in 3-5 days, returns within 30 days",
       "origin": "made in Mexico"
     }
@@ -333,7 +335,7 @@
       },
       {
         "type": "fit",
-        "text": "The relaxed fit layers easily over a plain tee or a fine-gauge knit sweater."
+        "text": "The relaxed fit leaves room to layer a sweater or a hoodie underneath."
       },
       {
         "type": "use",
@@ -355,7 +357,7 @@
         "smart casual"
       ],
       "material": "60% wool, 40% polyester, unlined",
-      "fit": "relaxed",
+      "fit": "relaxed, room for a sweater or hoodie",
       "features": [
         "button front",
         "two chest pockets"
@@ -378,7 +380,7 @@
       },
       {
         "type": "material",
-        "text": "The 2.5-layer waterproof and breathable nylon membrane has fully taped seams that keep heavy rain out."
+        "text": "The lightweight nylon shell has a water-repellent coating that shrugs off passing showers."
       },
       {
         "type": "fit",
@@ -386,7 +388,7 @@
       },
       {
         "type": "use",
-        "text": "It is designed for rainy commutes, muddy hiking trails, and unpredictable spring weather."
+        "text": "It is designed for hiking trails, wet weekends outdoors, and unpredictable spring weather."
       },
       {
         "type": "care",
@@ -401,14 +403,14 @@
       "style": [
         "technical",
         "outdoor",
-        "rain shell"
+        "light shell"
       ],
-      "material": "2.5-layer waterproof breathable nylon, taped seams",
+      "material": "lightweight nylon with water-repellent (DWR) coating",
       "fit": "athletic",
       "features": [
         "adjustable hood",
         "two zip hand pockets",
-        "waterproof",
+        "water-resistant",
         "pit zips"
       ],
       "care": "machine wash cold with technical detergent, reapply DWR",

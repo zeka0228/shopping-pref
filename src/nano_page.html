@@ -12,6 +12,10 @@
 </head>
 <body>
 <h1>Gemini Nano scorer</h1>
+<p style="background:#fff4d6;padding:.5rem .75rem;border-radius:6px">
+  Do not press <b>Start</b> while a Gemma job is running (both need the 8 GB GPU).
+  Check the "shopping-pref experiments" window: it says <i>GPU free</i> when it is safe.
+</p>
 <p>Availability: <b id="avail">checking…</b></p>
 <p>
   <button id="dl">Download model</button>
@@ -81,8 +85,15 @@ $("start").onclick = async () => {
   if ((await checkAvail()) !== "available") { log("model not available yet"); return; }
   running = true;
   // record model info once (also copy the version shown in chrome://on-device-internals)
+  // Record the real sampling settings (topK / temperature) - needed to compare with Gemma top-k shares.
+  let params = null, sessionSettings = null;
+  try { if (LanguageModel.params) params = await LanguageModel.params(); } catch (e) { params = { error: String(e) }; }
+  try { const s = await LanguageModel.create(OPTS); sessionSettings = { topK: s.topK, temperature: s.temperature,
+        inputQuota: s.inputQuota ?? s.maxTokens }; s.destroy(); } catch (e) { sessionSettings = { error: String(e) }; }
+  const info = { userAgent: navigator.userAgent, recorded: new Date().toISOString(), params, session: sessionSettings };
+  log("sampling settings: " + JSON.stringify({ params, session: sessionSettings }));
   await fetch("/model_info", { method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ userAgent: navigator.userAgent, recorded: new Date().toISOString() }) });
+    body: JSON.stringify(info) });
   while (running) {
     const job = await (await fetch("/job")).json();
     if (job.job_id === null) { log("all jobs done"); break; }

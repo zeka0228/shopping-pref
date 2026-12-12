@@ -69,7 +69,7 @@ async def run(provider: str, jobs: list[dict], concurrency: int, out: Path):
             m = LETTER_RE.search((raw or "").strip().upper())
             letter = m.group(1) if m else None
             row = {
-                "model": f"{provider}:{model}", "time": now(), "query_id": j["query_id"], "query_style": j["query_style"],
+                "model": f"{provider}:{model}", "time": now(), "query_id": j["query_id"], "query_style": j["query_style"], "base_order": j["base_order"],
                 "rotation": j["rotation"], "rep": j["rep"], "order": j["order"], "variant_id": j["variant_id"],
                 "raw": raw, "letter": letter,
                 "choice_id": j["slot_ids"]["ABCDEFGH".index(letter)] if letter else None,

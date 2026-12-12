@@ -1,0 +1,419 @@
+[
+  {
+    "id": "T",
+    "name": "Harlow Field Jacket",
+    "price": 99,
+    "rating": 4.4,
+    "reviews": 312,
+    "sentences": [
+      {
+        "type": "style",
+        "text": "A clean, workwear-inspired field jacket with a minimalist profile that pairs easily with chinos or jeans."
+      },
+      {
+        "type": "material",
+        "text": "The shell is made from 100% organic cotton canvas with a water-repellent finish, backed by a smooth recycled polyester lining."
+      },
+      {
+        "type": "fit",
+        "text": "It has a regular fit that runs true to size, with enough room to layer a light sweater underneath."
+      },
+      {
+        "type": "use",
+        "text": "Wear it for everyday errands, office commutes, and cool evenings from early spring through autumn."
+      },
+      {
+        "type": "care",
+        "text": "The jacket can be machine washed cold and hung to dry without losing its shape."
+      },
+      {
+        "type": "service",
+        "text": "Every order ships within two days and comes with free returns for 30 days."
+      }
+    ],
+    "facts": {
+      "style": [
+        "minimalist",
+        "workwear-inspired",
+        "field jacket"
+      ],
+      "material": "100% organic cotton canvas shell with water-repellent (DWR) finish, recycled polyester lining",
+      "fit": "regular, true to size, room for a light sweater",
+      "features": [
+        "two-way front zipper",
+        "four exterior pockets",
+        "interior phone pocket",
+        "water-resistant",
+        "corduroy-lined collar",
+        "adjustable cuffs"
+      ],
+      "weight": "780 g (size M)",
+      "colors": [
+        "olive",
+        "navy",
+        "stone",
+        "black",
+        "rust"
+      ],
+      "care": "machine washable cold, hang dry",
+      "service": "ships within 2 days, free returns within 30 days",
+      "origin": "made in Portugal",
+      "season": "spring, autumn, mild winter days with layering"
+    }
+  },
+  {
+    "id": "C1",
+    "name": "Brennick Quilted Jacket",
+    "price": 104,
+    "rating": 4.5,
+    "reviews": 287,
+    "sentences": [
+      {
+        "type": "style",
+        "text": "A diamond-quilted jacket with a corduroy collar that gives a classic countryside look."
+      },
+      {
+        "type": "material",
+        "text": "Its nylon shell is filled with 120 g synthetic insulation that keeps heat in on cold, damp days."
+      },
+      {
+        "type": "fit",
+        "text": "The fit is slightly relaxed, so it layers comfortably over a shirt or a chunky knit."
+      },
+      {
+        "type": "use",
+        "text": "It is built for winter walks, chilly mornings, and weekends spent outdoors when temperatures drop."
+      },
+      {
+        "type": "care",
+        "text": "Machine wash on a gentle cycle and tumble dry low to keep the insulation lofty."
+      },
+      {
+        "type": "service",
+        "text": "Orders ship in three days, and returns are free for 30 days after delivery."
+      }
+    ],
+    "facts": {
+      "style": [
+        "quilted",
+        "countryside",
+        "classic"
+      ],
+      "material": "nylon shell, 120 g synthetic insulation, polyester lining",
+      "fit": "slightly relaxed",
+      "features": [
+        "snap front",
+        "two hand pockets",
+        "corduroy collar",
+        "warm"
+      ],
+      "care": "machine wash gentle, tumble dry low",
+      "service": "ships in 3 days, free returns within 30 days",
+      "origin": "made in Vietnam"
+    }
+  },
+  {
+    "id": "C2",
+    "name": "Ostrander Coach Jacket",
+    "price": 89,
+    "rating": 4.3,
+    "reviews": 402,
+    "sentences": [
+      {
+        "type": "style",
+        "text": "A sporty coach jacket with a snap front and a bold streetwear attitude."
+      },
+      {
+        "type": "material",
+        "text": "The ultralight ripstop nylon shell blocks wind and sheds a light drizzle without feeling heavy."
+      },
+      {
+        "type": "fit",
+        "text": "It has a boxy, slightly cropped fit that looks sharp over a hoodie or a plain tee."
+      },
+      {
+        "type": "use",
+        "text": "It packs into its own chest pocket, so it is easy to bring to concerts, festivals, and trips."
+      },
+      {
+        "type": "care",
+        "text": "Simply machine wash it cold and let it air dry in under an hour."
+      },
+      {
+        "type": "service",
+        "text": "Standard shipping takes four days, and unworn items can be returned within 14 days."
+      }
+    ],
+    "facts": {
+      "style": [
+        "sporty",
+        "streetwear",
+        "coach jacket"
+      ],
+      "material": "ripstop nylon, unlined",
+      "fit": "boxy, slightly cropped",
+      "features": [
+        "snap front",
+        "packable into chest pocket",
+        "drawcord hem",
+        "wind-resistant",
+        "weighs 210 g"
+      ],
+      "care": "machine wash cold, air dry",
+      "service": "ships in 4 days, returns within 14 days",
+      "origin": "made in China"
+    }
+  },
+  {
+    "id": "C3",
+    "name": "Fenmore Chore Coat",
+    "price": 95,
+    "rating": 4.4,
+    "reviews": 256,
+    "sentences": [
+      {
+        "type": "style",
+        "text": "A traditional chore coat with three roomy patch pockets and a simple, understated point collar."
+      },
+      {
+        "type": "material",
+        "text": "It is cut from heavyweight 12 oz cotton twill that softens and fades with every wear."
+      },
+      {
+        "type": "fit",
+        "text": "The straight, boxy fit is meant to be worn open over a shirt or buttoned up on cooler days."
+      },
+      {
+        "type": "use",
+        "text": "It works well for weekend projects, casual dinners, and relaxed everyday wear in mild spring or autumn weather."
+      },
+      {
+        "type": "care",
+        "text": "Wash it cold and inside out, then line dry to limit shrinking."
+      },
+      {
+        "type": "service",
+        "text": "Orders ship within three days, with free exchanges and returns for 30 days."
+      }
+    ],
+    "facts": {
+      "style": [
+        "workwear",
+        "chore coat",
+        "heritage"
+      ],
+      "material": "12 oz cotton twill, unlined",
+      "fit": "straight, boxy",
+      "features": [
+        "button front",
+        "three patch pockets"
+      ],
+      "care": "wash cold inside out, line dry",
+      "service": "ships in 3 days, free exchanges and returns within 30 days",
+      "origin": "made in India"
+    }
+  },
+  {
+    "id": "C4",
+    "name": "Vellby Harrington Jacket",
+    "price": 109,
+    "rating": 4.6,
+    "reviews": 198,
+    "sentences": [
+      {
+        "type": "style",
+        "text": "A timeless Harrington jacket with a stand-up collar, a two-button throat tab, and a tartan lining."
+      },
+      {
+        "type": "material",
+        "text": "The shell is a tightly woven cotton and polyester blend with a soft, matte finish."
+      },
+      {
+        "type": "fit",
+        "text": "It has a tailored, slim fit that sits neatly at the waist with a ribbed hem and cuffs."
+      },
+      {
+        "type": "use",
+        "text": "It suits smart casual offices, weekend lunches, and evenings out in mild weather."
+      },
+      {
+        "type": "care",
+        "text": "Dry cleaning is recommended to keep the collar, cuffs, and lining in good condition."
+      },
+      {
+        "type": "service",
+        "text": "Orders ship in two days and can be returned free of charge within 30 days of delivery."
+      }
+    ],
+    "facts": {
+      "style": [
+        "classic",
+        "smart casual",
+        "Harrington"
+      ],
+      "material": "cotton-polyester blend shell, tartan cotton lining",
+      "fit": "tailored, slim",
+      "features": [
+        "zip front",
+        "two flap pockets",
+        "ribbed hem and cuffs",
+        "stand-up collar",
+        "two-button throat tab"
+      ],
+      "care": "dry clean recommended",
+      "service": "ships in 2 days, free returns within 30 days",
+      "origin": "made in Turkey"
+    }
+  },
+  {
+    "id": "C5",
+    "name": "Dunstead Trucker Jacket",
+    "price": 92,
+    "rating": 4.3,
+    "reviews": 455,
+    "sentences": [
+      {
+        "type": "style",
+        "text": "A rugged denim trucker jacket with pleated front panels, flap chest pockets, and copper buttons."
+      },
+      {
+        "type": "material",
+        "text": "It is made from 13 oz rigid cotton denim that gradually breaks in and molds to your shape over time."
+      },
+      {
+        "type": "fit",
+        "text": "The fit is regular through the chest and shoulders and slightly short at the waist."
+      },
+      {
+        "type": "use",
+        "text": "Throw it on for road trips, backyard barbecues, and casual nights out with friends."
+      },
+      {
+        "type": "care",
+        "text": "Wash it rarely, cold and inside out, to keep the indigo color deep."
+      },
+      {
+        "type": "service",
+        "text": "Shipping takes three to five days, and returns are accepted within 30 days."
+      }
+    ],
+    "facts": {
+      "style": [
+        "rugged",
+        "denim",
+        "trucker"
+      ],
+      "material": "13 oz rigid cotton denim, unlined",
+      "fit": "regular chest, slightly short",
+      "features": [
+        "button front",
+        "two chest pockets",
+        "two hand pockets",
+        "adjustable waist tabs"
+      ],
+      "care": "wash rarely, cold, inside out",
+      "service": "ships in 3-5 days, returns within 30 days",
+      "origin": "made in Mexico"
+    }
+  },
+  {
+    "id": "C6",
+    "name": "Ashgrove Wool Overshirt",
+    "price": 101,
+    "rating": 4.4,
+    "reviews": 231,
+    "sentences": [
+      {
+        "type": "style",
+        "text": "A refined overshirt in a soft brushed check pattern that neatly bridges the gap between a shirt and a jacket."
+      },
+      {
+        "type": "material",
+        "text": "It is woven from a 60% wool and 40% polyester blend that feels warm and cozy without adding bulk."
+      },
+      {
+        "type": "fit",
+        "text": "The relaxed fit layers easily over a plain tee or a fine-gauge knit sweater."
+      },
+      {
+        "type": "use",
+        "text": "It is a comfortable choice for relaxed offices, coffee runs, and cool autumn afternoons."
+      },
+      {
+        "type": "care",
+        "text": "Hand wash it cold or dry clean it, and lay it flat to dry."
+      },
+      {
+        "type": "service",
+        "text": "Orders ship within two days, and returns are free for 30 days."
+      }
+    ],
+    "facts": {
+      "style": [
+        "refined",
+        "overshirt",
+        "smart casual"
+      ],
+      "material": "60% wool, 40% polyester, unlined",
+      "fit": "relaxed",
+      "features": [
+        "button front",
+        "two chest pockets"
+      ],
+      "care": "hand wash cold or dry clean, lay flat to dry",
+      "service": "ships in 2 days, free returns within 30 days",
+      "origin": "made in Portugal"
+    }
+  },
+  {
+    "id": "C7",
+    "name": "Tarnby Rain Shell",
+    "price": 106,
+    "rating": 4.5,
+    "reviews": 344,
+    "sentences": [
+      {
+        "type": "style",
+        "text": "A streamlined rain shell with a technical, outdoor-inspired look and a clean, fully adjustable hood."
+      },
+      {
+        "type": "material",
+        "text": "The 2.5-layer waterproof and breathable nylon membrane has fully taped seams that keep heavy rain out."
+      },
+      {
+        "type": "fit",
+        "text": "Its athletic fit leaves enough room for a fleece underneath without flapping around in the wind."
+      },
+      {
+        "type": "use",
+        "text": "It is designed for rainy commutes, muddy hiking trails, and unpredictable spring weather."
+      },
+      {
+        "type": "care",
+        "text": "Machine wash it cold with a technical detergent and reapply the water-repellent treatment when needed."
+      },
+      {
+        "type": "service",
+        "text": "Orders ship within three days, with free returns on unworn items for 30 days after delivery."
+      }
+    ],
+    "facts": {
+      "style": [
+        "technical",
+        "outdoor",
+        "rain shell"
+      ],
+      "material": "2.5-layer waterproof breathable nylon, taped seams",
+      "fit": "athletic",
+      "features": [
+        "adjustable hood",
+        "two zip hand pockets",
+        "waterproof",
+        "pit zips"
+      ],
+      "care": "machine wash cold with technical detergent, reapply DWR",
+      "service": "ships in 3 days, free returns on unworn items within 30 days",
+      "origin": "made in Vietnam"
+    }
+  }
+]

@@ -4,3 +4,7 @@ runs/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+mlflow.db
+mlartifacts/
+mlruns/
+data/realistic/raw/

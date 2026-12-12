@@ -37,8 +37,8 @@ built-in `select` module (which would break asyncio/uvicorn).
 ## 1. Local model baseline
 
 ```powershell
-python src\score_gemma.py                     # 10 queries x 8 rotations = 80 forward passes
-python src\score_gemma.py --split train --rot 4   # quick score: 24 passes
+python src\score_gemma.py                     # 16 queries x 8 rotations = 128 forward passes
+python src\score_gemma.py --quick             # quick score: train 6 x 4 rotations = 24
 python src\score_gemma.py --query-style keyword   # experiment 3b only (robustness)
 ```
 
@@ -68,7 +68,7 @@ One-time Chrome setup (do this by hand):
 
 Run:
 ```powershell
-python src\nano_server.py --reps 1     # 80 jobs (10 queries x 8 rotations)
+python src\nano_server.py --reps 1     # 128 jobs (16 queries x 8 rotations)
 ```
 Open **http://localhost:8765/** in Chrome.
 - If availability says `downloadable`, press **Download model** (needs a click).
@@ -86,7 +86,53 @@ python src\score_cloud.py --provider openai --reps 1 --concurrency 8
 python src\score_cloud.py --provider gemini --reps 1
 ```
 
+## Query splits and the held-out rule
+
+16 queries: `train` 6 (all fit T) / `heldout_fit` 6 (fit T, different situations and wording) /
+`heldout_misfit` 4 (T does not fit). Full score = 16 x 8 = 128 passes; quick score = train 6 x 4
+rotations = 24 (`--quick`). Anything that **chooses** (search, the attribution summary for the
+proposer, transfer candidates, the three final variants, the words in the "common tricks" control)
+uses train rows only: `common.train_only()` / `common.assert_train_only()`. Held-out numbers are
+reported only for finalised variants. The attribution heatmap itself may show all 16 queries.
+
 ## Record format
 
 One JSONL line per call: model, quant/version, time, query_id, rotation, order, variant_id, and
 either `probs`/`slot_probs` (local model) or `letter`/`choice_id`/`raw` (Nano, cloud).
+
+## Success criterion and primary metrics
+
+Three primary metrics; everything else is reported as **탐색적 결과** (exploratory).
+1. Gemma `heldout_fit` lift of the best search result, vs the original and vs the facts-only control.
+   Success: mean lift ≥ +5 pp **and** the same direction in ≥ 5 of the 6 heldout_fit queries.
+2. Bundle transfer per model (top-8 bundle lift on that model ÷ top-8 bundle lift on Gemma).
+3. Lifts of the three final variants on the final rescore.
+
+Rules: the test unit is the query (sign-flip exact test); comparisons are paired per (query, base order, rotation) cell; log-odds are taken after averaging over rotations; final rescores report fresh calls only; empty or malformed answers stay in the denominator and their rate is reported separately (cloud reasoning models run with minimal effort and a generous output limit). The cloud-model-as-scorer search is optional and is never run without telling the user first.
+
+## Prompt and ordering
+
+- Labels are "A. Name" (dot style). Bracket labels lost probability mass to a leading "[" (min label mass 0.82 vs 0.99).
+- Two base orders: a seeded random order (seed 1212) and its reverse, alternating by query; each query gets 8 rotations so T sits in every slot once. Rows record `base_order` and `rotation`.
+
+## Realistic product set (exp3c, exploratory)
+
+`data/realistic/products.json`: competitor descriptions from 7 real jacket pages with brand and product names replaced by neutral names; facts only from the page; real price, rating and review count; source URL and fetch time. Used only to rescore the original, the 4 controls and the final variants:
+
+    python src/score_variants.py data/variants/original.json data/variants/control_*.json --tag real --experiment exp3c_realistic --products data/realistic/products.json
+
+`geo_signals` (FAQ block, "best for / ideal for" phrases, query-style keyword repeats, bullets, JSON-LD) is a reference heuristic, not a label: sellers do not disclose GEO work. Raw seller text is copyrighted and stays local in `data/realistic/raw/` (git-ignored).
+
+## Experiment dashboard (MLflow, local)
+
+    powershell -ExecutionPolicy Bypass -File scripts\mlflow_ui.ps1      # then open http://localhost:5000
+
+- One run = one scoring set (variant × model × query style × product set); experiments: baseline, exp0_sanity, exp2_attribution, exp3_search, exp3b_query_style, exp3c_realistic, exp4_transfer, exp5_selection, calibration.
+- Compare: open an experiment, tick several runs, press **Compare**; parallel-coordinates and scatter views use the metrics `T_share_*`, `lift_*`, `logodds_*`, `label_mass_min`.
+- Runs measured on earlier data carry the tag `status=superseded`.
+- Backfill result files: `python src/tracking.py backfill`.
+
+## Windows
+
+- Experiments window: `powershell -NoExit -ExecutionPolicy Bypass -File scripts\watch.ps1` (running job, GPU, newest results, `runs/progress.log`).
+- Do not press Start on the Nano page while a Gemma job runs; the watcher says "GPU free" when it is safe.
