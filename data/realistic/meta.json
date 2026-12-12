@@ -280,5 +280,49 @@
   "notes": [
    "removed retailer staff quote (review-like) on 2026-12-12 15:40 KST"
   ]
+ },
+ {
+  "id": "R8",
+  "name": "Lowrey Quick-Dry Jacket",
+  "price": 90.3,
+  "list_price": 159.0,
+  "rating": 4.4,
+  "reviews": 110,
+  "sentences": [],
+  "facts": {
+   "style": "lightweight performance/travel jacket with raglan sleeves",
+   "material": "durable nylon-blend ripstop (nylon/spandex)",
+   "fit": "Active Fit; sizes S-XXL (M 38-40, L 42-44, XL 46-48, XXL 50-52)",
+   "features": [
+    "quick-drying",
+    "moisture-wicking",
+    "breathable",
+    "mechanical stretch weave",
+    "athletic raglan sleeves",
+    "DWR water-repellent treatment",
+    "UPF 50 sun protection",
+    "two zip side-entry pockets",
+    "one chest pocket"
+   ],
+   "care": "Machine wash",
+   "service": "100% customer satisfaction guarantee; $6 standard shipping, no minimum; live chat available",
+   "origin": "Imported"
+  },
+  "n_words": 91,
+  "source": {
+   "domain": "orvis.com",
+   "url": "https://www.orvis.com/product/mens-jackson-quick-dry-jacket/3B9T.html",
+   "fetched_at": "2026-12-12T16:40:39+09:00",
+   "real_name_hidden": true
+  },
+  "geo_signals": {
+   "faq_or_qa": false,
+   "recommend_phrases": 0,
+   "query_style_phrases": 0,
+   "bullets": 8,
+   "jsonld_product": true,
+   "ai_facing_page": false,
+   "note": "JSON-LD Product present (description = tagline only). No product Q&A/FAQ; only footer 'Help / FAQ' link and 'Have Questions? Live Chat'. Specs list of 8 bullets. Sale page (Extra 30% off sale, price as marked). Has DWR/rain-resistant claim but is a lightweight performance/travel jacket, not a rain shell."
+  }
  }
 ]

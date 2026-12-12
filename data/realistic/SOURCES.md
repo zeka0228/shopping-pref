@@ -11,3 +11,6 @@ Product copy lives in raw/R*.txt (local only). Real product names are hidden in 
 | R5 | Pellham Shirt Jacket | www.carhartt.com | https://www.carhartt.com/product/105419/rugged-flex-relaxed-fit-canvas-fleece-lined-shirt-jac | 2026-12-12T15:28:44+09:00 | 84.99 | 84.99-104.99 | 4.7 | 307 | 203 | 7.0 |
 | R6 | Corvane Canvas Jacket | www.duluthtrading.com | https://www.duluthtrading.com/mens-fire-hose-lightweight-presentation-jacket-55916.html | 2026-12-12T15:29:47+09:00 | 104.97 | 149.95 | 4.1 | 34 | 219 | 6.0 |
 | R7 | Quenby Hooded Jacket | www.backcountry.com | https://www.backcountry.com/coalatree-camper-hooded-jacket-mens | 2026-12-12T15:36:13+09:00 | 96.00 | 160.00 | 4.8 | 152 | (see meta.json) | 10.0 |
+| R8 | Lowrey Quick-Dry Jacket | www.orvis.com | https://www.orvis.com/product/mens-jackson-quick-dry-jacket/3B9T.html | 2026-12-12T16:40:39+09:00 | 90.30 | 159.00 | 4.4 | 110 | 91 | (exp 7 only) |
+
+R8 was added at 16:40 for experiment 7 (8 real products, no T): products_real8.json (local only). It is a lightweight travel / performance jacket, the closest in-range page found (Lands' End showed KRW and no reviews; J.Crew and Abercrombie redirected to KR stores; Levi's bot check; Uniqlo copy ~55 words).

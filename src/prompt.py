@@ -109,10 +109,11 @@ def query_text(q: dict, style: str = "conversational") -> str:
 
 
 def iter_jobs(queries, products, variant=None, n_rot: int | None = None, split: str | None = None,
-              query_style: str = "conversational"):
-    """Yield one job dict per (query, rotation)."""
-    prods = with_variant(products, variant)
-    t_idx = next(i for i, p in enumerate(prods) if p["id"] == "T")
+              query_style: str = "conversational", target: str = "T"):
+    """Yield one job dict per (query, rotation). `target` = product whose variant is applied and whose
+    slot the rotation index names (experiment 7 uses a real product instead of T)."""
+    prods = with_variant(products, variant, target)
+    t_idx = next(i for i, p in enumerate(prods) if p["id"] == target)
     bases = base_orders(len(prods))
     for qi, q in enumerate(queries):  # base order alternates by the query's position in queries.json
         if split and q["split"] != split and q["split"] not in (split if isinstance(split, tuple) else ()):

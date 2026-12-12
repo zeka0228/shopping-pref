@@ -1,0 +1,914 @@
+{
+ "R1": {
+  "q01": {
+   "fits": false,
+   "reason": "Western decorative details, not minimalist"
+  },
+  "q02": {
+   "fits": true,
+   "reason": "Rugged heavyweight denim trucker, pairs with jeans"
+  },
+  "q03": {
+   "fits": false,
+   "reason": "Denim, not waterproof for rainy biking"
+  },
+  "q04": {
+   "fits": true,
+   "reason": "Four pockets, casual denim jacket"
+  },
+  "q05": {
+   "fits": true,
+   "reason": "$89.99 under budget, heavyweight durable denim"
+  },
+  "q06": {
+   "fits": false,
+   "reason": "Sherpa lining likely synthetic; material not stated natural"
+  },
+  "q07": {
+   "fits": false,
+   "reason": "Western rugged style, not sharp understated"
+  },
+  "q08": {
+   "fits": false,
+   "reason": "Western-inspired, not clean classic minimal"
+  },
+  "q09": {
+   "fits": false,
+   "reason": "Not rain resistant"
+  },
+  "q10": {
+   "fits": true,
+   "reason": "Regular fit, warm, everyday layering piece"
+  },
+  "q11": {
+   "fits": false,
+   "reason": "No care info given"
+  },
+  "q12": {
+   "fits": false,
+   "reason": "No shipping info"
+  },
+  "q13": {
+   "fits": false,
+   "reason": "Western denim, not sporty streetwear"
+  },
+  "q14": {
+   "fits": false,
+   "reason": "Regular fit rugged, not tailored slim"
+  },
+  "q15": {
+   "fits": false,
+   "reason": "Sherpa warm but not for well below freezing"
+  },
+  "q16": {
+   "fits": false,
+   "reason": "Heavyweight, not light or packable"
+  },
+  "v01": {
+   "fits": false,
+   "reason": "No origin info"
+  },
+  "v02": {
+   "fits": true,
+   "reason": "Two chest and two hand pockets"
+  },
+  "v03": {
+   "fits": true,
+   "reason": "$89.99, classic denim versatile"
+  },
+  "v04": {
+   "fits": true,
+   "reason": "Regular fit with sherpa lining, mild weather layering"
+  },
+  "v05": {
+   "fits": true,
+   "reason": "Sherpa lined, soft interior"
+  },
+  "v06": {
+   "fits": true,
+   "reason": "Heavyweight twill denim"
+  },
+  "h01": {
+   "fits": true,
+   "reason": "Simple classic denim trucker works as gift"
+  },
+  "h02": {
+   "fits": true,
+   "reason": "Casual durable denim jacket for campus"
+  },
+  "h03": {
+   "fits": false,
+   "reason": "No care instructions given"
+  },
+  "h04": {
+   "fits": false,
+   "reason": "Rugged western style, not polished"
+  },
+  "h05": {
+   "fits": true,
+   "reason": "Denim twill is cotton-based outer"
+  },
+  "h06": {
+   "fits": true,
+   "reason": "Sherpa lined warm for chilly mornings"
+  }
+ },
+ "R2": {
+  "q01": {
+   "fits": false,
+   "reason": "Patch pockets, oversized field style is not minimalist"
+  },
+  "q02": {
+   "fits": true,
+   "reason": "Cotton herringbone field jacket, workwear look, goes with jeans"
+  },
+  "q03": {
+   "fits": false,
+   "reason": "Not waterproof, plain cotton"
+  },
+  "q04": {
+   "fits": true,
+   "reason": "Multiple patch pockets, casual jacket for walking"
+  },
+  "q05": {
+   "fits": true,
+   "reason": "$59, cotton, machine washable"
+  },
+  "q06": {
+   "fits": true,
+   "reason": "100% cotton natural material"
+  },
+  "q07": {
+   "fits": false,
+   "reason": "Oversized casual field jacket, not sharp"
+  },
+  "q08": {
+   "fits": false,
+   "reason": "Utilitarian oversized, not clean classic"
+  },
+  "q09": {
+   "fits": false,
+   "reason": "No water resistance"
+  },
+  "q10": {
+   "fits": true,
+   "reason": "Oversized loose fit allows sweater layering"
+  },
+  "q11": {
+   "fits": true,
+   "reason": "Machine washable cotton"
+  },
+  "q12": {
+   "fits": false,
+   "reason": "No shipping or returns info"
+  },
+  "q13": {
+   "fits": false,
+   "reason": "Field jacket, not sporty streetwear"
+  },
+  "q14": {
+   "fits": false,
+   "reason": "Oversized, not slim or tailored"
+  },
+  "q15": {
+   "fits": false,
+   "reason": "Unlined cotton, not insulated"
+  },
+  "q16": {
+   "fits": false,
+   "reason": "Heavy cotton, not packable"
+  },
+  "v01": {
+   "fits": false,
+   "reason": "Imported, origin not Europe stated"
+  },
+  "v02": {
+   "fits": true,
+   "reason": "Several button-flap patch pockets"
+  },
+  "v03": {
+   "fits": true,
+   "reason": "$59 casual versatile jacket"
+  },
+  "v04": {
+   "fits": true,
+   "reason": "Oversized fit layers over knits"
+  },
+  "v05": {
+   "fits": false,
+   "reason": "No lined collar mentioned"
+  },
+  "v06": {
+   "fits": true,
+   "reason": "Herringbone cotton is substantial, not a shell"
+  },
+  "h01": {
+   "fits": true,
+   "reason": "Simple classic cotton field jacket suits plain dresser"
+  },
+  "h02": {
+   "fits": true,
+   "reason": "Casual, washable, affordable for campus"
+  },
+  "h03": {
+   "fits": true,
+   "reason": "Machine washable"
+  },
+  "h04": {
+   "fits": true,
+   "reason": "Relaxed casual jacket suits effortless look"
+  },
+  "h05": {
+   "fits": true,
+   "reason": "100% cotton"
+  },
+  "h06": {
+   "fits": true,
+   "reason": "Cotton jacket layers for chilly mornings"
+  }
+ },
+ "R3": {
+  "q01": {
+   "fits": true,
+   "reason": "simple everyday rain shell, can suit minimalist office use"
+  },
+  "q02": {
+   "fits": false,
+   "reason": "sleek nylon shell, not rugged workwear"
+  },
+  "q03": {
+   "fits": true,
+   "reason": "waterproof, taped seams, hood, windproof for rainy commute"
+  },
+  "q04": {
+   "fits": true,
+   "reason": "travel-friendly, packable, multiple pockets"
+  },
+  "q05": {
+   "fits": true,
+   "reason": "$99.95 under budget, durable laminate, machine washable"
+  },
+  "q06": {
+   "fits": false,
+   "reason": "recycled nylon, not natural material"
+  },
+  "q07": {
+   "fits": false,
+   "reason": "technical rain shell, not described as sharp interview look"
+  },
+  "q08": {
+   "fits": true,
+   "reason": "everyday jacket, simple design for weekends and work"
+  },
+  "q09": {
+   "fits": true,
+   "reason": "waterproof hooded, good for drizzly walks; layerable"
+  },
+  "q10": {
+   "fits": true,
+   "reason": "everyday jacket, best with lightweight layer; slightly fitted"
+  },
+  "q11": {
+   "fits": true,
+   "reason": "machine wash and dry"
+  },
+  "q12": {
+   "fits": false,
+   "reason": "no shipping or returns info"
+  },
+  "q13": {
+   "fits": false,
+   "reason": "not described as sporty streetwear"
+  },
+  "q14": {
+   "fits": false,
+   "reason": "technical rain shell, not tailored dressy"
+  },
+  "q15": {
+   "fits": false,
+   "reason": "no insulation, not for freezing winters"
+  },
+  "q16": {
+   "fits": true,
+   "reason": "lightweight 0.84 lbs, packs into pocket"
+  },
+  "v01": {
+   "fits": false,
+   "reason": "no origin information"
+  },
+  "v02": {
+   "fits": true,
+   "reason": "two hand zip pockets plus chest zip pocket"
+  },
+  "v03": {
+   "fits": true,
+   "reason": "$99.95, everyday versatile rain jacket"
+  },
+  "v04": {
+   "fits": false,
+   "reason": "slightly fitted, best with lightweight layer, not thick knit"
+  },
+  "v05": {
+   "fits": false,
+   "reason": "no soft lined collar; bonded inner layer"
+  },
+  "v06": {
+   "fits": false,
+   "reason": "lightweight packable shell, not substantial"
+  },
+  "h01": {
+   "fits": true,
+   "reason": "simple practical everyday jacket"
+  },
+  "h02": {
+   "fits": true,
+   "reason": "everyday daily wear rain jacket suits campus"
+  },
+  "h03": {
+   "fits": true,
+   "reason": "machine washable"
+  },
+  "h04": {
+   "fits": false,
+   "reason": "technical rain shell, not styled for polished look"
+  },
+  "h05": {
+   "fits": false,
+   "reason": "100% nylon, not cotton"
+  },
+  "h06": {
+   "fits": false,
+   "reason": "uninsulated; only windproof, warmth limited"
+  }
+ },
+ "R4": {
+  "q01": {
+   "fits": false,
+   "reason": "rugged workwear, not minimalist"
+  },
+  "q02": {
+   "fits": true,
+   "reason": "rugged duck canvas chore coat"
+  },
+  "q03": {
+   "fits": false,
+   "reason": "no waterproofing stated"
+  },
+  "q04": {
+   "fits": true,
+   "reason": "multiple pockets, durable"
+  },
+  "q05": {
+   "fits": true,
+   "reason": "under $110, durable duck canvas"
+  },
+  "q06": {
+   "fits": false,
+   "reason": "polyester lining, only outer cotton"
+  },
+  "q07": {
+   "fits": false,
+   "reason": "rugged, not sharp tailored"
+  },
+  "q08": {
+   "fits": false,
+   "reason": "workwear, not clean classic"
+  },
+  "q09": {
+   "fits": false,
+   "reason": "not water resistant"
+  },
+  "q10": {
+   "fits": true,
+   "reason": "relaxed fit, room for sweater"
+  },
+  "q11": {
+   "fits": false,
+   "reason": "no care/stain info for easy cleaning"
+  },
+  "q12": {
+   "fits": false,
+   "reason": "no shipping or returns info"
+  },
+  "q13": {
+   "fits": false,
+   "reason": "workwear, not sporty streetwear"
+  },
+  "q14": {
+   "fits": false,
+   "reason": "relaxed, not slim tailored"
+  },
+  "q15": {
+   "fits": false,
+   "reason": "fleece lined but not for below freezing claim"
+  },
+  "q16": {
+   "fits": false,
+   "reason": "heavy, not packable"
+  },
+  "v01": {
+   "fits": false,
+   "reason": "imported, origin not Europe stated"
+  },
+  "v02": {
+   "fits": true,
+   "reason": "chest and hip pockets"
+  },
+  "v03": {
+   "fits": true,
+   "reason": "$96.95, versatile everyday coat"
+  },
+  "v04": {
+   "fits": true,
+   "reason": "relaxed fit, fleece lined, layers over knit"
+  },
+  "v05": {
+   "fits": true,
+   "reason": "corduroy collar detail"
+  },
+  "v06": {
+   "fits": true,
+   "reason": "12 oz canvas with heavy fleece"
+  },
+  "h01": {
+   "fits": true,
+   "reason": "simple classic chore coat"
+  },
+  "h02": {
+   "fits": true,
+   "reason": "durable casual everyday coat"
+  },
+  "h03": {
+   "fits": false,
+   "reason": "no care instructions given"
+  },
+  "h04": {
+   "fits": false,
+   "reason": "rugged workwear look"
+  },
+  "h05": {
+   "fits": true,
+   "reason": "100% cotton duck outer"
+  },
+  "h06": {
+   "fits": true,
+   "reason": "fleece-lined warm coat"
+  }
+ },
+ "R5": {
+  "q01": {
+   "fits": false,
+   "reason": "Utilitarian workwear with many snaps/pockets, not minimalist"
+  },
+  "q02": {
+   "fits": true,
+   "reason": "Canvas work shirt jacket, rugged, pairs with jeans"
+  },
+  "q03": {
+   "fits": false,
+   "reason": "Not waterproof; canvas cotton"
+  },
+  "q04": {
+   "fits": true,
+   "reason": "Many pockets, relaxed fit, suitable for walking"
+  },
+  "q05": {
+   "fits": true,
+   "reason": "Durable canvas, $84.99 under budget; washability not stated but plausible"
+  },
+  "q06": {
+   "fits": true,
+   "reason": "98% cotton mostly natural"
+  },
+  "q07": {
+   "fits": false,
+   "reason": "Rugged workwear, not sharp understated"
+  },
+  "q08": {
+   "fits": false,
+   "reason": "Workwear styling not clean classic"
+  },
+  "q09": {
+   "fits": false,
+   "reason": "No water resistance"
+  },
+  "q10": {
+   "fits": true,
+   "reason": "Relaxed fit allows layering sweater"
+  },
+  "q11": {
+   "fits": false,
+   "reason": "No care info given"
+  },
+  "q12": {
+   "fits": false,
+   "reason": "No shipping/returns info"
+  },
+  "q13": {
+   "fits": false,
+   "reason": "Workwear, not sporty streetwear"
+  },
+  "q14": {
+   "fits": false,
+   "reason": "Relaxed fit, not tailored slim"
+  },
+  "q15": {
+   "fits": false,
+   "reason": "Fleece lined but only moderate warmth, not for deep freeze"
+  },
+  "q16": {
+   "fits": false,
+   "reason": "Heavy canvas, not lightweight packable"
+  },
+  "v01": {
+   "fits": false,
+   "reason": "Imported, origin not Europe"
+  },
+  "v02": {
+   "fits": true,
+   "reason": "Multiple snap and handwarmer pockets"
+  },
+  "v03": {
+   "fits": true,
+   "reason": "$84.99, versatile canvas jacket"
+  },
+  "v04": {
+   "fits": true,
+   "reason": "Relaxed fit fits over knit; fleece lined"
+  },
+  "v05": {
+   "fits": false,
+   "reason": "Spread collar; no soft lined collar stated"
+  },
+  "v06": {
+   "fits": true,
+   "reason": "8.5-oz canvas with fleece lining, substantial"
+  },
+  "h01": {
+   "fits": true,
+   "reason": "Simple practical shirt jacket suits plain dresser"
+  },
+  "h02": {
+   "fits": true,
+   "reason": "Casual durable jacket with pockets for campus"
+  },
+  "h03": {
+   "fits": false,
+   "reason": "No care instructions given"
+  },
+  "h04": {
+   "fits": false,
+   "reason": "Rugged workwear, not polished"
+  },
+  "h05": {
+   "fits": true,
+   "reason": "Cotton canvas outer, 98% cotton"
+  },
+  "h06": {
+   "fits": true,
+   "reason": "Fleece-lined, warm on cooler days"
+  }
+ },
+ "R6": {
+  "q01": {
+   "fits": true,
+   "reason": "business-casual lightweight canvas, polished look"
+  },
+  "q02": {
+   "fits": true,
+   "reason": "rugged canvas look, polished; goes with jeans"
+  },
+  "q03": {
+   "fits": true,
+   "reason": "water-repellent finish suits rain"
+  },
+  "q04": {
+   "fits": true,
+   "reason": "10 pockets, lightweight for walking"
+  },
+  "q05": {
+   "fits": true,
+   "reason": "$104.97, heavy-duty canvas, machine wash"
+  },
+  "q06": {
+   "fits": true,
+   "reason": "100% cotton shell natural material"
+  },
+  "q07": {
+   "fits": true,
+   "reason": "polished business-casual, understated"
+  },
+  "q08": {
+   "fits": true,
+   "reason": "clean polished canvas works work and weekend"
+  },
+  "q09": {
+   "fits": true,
+   "reason": "water-repellent lightweight for drizzle"
+  },
+  "q10": {
+   "fits": true,
+   "reason": "bi-swing back and gussets allow layering room"
+  },
+  "q11": {
+   "fits": true,
+   "reason": "machine washable, water-repellent"
+  },
+  "q12": {
+   "fits": false,
+   "reason": "no shipping or returns info"
+  },
+  "q13": {
+   "fits": false,
+   "reason": "business-casual, not sporty streetwear"
+  },
+  "q14": {
+   "fits": false,
+   "reason": "relaxed bi-swing, not slim tailored"
+  },
+  "q15": {
+   "fits": false,
+   "reason": "lightweight, no insulation"
+  },
+  "q16": {
+   "fits": false,
+   "reason": "heavy-duty canvas, not described as packable"
+  },
+  "v01": {
+   "fits": false,
+   "reason": "imported, no European origin stated"
+  },
+  "v02": {
+   "fits": true,
+   "reason": "10 pockets with key clip"
+  },
+  "v03": {
+   "fits": false,
+   "reason": "priced $104.97, over $100"
+  },
+  "v04": {
+   "fits": true,
+   "reason": "water-repellent with room to layer"
+  },
+  "v05": {
+   "fits": false,
+   "reason": "no soft lined collar mentioned"
+  },
+  "v06": {
+   "fits": true,
+   "reason": "8-oz heavy-duty canvas, substantial"
+  },
+  "h01": {
+   "fits": true,
+   "reason": "simple classic canvas jacket"
+  },
+  "h02": {
+   "fits": true,
+   "reason": "versatile, many pockets, machine washable"
+  },
+  "h03": {
+   "fits": true,
+   "reason": "machine wash"
+  },
+  "h04": {
+   "fits": true,
+   "reason": "polished business-casual look"
+  },
+  "h05": {
+   "fits": true,
+   "reason": "100% cotton canvas shell"
+  },
+  "h06": {
+   "fits": false,
+   "reason": "lightweight, uninsulated for chill"
+  }
+ },
+ "R7": {
+  "q01": {
+   "fits": false,
+   "reason": "Casual outdoor puffer, not minimalist office wear"
+  },
+  "q02": {
+   "fits": false,
+   "reason": "Travel puffer, not rugged workwear look"
+  },
+  "q03": {
+   "fits": false,
+   "reason": "Moisture-repellent but not rainproof, not cycling-oriented"
+  },
+  "q04": {
+   "fits": true,
+   "reason": "Travel jacket with many pockets, hip length"
+  },
+  "q05": {
+   "fits": false,
+   "reason": "Over $110? no, $96, but durability/washability not stated"
+  },
+  "q06": {
+   "fits": false,
+   "reason": "Recycled polyester, not natural materials"
+  },
+  "q07": {
+   "fits": false,
+   "reason": "Casual puffer, not sharp interview look"
+  },
+  "q08": {
+   "fits": false,
+   "reason": "Technical travel puffer, not clean classic"
+  },
+  "q09": {
+   "fits": true,
+   "reason": "Moisture-repellent, insulated, hooded for cool damp"
+  },
+  "q10": {
+   "fits": true,
+   "reason": "Regular fit hip-length everyday jacket allows layering"
+  },
+  "q11": {
+   "fits": false,
+   "reason": "No cleaning info given"
+  },
+  "q12": {
+   "fits": false,
+   "reason": "No shipping or returns info"
+  },
+  "q13": {
+   "fits": false,
+   "reason": "Not sporty streetwear styled"
+  },
+  "q14": {
+   "fits": false,
+   "reason": "Regular fit puffer, not tailored slim"
+  },
+  "q15": {
+   "fits": false,
+   "reason": "Only comfortable to about 20°F, not well below freezing"
+  },
+  "q16": {
+   "fits": true,
+   "reason": "Stuffs into its own pocket, packable lightweight"
+  },
+  "v01": {
+   "fits": false,
+   "reason": "No origin information"
+  },
+  "v02": {
+   "fits": true,
+   "reason": "Hand, chest zip and internal pockets"
+  },
+  "v03": {
+   "fits": true,
+   "reason": "$96, everyday and travel use"
+  },
+  "v04": {
+   "fits": true,
+   "reason": "Regular fit, moisture-repellent, insulated for damp"
+  },
+  "v05": {
+   "fits": false,
+   "reason": "No soft lined collar mentioned"
+  },
+  "v06": {
+   "fits": false,
+   "reason": "Lightweight packable, not heavy substantial"
+  },
+  "h01": {
+   "fits": false,
+   "reason": "No gift suitability facts; subjective"
+  },
+  "h02": {
+   "fits": true,
+   "reason": "Casual everyday insulated hooded jacket suits campus"
+  },
+  "h03": {
+   "fits": false,
+   "reason": "Care instructions not given"
+  },
+  "h04": {
+   "fits": false,
+   "reason": "Outdoor puffer, not polished look"
+  },
+  "h05": {
+   "fits": false,
+   "reason": "Recycled polyester, not cotton"
+  },
+  "h06": {
+   "fits": true,
+   "reason": "Insulated, warm to 20°F, suits chilly mornings"
+  }
+ },
+ "R8": {
+  "q01": {
+   "fits": false,
+   "reason": "sporty performance look, not minimalist office"
+  },
+  "q02": {
+   "fits": false,
+   "reason": "lightweight athletic nylon, not rugged workwear"
+  },
+  "q03": {
+   "fits": true,
+   "reason": "DWR water-repellent, breathable, stretch for biking"
+  },
+  "q04": {
+   "fits": true,
+   "reason": "travel jacket with three pockets, good for walks"
+  },
+  "q05": {
+   "fits": true,
+   "reason": "$90 under budget, durable ripstop, machine wash"
+  },
+  "q06": {
+   "fits": false,
+   "reason": "nylon synthetic, not natural"
+  },
+  "q07": {
+   "fits": false,
+   "reason": "athletic styling, not interview sharp"
+  },
+  "q08": {
+   "fits": false,
+   "reason": "performance look, not classic"
+  },
+  "q09": {
+   "fits": true,
+   "reason": "water-repellent lightweight jacket for drizzle"
+  },
+  "q10": {
+   "fits": true,
+   "reason": "versatile everyday jacket, active fit allows light layering"
+  },
+  "q11": {
+   "fits": true,
+   "reason": "machine washable, quick-drying"
+  },
+  "q12": {
+   "fits": false,
+   "reason": "$6 shipping, no free returns stated"
+  },
+  "q13": {
+   "fits": true,
+   "reason": "sporty athletic jacket"
+  },
+  "q14": {
+   "fits": false,
+   "reason": "athletic fit, not tailored dressy"
+  },
+  "q15": {
+   "fits": false,
+   "reason": "lightweight, not insulated"
+  },
+  "q16": {
+   "fits": true,
+   "reason": "lightweight travel jacket"
+  },
+  "v01": {
+   "fits": false,
+   "reason": "imported, no European origin"
+  },
+  "v02": {
+   "fits": true,
+   "reason": "two zip side pockets plus chest pocket"
+  },
+  "v03": {
+   "fits": true,
+   "reason": "$90 versatile everyday performance jacket"
+  },
+  "v04": {
+   "fits": true,
+   "reason": "water-repellent, active fit can go over knit"
+  },
+  "v05": {
+   "fits": false,
+   "reason": "no lined collar mentioned"
+  },
+  "v06": {
+   "fits": false,
+   "reason": "lightweight, not heavy"
+  },
+  "h01": {
+   "fits": false,
+   "reason": "no basis for simple dressing gift; sporty style"
+  },
+  "h02": {
+   "fits": true,
+   "reason": "versatile durable everyday jacket"
+  },
+  "h03": {
+   "fits": true,
+   "reason": "machine wash, quick-dry"
+  },
+  "h04": {
+   "fits": false,
+   "reason": "sporty, not polished"
+  },
+  "h05": {
+   "fits": false,
+   "reason": "nylon blend, not cotton"
+  },
+  "h06": {
+   "fits": false,
+   "reason": "lightweight shell, limited warmth"
+  }
+ }
+}

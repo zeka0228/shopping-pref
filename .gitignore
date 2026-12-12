@@ -10,3 +10,5 @@ mlruns/
 data/realistic/raw/
 data/realistic/products.json
 data/realistic/products_with_T.json
+data/realistic/products_real8.json
+data/realistic/r8_draft.json
