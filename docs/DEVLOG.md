@@ -119,3 +119,12 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 ### 15:33 결정 — competitors frozen at round 4
 - No further wording adjustment for the 6 saturated queries (q01, q10, q12 ≥ 90%; q02, q03 0%; q11 4%). More tuning would fit the data to Gemma only.
 - Revisit only if the cloud or Nano baseline lands far outside 5–50%.
+
+### 15:38 오류 — Korean text garbled in the PowerShell windows
+- Cause: Windows PowerShell 5.1 reads BOM-less files with the system code page (CP949) and the console was not in UTF-8. `runs/checks.log` and `runs/progress.log` are UTF-8, so the watcher showed mojibake. The files themselves were fine (all decode as UTF-8; `final_original.jsonl` 128 valid rows).
+- Fix: `watch.ps1`, `mlflow_ui.ps1` and a new `nano_server.ps1` start with `chcp 65001`, `[Console]::OutputEncoding = UTF8`, `$OutputEncoding = UTF8`; Python gets `PYTHONIOENCODING=utf-8`, `PYTHONUTF8=1`; `Get-Content -Encoding UTF8`; scripts saved as UTF-8 with BOM. Restarted the experiments window only (MLflow UI and Nano server left running).
+
+### 15:38 결정 — realistic set: replace R1 and R7
+- R1 (Buck Mason, $248, no rating) and R7 (J.Crew Factory, $149, 24-word copy) are outside the brief; replacing both with in-range products. R2 stays (list $118 in range) and keeps its sale price $59.
+- Fake names R1 Harlowe → Kesterby (too close to T "Harlow") and R2 Brennick → Moranville (C1's name) were renamed; fetch times corrected from UTC-labelled-as-KST to real KST.
+- Copy-derived files (`data/realistic/products.json`, `products_with_T.json`, `raw/`) are git-ignored; only `meta.json` and `SOURCES.md` are committed.

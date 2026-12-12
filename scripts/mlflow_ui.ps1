@@ -1,3 +1,9 @@
+﻿# Korean text: console in UTF-8, files read as UTF-8 (Windows PowerShell 5.1 defaults to CP949)
+chcp 65001 > $null
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$OutputEncoding = [Text.Encoding]::UTF8
+$env:PYTHONIOENCODING = "utf-8"
+$env:PYTHONUTF8 = "1"
 # Local experiment dashboard: http://localhost:5000  (local only, no account)
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
