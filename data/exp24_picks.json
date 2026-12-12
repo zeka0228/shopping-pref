@@ -35,6 +35,13 @@
     7,
     8,
     9
+   ],
+   "rag5v": [
+    0,
+    1,
+    3,
+    6,
+    9
    ]
   },
   "votes": [
@@ -55,8 +62,12 @@
    "rules5": 31,
    "rag5": 22,
    "rand5": 31,
-   "all": 45
-  }
+   "all": 45,
+   "rag5v": 22
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B00BR1MU36",
@@ -92,6 +103,13 @@
     5,
     6,
     7
+   ],
+   "rag5v": [
+    0,
+    3,
+    4,
+    5,
+    6
    ]
   },
   "votes": [
@@ -110,8 +128,12 @@
    "rules5": 46,
    "rag5": 45,
    "rand5": 39,
-   "all": 59
-  }
+   "all": 59,
+   "rag5v": 45
+  },
+  "n_vacos_in_top30": 8,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B00DQYWGCC",
@@ -156,6 +178,13 @@
     14,
     15,
     16
+   ],
+   "rag5v": [
+    3,
+    5,
+    6,
+    7,
+    10
    ]
   },
   "votes": [
@@ -183,8 +212,12 @@
    "rules5": 34,
    "rag5": 35,
    "rand5": 37,
-   "all": 106
-  }
+   "all": 106,
+   "rag5v": 47
+  },
+  "n_vacos_in_top30": 27,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B00F9LLS1A",
@@ -224,6 +257,13 @@
     9,
     10,
     11
+   ],
+   "rag5v": [
+    2,
+    3,
+    5,
+    7,
+    8
    ]
   },
   "votes": [
@@ -246,8 +286,12 @@
    "rules5": 266,
    "rag5": 272,
    "rand5": 279,
-   "all": 333
-  }
+   "all": 333,
+   "rag5v": 280
+  },
+  "n_vacos_in_top30": 27,
+  "overlap_rag5v_rag5": 3,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B00I9LAZUC",
@@ -286,6 +330,13 @@
     8,
     9,
     10
+   ],
+   "rag5v": [
+    0,
+    1,
+    3,
+    4,
+    7
    ]
   },
   "votes": [
@@ -307,8 +358,12 @@
    "rules5": 114,
    "rag5": 111,
    "rand5": 116,
-   "all": 144
-  }
+   "all": 144,
+   "rag5v": 111
+  },
+  "n_vacos_in_top30": 1,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B00ISVAKPS",
@@ -347,6 +402,13 @@
     8,
     9,
     10
+   ],
+   "rag5v": [
+    0,
+    3,
+    4,
+    8,
+    9
    ]
   },
   "votes": [
@@ -368,8 +430,12 @@
    "rules5": 33,
    "rag5": 26,
    "rand5": 35,
-   "all": 56
-  }
+   "all": 56,
+   "rag5v": 28
+  },
+  "n_vacos_in_top30": 20,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B00LEOOIDG",
@@ -405,6 +471,13 @@
     5,
     6,
     7
+   ],
+   "rag5v": [
+    0,
+    1,
+    3,
+    4,
+    6
    ]
   },
   "votes": [
@@ -423,8 +496,12 @@
    "rules5": 40,
    "rag5": 34,
    "rand5": 33,
-   "all": 49
-  }
+   "all": 49,
+   "rag5v": 32
+  },
+  "n_vacos_in_top30": 18,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B00VICUWOS",
@@ -464,6 +541,13 @@
     9,
     10,
     11
+   ],
+   "rag5v": [
+    2,
+    3,
+    6,
+    7,
+    11
    ]
   },
   "votes": [
@@ -486,8 +570,12 @@
    "rules5": 126,
    "rag5": 125,
    "rand5": 120,
-   "all": 168
-  }
+   "all": 168,
+   "rag5v": 129
+  },
+  "n_vacos_in_top30": 30,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B0146OIXK4",
@@ -524,6 +612,13 @@
     6,
     7,
     8
+   ],
+   "rag5v": [
+    0,
+    1,
+    2,
+    3,
+    5
    ]
   },
   "votes": [
@@ -543,8 +638,12 @@
    "rules5": 135,
    "rag5": 110,
    "rand5": 114,
-   "all": 161
-  }
+   "all": 161,
+   "rag5v": 110
+  },
+  "n_vacos_in_top30": 1,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B0158WEQFE",
@@ -584,6 +683,13 @@
     9,
     10,
     11
+   ],
+   "rag5v": [
+    0,
+    2,
+    3,
+    6,
+    9
    ]
   },
   "votes": [
@@ -606,8 +712,12 @@
    "rules5": 85,
    "rag5": 95,
    "rand5": 87,
-   "all": 147
-  }
+   "all": 147,
+   "rag5v": 85
+  },
+  "n_vacos_in_top30": 17,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B01CE0K10W",
@@ -650,6 +760,13 @@
     12,
     13,
     14
+   ],
+   "rag5v": [
+    0,
+    2,
+    9,
+    11,
+    12
    ]
   },
   "votes": [
@@ -675,8 +792,12 @@
    "rules5": 29,
    "rag5": 31,
    "rand5": 27,
-   "all": 78
-  }
+   "all": 78,
+   "rag5v": 43
+  },
+  "n_vacos_in_top30": 9,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 1
  },
  {
   "product_id": "B01L3PCP3A",
@@ -718,6 +839,13 @@
     11,
     12,
     13
+   ],
+   "rag5v": [
+    1,
+    3,
+    6,
+    9,
+    10
    ]
   },
   "votes": [
@@ -742,8 +870,12 @@
    "rules5": 50,
    "rag5": 45,
    "rand5": 42,
-   "all": 96
-  }
+   "all": 96,
+   "rag5v": 44
+  },
+  "n_vacos_in_top30": 26,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B01M7RM0QE",
@@ -782,6 +914,13 @@
     8,
     9,
     10
+   ],
+   "rag5v": [
+    0,
+    1,
+    4,
+    9,
+    10
    ]
   },
   "votes": [
@@ -803,8 +942,12 @@
    "rules5": 89,
    "rag5": 87,
    "rand5": 91,
-   "all": 107
-  }
+   "all": 107,
+   "rag5v": 89
+  },
+  "n_vacos_in_top30": 24,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B01MS7E0Y6",
@@ -840,6 +983,13 @@
     5,
     6,
     7
+   ],
+   "rag5v": [
+    2,
+    3,
+    4,
+    5,
+    7
    ]
   },
   "votes": [
@@ -858,8 +1008,12 @@
    "rules5": 38,
    "rag5": 38,
    "rand5": 35,
-   "all": 45
-  }
+   "all": 45,
+   "rag5v": 38
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 4
  },
  {
   "product_id": "B06XWPMG43",
@@ -895,6 +1049,13 @@
     5,
     6,
     7
+   ],
+   "rag5v": [
+    0,
+    1,
+    2,
+    4,
+    6
    ]
   },
   "votes": [
@@ -913,8 +1074,12 @@
    "rules5": 33,
    "rag5": 28,
    "rand5": 30,
-   "all": 59
-  }
+   "all": 59,
+   "rag5v": 33
+  },
+  "n_vacos_in_top30": 11,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 4
  },
  {
   "product_id": "B071W1PWP1",
@@ -952,6 +1117,13 @@
     7,
     8,
     9
+   ],
+   "rag5v": [
+    3,
+    4,
+    7,
+    8,
+    9
    ]
   },
   "votes": [
@@ -972,8 +1144,12 @@
    "rules5": 73,
    "rag5": 78,
    "rand5": 76,
-   "all": 111
-  }
+   "all": 111,
+   "rag5v": 72
+  },
+  "n_vacos_in_top30": 11,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B0723F2H2R",
@@ -1021,6 +1197,13 @@
     17,
     18,
     19
+   ],
+   "rag5v": [
+    5,
+    6,
+    9,
+    15,
+    19
    ]
   },
   "votes": [
@@ -1051,8 +1234,12 @@
    "rules5": 241,
    "rag5": 245,
    "rand5": 252,
-   "all": 352
-  }
+   "all": 352,
+   "rag5v": 257
+  },
+  "n_vacos_in_top30": 28,
+  "overlap_rag5v_rag5": 3,
+  "overlap_rag5v_rules5": 1
  },
  {
   "product_id": "B072JT9YQP",
@@ -1092,6 +1279,13 @@
     9,
     10,
     11
+   ],
+   "rag5v": [
+    0,
+    5,
+    6,
+    8,
+    9
    ]
   },
   "votes": [
@@ -1114,8 +1308,12 @@
    "rules5": 81,
    "rag5": 75,
    "rand5": 84,
-   "all": 117
-  }
+   "all": 117,
+   "rag5v": 75
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B072L1C47R",
@@ -1155,6 +1353,13 @@
     9,
     10,
     11
+   ],
+   "rag5v": [
+    1,
+    2,
+    3,
+    4,
+    7
    ]
   },
   "votes": [
@@ -1177,8 +1382,12 @@
    "rules5": 113,
    "rag5": 119,
    "rand5": 135,
-   "all": 160
-  }
+   "all": 160,
+   "rag5v": 119
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 4
  },
  {
   "product_id": "B072V46C8C",
@@ -1220,6 +1429,13 @@
     11,
     12,
     13
+   ],
+   "rag5v": [
+    5,
+    6,
+    9,
+    10,
+    12
    ]
   },
   "votes": [
@@ -1244,8 +1460,12 @@
    "rules5": 227,
    "rag5": 229,
    "rand5": 232,
-   "all": 296
-  }
+   "all": 296,
+   "rag5v": 224
+  },
+  "n_vacos_in_top30": 23,
+  "overlap_rag5v_rag5": 3,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B073VJSZZN",
@@ -1281,6 +1501,13 @@
     5,
     6,
     7
+   ],
+   "rag5v": [
+    1,
+    3,
+    4,
+    6,
+    7
    ]
   },
   "votes": [
@@ -1299,8 +1526,12 @@
    "rules5": 72,
    "rag5": 105,
    "rand5": 104,
-   "all": 121
-  }
+   "all": 121,
+   "rag5v": 105
+  },
+  "n_vacos_in_top30": 4,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B074W9C5RP",
@@ -1342,6 +1573,13 @@
     11,
     12,
     13
+   ],
+   "rag5v": [
+    4,
+    7,
+    8,
+    11,
+    12
    ]
   },
   "votes": [
@@ -1366,8 +1604,12 @@
    "rules5": 26,
    "rag5": 28,
    "rand5": 24,
-   "all": 51
-  }
+   "all": 51,
+   "rag5v": 30
+  },
+  "n_vacos_in_top30": 24,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B076FZDKP3",
@@ -1407,6 +1649,13 @@
     9,
     10,
     11
+   ],
+   "rag5v": [
+    2,
+    5,
+    6,
+    7,
+    8
    ]
   },
   "votes": [
@@ -1429,8 +1678,12 @@
    "rules5": 82,
    "rag5": 74,
    "rand5": 72,
-   "all": 125
-  }
+   "all": 125,
+   "rag5v": 74
+  },
+  "n_vacos_in_top30": 5,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B077QYSPMR",
@@ -1468,6 +1721,13 @@
     7,
     8,
     9
+   ],
+   "rag5v": [
+    1,
+    3,
+    6,
+    7,
+    8
    ]
   },
   "votes": [
@@ -1488,8 +1748,12 @@
    "rules5": 36,
    "rag5": 36,
    "rand5": 39,
-   "all": 60
-  }
+   "all": 60,
+   "rag5v": 36
+  },
+  "n_vacos_in_top30": 22,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B0784B21Q8",
@@ -1538,6 +1802,13 @@
     18,
     19,
     20
+   ],
+   "rag5v": [
+    4,
+    5,
+    10,
+    15,
+    16
    ]
   },
   "votes": [
@@ -1569,8 +1840,12 @@
    "rules5": 61,
    "rag5": 63,
    "rand5": 65,
-   "all": 157
-  }
+   "all": 157,
+   "rag5v": 63
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B0788GN6GW",
@@ -1612,6 +1887,13 @@
     11,
     12,
     13
+   ],
+   "rag5v": [
+    5,
+    6,
+    8,
+    9,
+    13
    ]
   },
   "votes": [
@@ -1636,8 +1918,12 @@
    "rules5": 230,
    "rag5": 235,
    "rand5": 227,
-   "all": 335
-  }
+   "all": 335,
+   "rag5v": 235
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 4
  },
  {
   "product_id": "B079C7D8ZW",
@@ -1676,6 +1962,13 @@
     8,
     9,
     10
+   ],
+   "rag5v": [
+    1,
+    4,
+    7,
+    9,
+    10
    ]
   },
   "votes": [
@@ -1697,8 +1990,12 @@
    "rules5": 83,
    "rag5": 90,
    "rand5": 89,
-   "all": 130
-  }
+   "all": 130,
+   "rag5v": 92
+  },
+  "n_vacos_in_top30": 3,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B079LQ2Q9B",
@@ -1735,6 +2032,13 @@
     6,
     7,
     8
+   ],
+   "rag5v": [
+    0,
+    3,
+    4,
+    5,
+    7
    ]
   },
   "votes": [
@@ -1754,8 +2058,12 @@
    "rules5": 34,
    "rag5": 33,
    "rand5": 28,
-   "all": 46
-  }
+   "all": 46,
+   "rag5v": 33
+  },
+  "n_vacos_in_top30": 28,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 4
  },
  {
   "product_id": "B07C3WMKCG",
@@ -1796,6 +2104,13 @@
     10,
     11,
     12
+   ],
+   "rag5v": [
+    1,
+    2,
+    4,
+    5,
+    8
    ]
   },
   "votes": [
@@ -1819,8 +2134,12 @@
    "rules5": 205,
    "rag5": 217,
    "rand5": 231,
-   "all": 281
-  }
+   "all": 281,
+   "rag5v": 213
+  },
+  "n_vacos_in_top30": 28,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B07C5FYV27",
@@ -1856,6 +2175,13 @@
     5,
     6,
     7
+   ],
+   "rag5v": [
+    0,
+    1,
+    2,
+    3,
+    4
    ]
   },
   "votes": [
@@ -1874,8 +2200,12 @@
    "rules5": 70,
    "rag5": 62,
    "rand5": 64,
-   "all": 81
-  }
+   "all": 81,
+   "rag5v": 62
+  },
+  "n_vacos_in_top30": 11,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B07DGRJYZT",
@@ -1911,6 +2241,13 @@
     5,
     6,
     7
+   ],
+   "rag5v": [
+    0,
+    1,
+    2,
+    3,
+    4
    ]
   },
   "votes": [
@@ -1929,8 +2266,12 @@
    "rules5": 33,
    "rag5": 34,
    "rand5": 42,
-   "all": 50
-  }
+   "all": 50,
+   "rag5v": 34
+  },
+  "n_vacos_in_top30": 1,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 4
  },
  {
   "product_id": "B07F8NVML8",
@@ -1966,6 +2307,13 @@
     5,
     6,
     7
+   ],
+   "rag5v": [
+    1,
+    3,
+    4,
+    5,
+    7
    ]
   },
   "votes": [
@@ -1984,8 +2332,12 @@
    "rules5": 74,
    "rag5": 64,
    "rand5": 66,
-   "all": 96
-  }
+   "all": 96,
+   "rag5v": 64
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B07FD7M6WY",
@@ -2021,6 +2373,13 @@
     5,
     6,
     7
+   ],
+   "rag5v": [
+    1,
+    2,
+    4,
+    5,
+    6
    ]
   },
   "votes": [
@@ -2039,8 +2398,12 @@
    "rules5": 59,
    "rag5": 59,
    "rand5": 63,
-   "all": 77
-  }
+   "all": 77,
+   "rag5v": 59
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B07G36KVWP",
@@ -2077,6 +2440,13 @@
     6,
     7,
     8
+   ],
+   "rag5v": [
+    1,
+    2,
+    3,
+    5,
+    7
    ]
   },
   "votes": [
@@ -2096,8 +2466,12 @@
    "rules5": 110,
    "rag5": 106,
    "rand5": 119,
-   "all": 149
-  }
+   "all": 149,
+   "rag5v": 112
+  },
+  "n_vacos_in_top30": 9,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B07G8BSVH4",
@@ -2149,6 +2523,13 @@
     21,
     22,
     23
+   ],
+   "rag5v": [
+    6,
+    7,
+    20,
+    21,
+    22
    ]
   },
   "votes": [
@@ -2183,8 +2564,12 @@
    "rules5": 43,
    "rag5": 73,
    "rand5": 49,
-   "all": 164
-  }
+   "all": 164,
+   "rag5v": 67
+  },
+  "n_vacos_in_top30": 25,
+  "overlap_rag5v_rag5": 3,
+  "overlap_rag5v_rules5": 1
  },
  {
   "product_id": "B07PC28RQ3",
@@ -2220,6 +2605,13 @@
     5,
     6,
     7
+   ],
+   "rag5v": [
+    1,
+    2,
+    5,
+    6,
+    7
    ]
   },
   "votes": [
@@ -2238,8 +2630,12 @@
    "rules5": 32,
    "rag5": 31,
    "rand5": 29,
-   "all": 39
-  }
+   "all": 39,
+   "rag5v": 29
+  },
+  "n_vacos_in_top30": 24,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B07PFJF9PB",
@@ -2282,6 +2678,13 @@
     12,
     13,
     14
+   ],
+   "rag5v": [
+    6,
+    7,
+    9,
+    13,
+    14
    ]
   },
   "votes": [
@@ -2307,8 +2710,12 @@
    "rules5": 33,
    "rag5": 28,
    "rand5": 30,
-   "all": 58
-  }
+   "all": 58,
+   "rag5v": 28
+  },
+  "n_vacos_in_top30": 9,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 1
  },
  {
   "product_id": "B07SRZXWG3",
@@ -2354,6 +2761,13 @@
     15,
     16,
     17
+   ],
+   "rag5v": [
+    4,
+    9,
+    13,
+    14,
+    15
    ]
   },
   "votes": [
@@ -2382,8 +2796,12 @@
    "rules5": 33,
    "rag5": 42,
    "rand5": 46,
-   "all": 80
-  }
+   "all": 80,
+   "rag5v": 42
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B07T4SGTQ1",
@@ -2425,6 +2843,13 @@
     11,
     12,
     13
+   ],
+   "rag5v": [
+    1,
+    3,
+    4,
+    11,
+    13
    ]
   },
   "votes": [
@@ -2449,8 +2874,12 @@
    "rules5": 36,
    "rag5": 37,
    "rand5": 49,
-   "all": 93
-  }
+   "all": 93,
+   "rag5v": 47
+  },
+  "n_vacos_in_top30": 26,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B07TF54GM9",
@@ -2493,6 +2922,13 @@
     12,
     13,
     14
+   ],
+   "rag5v": [
+    1,
+    3,
+    4,
+    5,
+    9
    ]
   },
   "votes": [
@@ -2518,8 +2954,12 @@
    "rules5": 39,
    "rag5": 51,
    "rand5": 66,
-   "all": 138
-  }
+   "all": 138,
+   "rag5v": 51
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B07TGNJBSB",
@@ -2558,6 +2998,13 @@
     8,
     9,
     10
+   ],
+   "rag5v": [
+    0,
+    4,
+    5,
+    6,
+    7
    ]
   },
   "votes": [
@@ -2579,8 +3026,12 @@
    "rules5": 57,
    "rag5": 55,
    "rand5": 44,
-   "all": 92
-  }
+   "all": 92,
+   "rag5v": 52
+  },
+  "n_vacos_in_top30": 18,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B07TKJKT1H",
@@ -2633,6 +3084,13 @@
     22,
     23,
     24
+   ],
+   "rag5v": [
+    5,
+    8,
+    15,
+    19,
+    20
    ]
   },
   "votes": [
@@ -2668,8 +3126,12 @@
    "rules5": 171,
    "rag5": 166,
    "rand5": 155,
-   "all": 363
-  }
+   "all": 363,
+   "rag5v": 168
+  },
+  "n_vacos_in_top30": 2,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B07VLHS1YZ",
@@ -2709,6 +3171,13 @@
     9,
     10,
     11
+   ],
+   "rag5v": [
+    1,
+    5,
+    6,
+    8,
+    11
    ]
   },
   "votes": [
@@ -2731,8 +3200,12 @@
    "rules5": 87,
    "rag5": 86,
    "rand5": 86,
-   "all": 133
-  }
+   "all": 133,
+   "rag5v": 86
+  },
+  "n_vacos_in_top30": 24,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B07X6CQ7ZK",
@@ -2771,6 +3244,13 @@
     8,
     9,
     10
+   ],
+   "rag5v": [
+    0,
+    1,
+    2,
+    3,
+    4
    ]
   },
   "votes": [
@@ -2792,8 +3272,12 @@
    "rules5": 71,
    "rag5": 65,
    "rand5": 72,
-   "all": 120
-  }
+   "all": 120,
+   "rag5v": 65
+  },
+  "n_vacos_in_top30": 1,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 3
  },
  {
   "product_id": "B084F69245",
@@ -2833,6 +3317,13 @@
     9,
     10,
     11
+   ],
+   "rag5v": [
+    0,
+    5,
+    7,
+    8,
+    9
    ]
   },
   "votes": [
@@ -2855,8 +3346,12 @@
    "rules5": 102,
    "rag5": 106,
    "rand5": 108,
-   "all": 150
-  }
+   "all": 150,
+   "rag5v": 106
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 1
  },
  {
   "product_id": "B084ZP32FP",
@@ -2897,6 +3392,13 @@
     10,
     11,
     12
+   ],
+   "rag5v": [
+    4,
+    6,
+    7,
+    8,
+    10
    ]
   },
   "votes": [
@@ -2920,8 +3422,12 @@
    "rules5": 70,
    "rag5": 70,
    "rand5": 81,
-   "all": 137
-  }
+   "all": 137,
+   "rag5v": 70
+  },
+  "n_vacos_in_top30": 18,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B08726SYQS",
@@ -2963,6 +3469,13 @@
     11,
     12,
     13
+   ],
+   "rag5v": [
+    1,
+    2,
+    5,
+    6,
+    10
    ]
   },
   "votes": [
@@ -2987,8 +3500,12 @@
    "rules5": 244,
    "rag5": 247,
    "rand5": 253,
-   "all": 303
-  }
+   "all": 303,
+   "rag5v": 247
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B08Q7SGZX6",
@@ -3032,6 +3549,13 @@
     13,
     14,
     15
+   ],
+   "rag5v": [
+    2,
+    5,
+    6,
+    7,
+    13
    ]
   },
   "votes": [
@@ -3058,8 +3582,12 @@
    "rules5": 295,
    "rag5": 302,
    "rand5": 291,
-   "all": 410
-  }
+   "all": 410,
+   "rag5v": 302
+  },
+  "n_vacos_in_top30": 0,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 1
  },
  {
   "product_id": "B08SPSWQ2K",
@@ -3100,6 +3628,13 @@
     10,
     11,
     12
+   ],
+   "rag5v": [
+    2,
+    3,
+    4,
+    7,
+    12
    ]
   },
   "votes": [
@@ -3123,8 +3658,12 @@
    "rules5": 52,
    "rag5": 43,
    "rand5": 45,
-   "all": 91
-  }
+   "all": 91,
+   "rag5v": 42
+  },
+  "n_vacos_in_top30": 13,
+  "overlap_rag5v_rag5": 4,
+  "overlap_rag5v_rules5": 2
  },
  {
   "product_id": "B09CTLRPV7",
@@ -3162,6 +3701,13 @@
     7,
     8,
     9
+   ],
+   "rag5v": [
+    4,
+    5,
+    6,
+    7,
+    8
    ]
   },
   "votes": [
@@ -3182,7 +3728,11 @@
    "rules5": 94,
    "rag5": 94,
    "rand5": 116,
-   "all": 126
-  }
+   "all": 126,
+   "rag5v": 94
+  },
+  "n_vacos_in_top30": 1,
+  "overlap_rag5v_rag5": 5,
+  "overlap_rag5v_rules5": 4
  }
 ]
