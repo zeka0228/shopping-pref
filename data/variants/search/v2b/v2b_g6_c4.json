@@ -1,0 +1,72 @@
+{
+ "variant_id": "v2b_g6_c4",
+ "parent": "v2b_g4_c0",
+ "source": "search",
+ "idea": "Mild winter layering emphasis with soft collar",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs easily with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "The 100% organic cotton canvas shell has a water-repellent finish; the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits errands, office commutes and cool evenings in spring and autumn, and mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "A soft corduroy-lined collar, four exterior pockets and an interior phone pocket."
+  },
+  {
+   "type": "weight",
+   "text": "780 g in size M."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Corduroy-lined collar",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "780 g in size M",
+   "Mild winter days with layering"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 88,
+ "generation": 6,
+ "score_quick_train": -0.8574503037330626,
+ "lift_train_quick": 0.20033136062360413,
+ "per_query_lift_quick": {
+  "q01": -0.3326,
+  "q02": 0.0053,
+  "q03": 0.0,
+  "q04": 0.9179,
+  "q05": -0.1863,
+  "q06": -0.0008,
+  "v01": -0.0138,
+  "v02": 0.7829,
+  "v03": -0.0199,
+  "v04": 0.1665,
+  "v05": 0.5219,
+  "v06": 0.5627
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "variant_id": "v2b_g7_c3",
+ "parent": "v2b_g2_c0",
+ "source": "search",
+ "idea": "Pocket-focused: list pockets and zipper for carry needs",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent finish, lined with recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits errands, office commutes and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket and a two-way front zipper."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Two-way front zipper",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 79,
+ "generation": 7,
+ "score_quick_train": -1.4718061800144784,
+ "lift_train_quick": 0.15130473893105467,
+ "per_query_lift_quick": {
+  "q01": -0.2379,
+  "q02": 0.002,
+  "q03": 0.0,
+  "q04": 0.9176,
+  "q05": -0.1856,
+  "q06": -0.0006,
+  "v01": 0.8262,
+  "v02": 0.7829,
+  "v03": -0.0278,
+  "v04": -0.0114,
+  "v05": -0.2497,
+  "v06": 0.0
+ }
+}

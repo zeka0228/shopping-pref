@@ -55,7 +55,7 @@ def _split_ids():
 
 def metrics_for(rows: list[dict], base_rows: list[dict] | None = None, target: str = "T") -> dict:
     m = {}
-    known = {q["id"] for q in load_queries()}
+    known = {q["id"] for q in load_queries()} | {q["id"] for q in load_queries(ROOT / "data/queries_v2.json")}  # v2 ids (v01-v06, h01-h06) are known too
     rows = [r for r in rows if r.get("probs")]
     if not rows:
         return m

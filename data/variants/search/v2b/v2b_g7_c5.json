@@ -1,0 +1,72 @@
+{
+ "variant_id": "v2b_g7_c5",
+ "parent": "v2b_g5_c0",
+ "source": "search",
+ "idea": "Water-resistant and weight mention, adjustable cuffs",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs easily with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent finish, and the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "use",
+   "text": "Suits errands, office commutes and cool evenings from spring through autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Water-resistant, with four exterior pockets, an interior phone pocket and adjustable cuffs."
+  },
+  {
+   "type": "weight",
+   "text": "780 g in size M."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Water-resistant",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Adjustable cuffs",
+   "780 g in size M"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 85,
+ "generation": 7,
+ "score_quick_train": -1.7886681014680519,
+ "lift_train_quick": 0.08369048068976011,
+ "per_query_lift_quick": {
+  "q01": -0.3952,
+  "q02": 0.0026,
+  "q03": 0.0006,
+  "q04": 0.9179,
+  "q05": -0.1408,
+  "q06": -0.0039,
+  "v01": -0.0856,
+  "v02": 0.7829,
+  "v03": -0.0237,
+  "v04": -0.0061,
+  "v05": -0.2695,
+  "v06": 0.225
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "variant_id": "v2b_g7_c6",
+ "parent": "v2b_g2_c6",
+ "source": "search",
+ "idea": "Color choice plus soft collar and Portugal",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs with chinos or jeans."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits office commutes, errands and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Soft corduroy-lined collar, four exterior pockets and an interior phone pocket."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal, in olive, navy, stone, black or rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Corduroy-lined collar",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Made in Portugal",
+   "Colors: olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 84,
+ "generation": 7,
+ "score_quick_train": -0.371827791665444,
+ "score_8rot_train": 0.5637648245015603,
+ "lift_train": 0.21541490361739066,
+ "lift_train_quick": 0.22365657054640428,
+ "per_query_lift_quick": {
+  "q01": -0.1974,
+  "q02": 0.0007,
+  "q03": -0.0,
+  "q04": 0.9179,
+  "q05": -0.1566,
+  "q06": -0.0015,
+  "v01": 0.8261,
+  "v02": 0.7829,
+  "v03": 0.0008,
+  "v04": -0.0108,
+  "v05": 0.5219,
+  "v06": 0.0
+ },
+ "per_query_lift_8rot": {
+  "q01": -0.0722,
+  "q02": 0.1114,
+  "q03": -0.0,
+  "q04": 0.6278,
+  "q05": -0.1819,
+  "q06": 0.0255,
+  "v01": 0.7621,
+  "v02": 0.7822,
+  "v03": -0.0138,
+  "v04": -0.0091,
+  "v05": 0.5531,
+  "v06": 0.0
+ }
+}

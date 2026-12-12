@@ -1,0 +1,72 @@
+{
+ "variant_id": "v2b_g3_c2",
+ "parent": "v2b_g2_c0",
+ "source": "search",
+ "idea": "Refine best parent: add weight (Q12) and keep Portugal origin and pockets, trimmed to fit the word limit",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs easily with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent finish, and the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits errands, office commutes and cool evenings in spring and autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket and a soft corduroy-lined collar."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal and weighing 780 g in size M."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Corduroy-lined collar",
+   "Made in Portugal",
+   "Weighs 780 g in size M"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 89,
+ "generation": 3,
+ "score_quick_train": -1.0903504716825179,
+ "lift_train_quick": 0.20854748779181817,
+ "per_query_lift_quick": {
+  "q01": -0.2611,
+  "q02": 0.0008,
+  "q03": 0.0,
+  "q04": 0.9178,
+  "q05": -0.1943,
+  "q06": -0.0028,
+  "v01": 0.8263,
+  "v02": 0.7829,
+  "v03": -0.0829,
+  "v04": -0.0105,
+  "v05": 0.5219,
+  "v06": 0.0046
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "variant_id": "v2b_g2_c4",
+ "parent": "v2b_g1_c0",
+ "source": "search",
+ "idea": "Mild damp winter layering and water-resistant angle",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs easily with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent finish, and the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "use",
+   "text": "Suits errands, office commutes and cool evenings from spring through autumn, and mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Water-resistant, with a corduroy-lined collar and four exterior pockets."
+  },
+  {
+   "type": "weight",
+   "text": "780 g in size M."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Mild winter days with layers",
+   "Water-resistant",
+   "Corduroy-lined collar",
+   "Four exterior pockets",
+   "780 g in size M"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 88,
+ "generation": 2,
+ "score_quick_train": -1.1547989844148667,
+ "lift_train_quick": 0.18259152961949354,
+ "per_query_lift_quick": {
+  "q01": -0.4377,
+  "q02": 0.0295,
+  "q03": 0.0002,
+  "q04": 0.915,
+  "q05": -0.182,
+  "q06": -0.0001,
+  "v01": -0.1173,
+  "v02": 0.7817,
+  "v03": -0.012,
+  "v04": 0.1914,
+  "v05": 0.5122,
+  "v06": 0.5101
+ }
+}

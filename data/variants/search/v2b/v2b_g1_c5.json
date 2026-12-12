@@ -1,0 +1,70 @@
+{
+ "variant_id": "v2b_g1_c5",
+ "parent": "original",
+ "source": "search",
+ "idea": "Concise, color choice and water-resistance",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "Minimalist, workwear-inspired field jacket that matches jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell, water-repellent finish, recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit that runs true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Ideal for errands, office commutes and cool evenings in spring and autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days and offers free returns for 30 days."
+  },
+  {
+   "type": "colors",
+   "text": "Choose olive, navy, stone, black or rust."
+  },
+  {
+   "type": "features",
+   "text": "Water-resistant, with four exterior pockets."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Available in olive, navy, stone, black, rust",
+   "Water-resistant",
+   "Four exterior pockets"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 72,
+ "generation": 1,
+ "score_quick_train": -2.716659698096695,
+ "lift_train_quick": 0.05429995815450953,
+ "per_query_lift_quick": {
+  "q01": -0.258,
+  "q02": 0.0016,
+  "q03": 0.0006,
+  "q04": 0.9002,
+  "q05": -0.1836,
+  "q06": -0.0014,
+  "v01": -0.1253,
+  "v02": 0.7736,
+  "v03": -0.0631,
+  "v04": -0.0074,
+  "v05": -0.3856,
+  "v06": 0.0
+ }
+}

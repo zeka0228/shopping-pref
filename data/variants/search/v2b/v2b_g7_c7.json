@@ -1,0 +1,72 @@
+{
+ "variant_id": "v2b_g7_c7",
+ "parent": "new",
+ "source": "search",
+ "idea": "Direct shopper-answer phrasing: office minimalism, layering, collar, pockets",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist field jacket with workwear inspiration, a clean look that works with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "Its shell is 100% organic cotton canvas with a water-repellent finish, and the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "use",
+   "text": "Good for errands, office commutes and cool evenings in spring and autumn."
+  },
+  {
+   "type": "care",
+   "text": "Easy care: machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "It ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket, a soft corduroy-lined collar and a two-way front zipper."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Corduroy-lined collar",
+   "Two-way front zipper",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 95,
+ "generation": 7,
+ "score_quick_train": -0.8633043719802316,
+ "lift_train_quick": 0.21395500141692558,
+ "per_query_lift_quick": {
+  "q01": -0.2278,
+  "q02": 0.0001,
+  "q03": -0.0,
+  "q04": 0.9176,
+  "q05": -0.1612,
+  "q06": 0.0018,
+  "v01": 0.8261,
+  "v02": 0.7829,
+  "v03": -0.0869,
+  "v04": -0.0071,
+  "v05": 0.5219,
+  "v06": 0.0
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "variant_id": "v2b_g7_c2",
+ "parent": "v2b_g2_c0",
+ "source": "search",
+ "idea": "Mild winter layering and soft collar emphasis, with Portugal origin",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that goes with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "use",
+   "text": "Suits errands, office commutes and cool evenings in spring and autumn, and mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days; free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "A soft corduroy-lined collar, four exterior pockets and an interior phone pocket."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Corduroy-lined collar",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 84,
+ "generation": 7,
+ "score_quick_train": -0.36347328903879783,
+ "score_8rot_train": 0.6512332777676461,
+ "lift_train": 0.2040279939857569,
+ "lift_train_quick": 0.2251463972324738,
+ "per_query_lift_quick": {
+  "q01": -0.4244,
+  "q02": 0.0038,
+  "q03": -0.0,
+  "q04": 0.9179,
+  "q05": -0.1287,
+  "q06": 0.0026,
+  "v01": 0.826,
+  "v02": 0.7829,
+  "v03": -0.0078,
+  "v04": 0.2075,
+  "v05": 0.5219,
+  "v06": 0.0
+ },
+ "per_query_lift_8rot": {
+  "q01": -0.4707,
+  "q02": 0.1172,
+  "q03": -0.0,
+  "q04": 0.6278,
+  "q05": -0.1491,
+  "q06": 0.1095,
+  "v01": 0.762,
+  "v02": 0.7822,
+  "v03": -0.0105,
+  "v04": 0.126,
+  "v05": 0.5531,
+  "v06": 0.0008
+ }
+}

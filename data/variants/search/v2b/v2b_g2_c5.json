@@ -1,0 +1,71 @@
+{
+ "variant_id": "v2b_g2_c5",
+ "parent": "new",
+ "source": "search",
+ "idea": "Workwear look emphasis for rugged-style question, field jacket named",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A workwear-inspired field jacket with a minimalist look that works with jeans or chinos."
+  },
+  {
+   "type": "material",
+   "text": "Made of 100% organic cotton canvas with a water-repellent finish, and lined with recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits errands, office commutes and cool evenings from spring through autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, adjustable cuffs and a two-way front zipper."
+  },
+  {
+   "type": "weight",
+   "text": "780 g in size M."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Adjustable cuffs",
+   "Two-way front zipper",
+   "780 g in size M"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 82,
+ "generation": 2,
+ "score_quick_train": -2.3689251385291,
+ "lift_train_quick": 0.07176084472435058,
+ "per_query_lift_quick": {
+  "q01": -0.6906,
+  "q02": 0.0112,
+  "q03": 0.0,
+  "q04": 0.915,
+  "q05": -0.1545,
+  "q06": -0.0031,
+  "v01": -0.114,
+  "v02": 0.7817,
+  "v03": -0.0862,
+  "v04": -0.0143,
+  "v05": -0.2357,
+  "v06": 0.4516
+ }
+}

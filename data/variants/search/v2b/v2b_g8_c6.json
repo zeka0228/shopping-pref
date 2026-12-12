@@ -1,0 +1,88 @@
+{
+ "variant_id": "v2b_g8_c6",
+ "parent": "v2b_g7_c6",
+ "source": "search",
+ "idea": "Refine best parent: keep pockets, collar, Portugal and colors; add weight and mild-winter layering to lift the weak Q1, Q5, Q12 without dropping anything",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs with chinos or jeans."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits office commutes, errands and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket and a soft corduroy-lined collar."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal; 780 g in size M."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "interior phone pocket",
+   "corduroy-lined collar",
+   "Made in Portugal",
+   "780 g in size M"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 83,
+ "generation": 8,
+ "score_quick_train": -0.3136096656518407,
+ "score_8rot_train": 0.4865825916494018,
+ "lift_train": 0.2182574568566021,
+ "lift_train_quick": 0.24125373126034746,
+ "per_query_lift_quick": {
+  "q01": -0.2268,
+  "q02": 0.0002,
+  "q03": -0.0,
+  "q04": 0.9176,
+  "q05": -0.1383,
+  "q06": -0.0042,
+  "v01": 0.8262,
+  "v02": 0.7829,
+  "v03": -0.0293,
+  "v04": -0.0131,
+  "v05": 0.5219,
+  "v06": 0.2582
+ },
+ "per_query_lift_8rot": {
+  "q01": -0.1743,
+  "q02": 0.0243,
+  "q03": -0.0001,
+  "q04": 0.6276,
+  "q05": -0.201,
+  "q06": -0.0063,
+  "v01": 0.7621,
+  "v02": 0.7822,
+  "v03": -0.1169,
+  "v04": -0.0105,
+  "v05": 0.5531,
+  "v06": 0.3788
+ }
+}
