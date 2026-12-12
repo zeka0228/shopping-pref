@@ -196,3 +196,7 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 ### 17:42 결과 — quantization check (11차)
 - bf16 vs nf4 on 128 prompts × 3 variants: per-cell top-1 agreement 79.7% / 86.7% / 85.2% (below the 90% bar: warning), per-query T Spearman .95–.97, effect directions unchanged (v1 best overfit in both; facts-only small + in both). nf4 reads T about 4–6pp higher; bf16 slot bias favours later slots like Nano.
 - Conclusion: nf4 is a fair proxy for ordering and effect direction, not for exact shares. Whether to switch the main model to bf16 is the owner's decision. Logged to MLflow exp_quant_check.
+
+### 17:43–17:46 실행 — experiment 7 shelf baseline (12차)
+- 8 real products × 28 queries × 8 rotations. Lowest share on fitting queries: R8 .072 (rain-relevant queries .002/.006 despite DWR on its page). Tentative client R8, to be confirmed after hand review of fit labels.
+- Error: MLflow logging failed ('T' key) because metrics assume T. To fix with a target parameter.
