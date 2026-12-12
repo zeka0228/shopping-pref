@@ -99,6 +99,10 @@ def from_url(url: str) -> dict:
     r = httpx.get(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.8,ko;q=0.6"}, timeout=20,
                   follow_redirects=True)
     r.raise_for_status()
+    if "application/pdf" in r.headers.get("content-type", "").lower() or r.content[:5] == b"%PDF-":
+        src = from_pdf(r.content, str(r.url).rsplit("/", 1)[-1] or "linked.pdf")  # a link to a PDF: read it as a PDF
+        src["source"] = str(r.url)
+        return src
     p = _Page()
     p.feed(r.text)
     text = p.text()
@@ -144,6 +148,9 @@ SYSTEM = ("You get the raw text of one product page (from a web page or a PDF), 
           "(4) not_a_product_page = true if this is not a single product's page.")
 
 
+ID_FIELDS = {"sku", "mpn", "productid", "product_id", "@id", "url", "id", "item_number", "model_number", "upc", "ean", "isbn"}
+
+
 def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[“”\"'‘’]", "", s)).strip().lower()
 
@@ -181,6 +188,8 @@ def structure(src: dict, mock: bool = False) -> dict:
     facts = {}
     for f in out["facts"]:
         k = re.sub(r"\s+", "_", f["field"].strip().lower())
+        if k in ID_FIELDS or k.startswith("gtin"):  # catalogue identifiers are not product facts shoppers ask about
+            continue
         facts[k] = f["value"] if k not in facts else f"{facts[k]}; {f['value']}"
     return {"name": out["product_name"].strip(), "page_text": " ".join(s.strip() for s in kept), "fact_sheet": facts,
             "dropped_sentences": dropped, "verbatim_checked": verifiable, "not_a_product_page": out["not_a_product_page"],
