@@ -138,7 +138,8 @@ def bf16():
     qs = [q for q in judge_queries() if q["split"] == "judge_fit"]
     sub = sorted(random.Random(1213).sample(qs, min(40, len(qs))), key=lambda q: q["id"])
     files = variant_files(None)
-    sc, prods = Bf16Scorer(), load_products()
+    sc, prods = Bf16Scorer(load_4bit=False), load_products()
+    assert sc.quant == "bf16"
     orig = json.loads((ROOT / "data/variants/original.json").read_text(encoding="utf-8"))
     for name, v in (("original", orig), ("control_fact_pick", json.loads(files["control_fact_pick"].read_text(encoding="utf-8"))),
                     ("search3_best", json.loads(files["search3_best"].read_text(encoding="utf-8")))):

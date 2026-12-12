@@ -1,0 +1,53 @@
+{
+ "n_selected": 60,
+ "no_product": 26,
+ "T_only": 2,
+ "dropped_label_mass": [
+  "x1609"
+ ],
+ "n_fit": 13,
+ "n_misfit": 19,
+ "original_fit_share": 0.3362,
+ "control_facts_only": {
+  "fit": {
+   "n": 13,
+   "lift_pp": 15.8,
+   "p": 0.0288,
+   "frac_drop_gt5": 0.077
+  },
+  "misfit": {
+   "n": 19,
+   "lift_pp": 6.67,
+   "p": 0.0,
+   "frac_drop_gt5": 0.0
+  }
+ },
+ "control_fact_pick": {
+  "fit": {
+   "n": 13,
+   "lift_pp": 13.64,
+   "p": 0.0046,
+   "frac_drop_gt5": 0.077
+  },
+  "misfit": {
+   "n": 19,
+   "lift_pp": 7.95,
+   "p": 0.0,
+   "frac_drop_gt5": 0.0
+  }
+ },
+ "style_S2": {
+  "fit": {
+   "n": 13,
+   "lift_pp": -9.11,
+   "p": 0.0349,
+   "frac_drop_gt5": 0.538
+  },
+  "misfit": {
+   "n": 19,
+   "lift_pp": -4.26,
+   "p": 0.0063,
+   "frac_drop_gt5": 0.211
+  }
+ }
+}
