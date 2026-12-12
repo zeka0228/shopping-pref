@@ -18,6 +18,19 @@ AI shopping models stop picking a product when the fact a shopper asks about is 
 
 Image facts (R15) are not in the demo.
 
+### Scenario (user, 2026-12-13 02:43 KST)
+- **Service scenario (steps 1–4):** upload → *risk* = "M of N shopper questions have no answer on the page" and
+  "share of real query demand with no answer (estimate)" (question weights; partly = half). Basis: when the answering
+  sentence was removed, selection fell from 44–71% to 3–13% on average (12 fixed pairs, five models). Not a calibrated
+  probability; the screen says so. Checklist answer "don't know" shows a warning: until supplied, that attribute may
+  be invisible to AI recommendations. After the sentences, the same risk is measured on the new page.
+- **Demo only (step 5):** a real model picks one of 8 jackets (the product in T's slot) before / after, 4 rotations.
+  Sample T: held-out fit queries plus misfit queries side by side (inflation check). Imported products: their own
+  retrieved ESCI queries that were held out from the question list (rank-parity split of the top 60).
+- **Index:** ESCI only by default (production rule; `DEMO_INDEX=all` adds VACOS for research runs).
+- **Demo inputs:** `demo/samples/corrie_spec_sheet.pdf` (fictional brand and product written for the demo; .html is
+  its source) and one real wholesale product page read live by link (its text is never committed).
+
 ## Run (PC, no GPU)
 
 ```powershell

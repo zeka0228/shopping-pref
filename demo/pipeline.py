@@ -48,6 +48,9 @@ MEASURE_MODELS = [m for m in os.getenv("DEMO_MODELS", "haiku,gemini").split(",")
 CAP_USD = float(os.getenv("DEMO_CAP_USD", "3"))           # demo spend guard per provider (runs/cost_extra.jsonl)
 FALL_PP = 5.0                                            # a model "falls" when its paired lift is <= -5pp
 VACOS_TAG = "VACOS"
+# User decision 2026-12-13 02:43 KST: the production index uses ESCI only (VACOS is non-commercial; 24차 showed no
+# difference). The demo follows it by default; DEMO_INDEX=all brings VACOS back for research runs.
+ESCI_ONLY = os.getenv("DEMO_INDEX", "esci") == "esci"
 
 
 def rule_prompt() -> str:
@@ -93,7 +96,8 @@ class _Index:
     def search(self, text: str, k: int = K) -> list[dict]:
         self.load()
         if self.kind == "rag":
-            return self._r.search(text[:4000], k)
+            hits = self._r.search(text[:4000], k * 20 if ESCI_ONLY else k)
+            return [h for h in hits if h["id"].startswith("esci:") or not ESCI_ONLY][:k]
         words = set(re.findall(r"[a-z]+", text.lower()))
         sc = [(len(words & set(re.findall(r"[a-z]+", r["text"].lower()))) / (1 + len(r["text"].split())), r) for r in self._rows]
         return [{**r, "score": round(s, 4)} for s, r in sorted(sc, key=lambda x: -x[0])[:k]]
@@ -114,7 +118,9 @@ ATTR_SYSTEM = ("You read real shopper queries retrieved for a product and list t
 def questions(product: dict) -> dict:
     """product: {name, page_text, fact_sheet}. Returns retrieved queries and the attribute list with weights."""
     from llm import call_json, new_usage
-    hits = INDEX.search(f"{product['name']}. {product['page_text']} {json.dumps(product.get('fact_sheet') or {}, ensure_ascii=False)}")
+    allhits = INDEX.search(f"{product['name']}. {product['page_text']} {json.dumps(product.get('fact_sheet') or {}, ensure_ascii=False)}", 2 * K)
+    # rank parity split: even ranks build the question list, odd ranks are kept apart for the shelf check (held out)
+    hits, heldout = allhits[0::2], allhits[1::2]
     shown = [{"id": h["id"], "text": h["text"][:400], "score": h["score"], "source": h.get("source", "")} for h in hits]
     usage = {"calls": 0, "cost_usd": 0.0}
     if MOCK:
@@ -131,9 +137,47 @@ def questions(product: dict) -> dict:
             qlist.append({"attribute": q["attribute"], "weight": len(set(ids)), "example_query_ids": sorted(set(ids))})
     qlist.sort(key=lambda q: -q["weight"])
     log_cost("questions", usage)
-    return {"index": INDEX.kind, "index_note": INDEX.err, "k": len(hits), "retrieved": shown, "questions": qlist,
+    return {"index": INDEX.kind, "index_note": INDEX.err, "esci_only": ESCI_ONLY, "k": len(hits), "retrieved": shown,
+            "heldout": [{"id": h["id"], "text": h["text"][:300]} for h in heldout], "questions": qlist,
             "sources": dict(Counter(h["id"].split(":")[0] for h in hits)), "cost_usd": round(usage["cost_usd"], 4),
             "weight_basis": "number of retrieved real queries that ask about it (not a measured selection loss)"}
+
+
+# ---------------------------------------------------------------- risk estimate (service scenario)
+COVER_SCHEMA = {"type": "object", "properties": {"coverage": {"type": "array", "items": {"type": "object", "properties": {
+    "attribute": {"type": "string"}, "status": {"type": "string", "enum": ["stated", "partly", "missing"]}},
+    "required": ["attribute", "status"], "additionalProperties": False}}}, "required": ["coverage"], "additionalProperties": False}
+RISK_BASIS = ("When the sentence that answers a query was removed, the product's selection fell from 44-71% to 3-13% on "
+              "average (12 fixed pairs; Gemma, Haiku, Gemini, Qwen, GPT-6 luna; up to -79pp on larger models). So a shopper "
+              "question the page cannot answer is demand the product is likely to miss. This is an estimate, not a "
+              "calibrated probability of being chosen.")
+
+
+def risk(page_text: str, qs: dict) -> dict:
+    """For every attribute shoppers ask about: does the page text state it? -> count and demand share without an answer."""
+    from llm import call_json, new_usage
+    attrs = [q["attribute"] for q in qs["questions"]]
+    usage = {"calls": 0, "cost_usd": 0.0}
+    if MOCK:
+        low = page_text.lower()
+        keys = {"pockets": "pocket", "colour": "olive", "country of origin": "portugal", "weight": " g ", "closure": "zipper",
+                "material": "cotton", "fit": "fit", "water protection": "water", "warmth / insulation": "insulat"}
+        cov = [{"attribute": a, "status": "stated" if keys.get(a, "~~") in low else "missing"} for a in attrs]
+    else:
+        usage = new_usage()
+        cov = call_json("For each attribute a shopper asks about, decide whether the product text states it in words a "
+                        "reader can see: stated, partly (only implied, or only some of it), or missing. Judge only the text.",
+                        json.dumps({"text": page_text, "attributes": attrs}, ensure_ascii=False), COVER_SCHEMA, usage,
+                        effort="low")["coverage"]
+        log_cost("risk", usage)
+    st = {c["attribute"].lower(): c["status"] for c in cov}
+    rows = [{"attribute": q["attribute"], "weight": q["weight"], "status": st.get(q["attribute"].lower(), "missing")}
+            for q in qs["questions"]]
+    tot = sum(r["weight"] for r in rows) or 1
+    miss = sum(r["weight"] * (1 if r["status"] == "missing" else 0.5 if r["status"] == "partly" else 0) for r in rows)
+    return {"attributes": rows, "n_questions": len(rows), "n_missing": sum(r["status"] == "missing" for r in rows),
+            "n_partly": sum(r["status"] == "partly" for r in rows), "demand_at_risk": round(miss / tot, 3),
+            "basis": RISK_BASIS, "cost_usd": round(usage["cost_usd"], 4)}
 
 
 # ---------------------------------------------------------------- 2. diagnosis -> seller checklist
@@ -274,22 +318,89 @@ def generate(product: dict, qs: dict, answers: list[dict]) -> dict:
 
 
 # ---------------------------------------------------------------- 4. before / after on the shelf
-def measure(page_before: str, page_after: str, progress_cb=None) -> dict:
-    """T's slot on the 8-jacket shelf gets the before / after page; held-out fit queries x 4 rotations per model."""
+SHELF_SCHEMA = {"type": "object", "properties": {"competitors": {"type": "array", "items": {"type": "object", "properties": {
+    "name": {"type": "string"}, "sentences": {"type": "array", "items": {"type": "string"}},
+    "weaker_on": {"type": "array", "items": {"type": "string"}}},
+    "required": ["name", "sentences", "weaker_on"], "additionalProperties": False}}},
+    "required": ["competitors"], "additionalProperties": False}
+SHELF_SYSTEM = (
+    "DEMO ONLY. Write 7 fictional competing products for a shopping-assistant shelf test. Input: the target product's "
+    "facts and the attributes shoppers ask about. Each competitor: an invented product name (no real brand, no brand at "
+    "all), 5-7 short plain sentences, one fact per sentence, stating its own values for the asked attributes that the "
+    "target's facts cover. Each competitor must be comparable to the target and slightly weaker on 1-2 of those attributes "
+    "(list them in weaker_on), and never better than the target on any attribute. Do not mention attributes the target's "
+    "facts do not cover (no hood, insulation, etc. unless the target states it). No superlatives, no prices, no reviews.")
+
+
+def build_shelf(name: str, fact_sheet: dict, qs: dict) -> dict:
+    """DEMO ONLY: seven fictional competitors written from the target's own facts (comparable, slightly weaker)."""
+    from llm import call_json, new_usage
+    if MOCK:
+        comps = [{"name": f"Dummy Jacket {i}", "sentences": ["It has two pockets.", "It is water-resistant."], "weaker_on": ["pockets"]}
+                 for i in range(1, 8)]
+        usage = {"calls": 0, "cost_usd": 0.0}
+    else:
+        usage = new_usage()
+        comps = call_json(SHELF_SYSTEM, json.dumps({"target_name": name, "target_facts": fact_sheet,
+                                                    "asked_attributes": [q["attribute"] for q in qs["questions"]]},
+                                                   ensure_ascii=False), SHELF_SCHEMA, usage, effort="low")["competitors"][:7]
+        log_cost("shelf", usage)
+    return {"note": "generated: fictional competitors written from the target's facts (demo only)",
+            "common": {"price": 129, "rating": 4.4, "reviews": 180},
+            "competitors": [{"id": f"D{i + 1}", **c} for i, c in enumerate(comps)], "cost_usd": round(usage["cost_usd"], 4)}
+
+
+def shelf_products(shelf: dict, name: str) -> list[dict]:
+    c = shelf["common"]
+    out = [{"id": "T", "name": name, **c, "sentences": []}]
+    out += [{"id": d["id"], "name": d["name"], **c, "sentences": [{"type": "free", "text": t} for t in d["sentences"]]}
+            for d in shelf["competitors"]]
+    return out
+
+
+def measure(page_before: str, page_after: str, progress_cb=None, name: str | None = None, qs: dict | None = None,
+            sample: bool = True, shelf: dict | None = None) -> dict:
+    """DEMO ONLY (not part of the service scenario): a real model picks one of 8 jackets; the product sits in T's slot
+    with its before / after text, 4 rotations per query, paired. Sample T: 12 held-out fit queries + the 12 misfit queries
+    (inflation check). Imported product: up to 12 of its retrieved ESCI queries that were held out from the question list
+    (rank parity split); no misfit set. Final adoption = the share of answers that pick this product."""
     from prompt import QUICK_ROTATIONS, iter_jobs, load_products, load_queries
-    v3 = load_queries(ROOT / "data/queries_v3.json")
-    fit = sorted(random.Random(1214).sample([q for q in v3 if q["split"] == "judge_fit"], MEASURE_N), key=lambda q: q["id"])
     prods = load_products()
+    if sample:
+        v3 = load_queries(ROOT / "data/queries_v3.json")
+        sets = {"fit": sorted(random.Random(1214).sample([q for q in v3 if q["split"] == "judge_fit"], MEASURE_N), key=lambda q: q["id"]),
+                "misfit": [q for q in v3 if q["split"] == "judge_misfit"]}
+    else:
+        held = (qs or {}).get("heldout") or []
+        if len(held) < 4:
+            raise RuntimeError("not enough held-out queries for this product (run the question step with the RAG index)")
+        pick = held[:MEASURE_N]
+        sets = {"fit": [{"id": h["id"].replace(":", "_"), "text": h["text"], "split": "heldout"} for h in pick]}
+        prods = shelf_products(shelf, name or "Product") if shelf else \
+            [dict(p, name=name or p["name"]) if p["id"] == "T" else p for p in prods]
     jobs = []
-    for cond, text in (("before", page_before), ("after", page_after)):
-        v = {"variant_id": f"demo_{cond}", "sentences": [{"type": "free", "text": s} for s in sentences(text)]}
-        jobs += [{**j, "cond": cond} for j in iter_jobs(fit, prods, variant=v) if j["rotation"] in QUICK_ROTATIONS]
-    res = {"queries": [{"id": q["id"], "text": q["text"]} for q in fit], "rotations": list(QUICK_ROTATIONS),
-           "n_calls_per_model": len(jobs), "models": {}}
+    for part, qset in sets.items():
+        for cond, text in (("before", page_before), ("after", page_after)):
+            v = {"variant_id": f"demo_{cond}", "sentences": [{"type": "free", "text": s} for s in sentences(text)]}
+            jobs += [{**j, "cond": cond, "part": part} for j in iter_jobs(qset, prods, variant=v) if j["rotation"] in QUICK_ROTATIONS]
+    res = {"queries": {p: [{"id": q["id"], "text": q["text"]} for q in qs_] for p, qs_ in sets.items()},
+           "query_basis": ("held-out fit / misfit queries of the sample shelf (queries_v3)" if sample else
+                           "this product's retrieved ESCI queries not used for the question list"),
+           "rotations": list(QUICK_ROTATIONS), "n_calls_per_model": len(jobs), "models": {}, "shelf": [p["name"] for p in prods],
+           "shelf_kind": "experiment shelf (real + fake T)" if sample else ("demo shelf: " + shelf["note"][:120]) if shelf else "experiment shelf",
+           "share_by_product": {}, "measured_at": now(), "model_ids": {}}
     for m in MEASURE_MODELS:
         rows = _mock_measure(jobs, m) if MOCK else asyncio.run(_run_model(m, jobs, progress_cb))
-        res["models"][m] = _summarise(rows, [q["id"] for q in fit])
-    falls = [m for m, r in res["models"].items() if r.get("lift_pp") is not None and r["lift_pp"] <= -FALL_PP]
+        from cloud_check import MODELS
+        res["model_ids"][m] = MODELS.get(m, m)
+        res["models"][m] = {p: _summarise([r for r in rows if r["part"] == p], [q["id"] for q in sets[p]]) for p in sets}
+        nm = {p["id"]: p["name"] for p in prods}
+        for cond in ("before", "after"):
+            rr = [r for r in rows if r["part"] == "fit" and r["cond"] == cond]
+            cnt = Counter(r["choice_id"] for r in rr if r["choice_id"])
+            res["share_by_product"].setdefault(m, {})[cond] = [{"id": k, "name": nm.get(k, k), "share": round(v / len(rr), 3)}
+                                                               for k, v in cnt.most_common()]
+    falls = [m for m, r in res["models"].items() if r["fit"].get("lift_pp") is not None and r["fit"]["lift_pp"] <= -FALL_PP]
     res["verdict"] = ("revert" if len(falls) >= 2 else "warning" if len(falls) == 1 else "keep")
     res["falling_models"] = falls
     res["rule"] = f"R16: a model falls when its paired lift <= -{FALL_PP:g}pp; one falls -> warning, several -> revert"
@@ -322,8 +433,9 @@ async def _run_model(model: str, jobs: list[dict], progress_cb) -> list[dict]:
             tot["n"] += 1
             if progress_cb:
                 progress_cb(model, tot["n"], len(jobs))
-            out.append({"cond": j["cond"], "query_id": j["query_id"], "rotation": j["rotation"], "letter": letter,
-                        "choice_id": j["slot_ids"]["ABCDEFGH".index(letter)] if letter else None, "error": err if raw is None else None})
+            out.append({"cond": j["cond"], "part": j["part"], "query_id": j["query_id"], "rotation": j["rotation"], "letter": letter,
+                        "choice_id": j["slot_ids"]["ABCDEFGH".index(letter)] if letter else None, "error": err if raw is None else None,
+                        "raw": None if letter else (raw or "")[:80]})
 
     await asyncio.gather(*(one(j) for j in jobs))
     usd = tot["in"] / 1e6 * PRICE[model][0] + tot["out"] / 1e6 * PRICE[model][1]
@@ -347,6 +459,7 @@ def _summarise(rows: list[dict], qids: list[str]) -> dict:
             "lift_pp": round(100 * sum(d) / len(d), 1), "p": round(sign_flip_p(d), 4),
             "up": sum(x > 0.005 for x in d), "down": sum(x < -0.005 for x in d), "queries": len(qs),
             "unparsed_rate": round(sum(r["letter"] is None for r in rows) / len(rows), 3),
+            "unparsed_examples": [r.get("raw") for r in rows if r["letter"] is None][:5],
             "per_query": {q: [round(mean[("before", q)], 3), round(mean[("after", q)], 3)] for q in qs}}
 
 
@@ -412,8 +525,8 @@ def _mock_generate(product, answers):
 def _mock_measure(jobs, model):
     rnd, out = random.Random(hash(model) % 1000), []
     for j in jobs:
-        p = 0.45 if j["cond"] == "before" else (0.6 if model != "qwen" else 0.4)
+        p = (0.45 if j["cond"] == "before" else 0.6) if j["part"] == "fit" else (0.03 if j["cond"] == "before" else 0.1)
         pick = "T" if rnd.random() < p else rnd.choice([s for s in j["slot_ids"] if s != "T"])
         letter = "ABCDEFGH"[j["slot_ids"].index(pick)]
-        out.append({"cond": j["cond"], "query_id": j["query_id"], "rotation": j["rotation"], "letter": letter, "choice_id": pick, "error": None})
+        out.append({"cond": j["cond"], "part": j["part"], "query_id": j["query_id"], "rotation": j["rotation"], "letter": letter, "choice_id": pick, "error": None})
     return out

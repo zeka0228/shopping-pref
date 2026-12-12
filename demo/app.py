@@ -9,6 +9,7 @@ Storage (user decision 2026-12-12 22:49 KST): everything stays on this PC in dem
 from __future__ import annotations
 
 import json
+import re
 import os
 import sys
 import threading
@@ -27,9 +28,19 @@ from store import LocalStore  # noqa: E402
 
 DEMO = Path(__file__).resolve().parent
 STORE = LocalStore(DEMO / "storage/demo.db")  # demo: SQLite on this PC; see store.py for the production swap
-SAMPLES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (DEMO / "samples").glob("*.json")}
+SAMPLES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (DEMO / "samples").glob("*.json") if not p.stem.endswith("_shelf")}
+# demo-only preset shelves, keyed by the source file name they belong to
+SHELVES = {"corrie_spec_sheet.pdf": json.loads((DEMO / "samples/corrie_shelf.json").read_text(encoding="utf-8"))}
 STEPS = ("questions", "diagnose", "answers", "generate", "measure")
 _progress: dict[str, dict] = {}
+PRE = DEMO / "storage/precomputed"  # user decision 2026-12-13 02:48: show pre-measured simulation numbers in the talk
+
+
+def case_key(s: dict) -> str:
+    if s["sample"]:
+        return s["sample"]
+    src = (s["steps"].get("source") or {}).get("source", "") or s["name"]
+    return re.sub(r"[^\w.-]+", "_", src.split("?")[0].rstrip("/").rsplit("/", 1)[-1] or src)[-80:]
 
 app = FastAPI(title="빠진 사실 진단 데모")
 
@@ -150,6 +161,7 @@ def run_questions(sid: str):
 def run_diagnose(sid: str):
     s = load(sid)
     r = _guard(P.diagnose, _product(s), need(s, "questions"))
+    r["risk"] = _guard(P.risk, s["page_text"], need(s, "questions"))  # before: shopper questions the page cannot answer
     save_step(sid, "diagnose", r)
     return r
 
@@ -170,16 +182,41 @@ def run_generate(sid: str, body: Answers):
     answers = [{**a, "answered_at": stamp} for a in body.answers]
     save_step(sid, "answers", {"answers": answers})
     r = _guard(P.generate, _product(s), need(s, "questions"), answers)
+    r["risk_after"] = _guard(P.risk, r["page_after"], need(s, "questions"))
     save_step(sid, "generate", r)
     return r
 
 
+@app.post("/api/sessions/{sid}/pin")
+def pin(sid: str):
+    """Store this session's simulation as the pre-measured result for its case (shown instantly in the talk)."""
+    s = load(sid)
+    m = need(s, "measure")
+    PRE.mkdir(parents=True, exist_ok=True)
+    key = case_key(s)
+    (PRE / f"{key}.json").write_text(json.dumps({**m, "pinned_from_session": sid, "page_after": s["steps"]["generate"]["page_after"]},
+                                                ensure_ascii=False), encoding="utf-8")
+    return {"pinned": key}
+
+
 @app.post("/api/sessions/{sid}/measure")
-def run_measure(sid: str):
+def run_measure(sid: str, fresh: bool = False):
     s = load(sid)
     g = need(s, "generate")
-    if s["sample"] != "T":
-        raise HTTPException(400, "the shelf check is set up for the sample jacket (T's slot on the 8-jacket shelf)")
+    pre = PRE / f"{case_key(s)}.json"
+    if pre.exists() and not fresh:  # pre-measured numbers: no model calls during the talk
+        m = json.loads(pre.read_text(encoding="utf-8"))
+        save_step(sid, "measure", {**m, "precomputed": True,
+                                   "same_page_after": m.get("page_after") == g["page_after"]})
+        _progress[sid] = {"state": "done", "done": {}, "total": None, "error": None}
+        return {"started": False, "precomputed": True}
+    qs = need(s, "questions")
+    shelf = None
+    if s["sample"] != "T":  # demo-only shelf: preset for a known sample document, else generated once and stored
+        src = (s["steps"].get("source") or {}).get("source", "")
+        preset = next((p for k, p in SHELVES.items() if src.endswith(k)), None)
+        shelf = s["steps"].get("shelf") or preset or _guard(P.build_shelf, s["name"], g["fact_sheet"], qs)
+        save_step(sid, "shelf", shelf)
     if (_progress.get(sid) or {}).get("state") == "running":
         return {"started": False, "progress": _progress[sid]}
     _progress[sid] = {"state": "running", "done": {}, "total": None, "error": None}
@@ -190,7 +227,7 @@ def run_measure(sid: str):
 
     def work():
         try:
-            r = P.measure(g["page_before"], g["page_after"], cb)
+            r = P.measure(g["page_before"], g["page_after"], cb, name=s["name"], qs=qs, sample=s["sample"] == "T", shelf=shelf)
             save_step(sid, "measure", r)
             _progress[sid]["state"] = "done"
         except Exception as e:  # noqa: BLE001
