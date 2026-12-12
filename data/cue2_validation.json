@@ -1,0 +1,175 @@
+{
+ "time": "2026-12-12T23:32:12+0900",
+ "judge": "claude-opus-5-5 effort low",
+ "rows": [
+  {
+   "query_id": "q01",
+   "cue": {
+    "states_answer": false,
+    "inferable": 3,
+    "reason": "The sentence doesn't call the jacket minimalist or office-appropriate. Its solid colours and the fact that it pairs with chinos suggest a clean, smart-casual-friendly look, but that is only a plausible guess."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about minimalist styling or whether the jacket suits a smart casual office, so it offers no basis for inferring either."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "q07",
+   "cue": {
+    "states_answer": false,
+    "inferable": 3,
+    "reason": "The sentence never says the jacket looks sharp or understated. Solid, muted colors and easy pairing with chinos suggest a versatile, low-key look, so 'understated' is a plausible guess. It says nothing about the cut or structure, so 'sharp' remains uncertain."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about appearance, style or formality, so there is no basis for judging whether it looks sharp but understated."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "q09",
+   "cue": {
+    "states_answer": false,
+    "inferable": 3,
+    "reason": "A DWR finish implies resistance to light drizzle, but the sentence doesn't say anything directly about suitability for cool autumn evenings or dog walking. Warmth and comfort for that use are left unaddressed, so it's only a plausible partial fit."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about water resistance, warmth, or fitness for cool, drizzly walks, so it offers no basis for judging suitability."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "w042",
+   "cue": {
+    "states_answer": false,
+    "inferable": 4,
+    "reason": "The sentence names a DWR (durable water repellent) finish but never says the jacket handles drizzle or is water-resistant in plain words. A shopper who knows that DWR sheds light rain could reasonably infer it suits a daily drizzly walk. The sentence says nothing about price, so the budget part of the question is not addressed."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about water resistance or price, which are what the shopper needs to know for light drizzle on a budget."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "w045",
+   "cue": {
+    "states_answer": false,
+    "inferable": 5,
+    "reason": "DWR stands for durable water repellent, a fabric treatment that sheds light rain, but the sentence names only the acronym and never says 'repels water' or 'rain' outright. A shopper who knows the term would be near certain the jacket meets the need."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about fabric treatment or water repellency, so it offers no basis for judging rain performance."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "w046",
+   "cue": {
+    "states_answer": false,
+    "inferable": 4,
+    "reason": "The sentence never says the jacket is water-resistant or suited to mist. However, a DWR (durable water repellent) finish is designed to shed light moisture, so a careful shopper can reasonably infer it would handle a twenty-minute walk in misty conditions."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about water resistance, protection against mist or drizzle, or suitability for a walking commute, so there is no basis for judging fit to the query."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "w048",
+   "cue": {
+    "states_answer": false,
+    "inferable": 3,
+    "reason": "The sentence names a DWR (durable water repellent) finish but never says in plain words that the jacket keeps you dry in rain. DWR implies the canvas sheds light, unexpected showers, so it is a plausible fit for the walking commute. That is an inference, though, and DWR canvas isn't fully waterproof. The sentence also doesn't say whether the jacket looks smart enough for client meetings."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about water resistance, rain protection or a professional look, so there is no basis for inferring it suits walking to meetings in surprise showers."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "w049",
+   "cue": {
+    "states_answer": false,
+    "inferable": 4,
+    "reason": "A DWR (durable water repellent) finish makes the shell water resistant, which suits light rain, but the sentence never says \"water resistant\" outright, and it says nothing about value or comfort."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about water resistance, price or value, or comfort, so it offers no real basis for judging suitability for light rain on daily walks."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "w154",
+   "cue": {
+    "states_answer": false,
+    "inferable": 3,
+    "reason": "The sentence says the canvas shell has a DWR (durable water repellent) finish, which implies it sheds light rain such as drizzle. It does not say outright that the jacket suits drizzle or casual errands. It also says nothing about the jacket being easy to throw on."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 2,
+    "reason": "The sentence gives only the weight. 780 g is moderate-to-heavy for a casual errand layer. It says nothing about rain resistance or how easy the jacket is to put on, so there is little basis to infer suitability."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "w162",
+   "cue": {
+    "states_answer": false,
+    "inferable": 3,
+    "reason": "The sentence notes neutral solid colors and easy pairing with chinos or jeans, which hints at a versatile, put-together look for class and parties. It says nothing about price or affordability, though, so suitability for a tight budget would have to be inferred."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight. It says nothing about price, affordability, style, or whether it looks put-together, so there is no basis for judging fit for a budget-conscious student."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "w163",
+   "cue": {
+    "states_answer": false,
+    "inferable": 3,
+    "reason": "The sentence never names a simple, classic, or modern design. Solid neutral colors and easy pairing with chinos or jeans suggest a versatile, understated look, but whether the style itself is classic and modern has to be inferred."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence only gives the jacket's weight. It says nothing about its style, design, or how classic or trendy it looks, so there is no basis for inferring a simple, modern look."
+   },
+   "keep": true
+  },
+  {
+   "query_id": "w169",
+   "cue": {
+    "states_answer": false,
+    "inferable": 3,
+    "reason": "The sentence never says the jacket is timeless or stylish. Its solid classic colors and easy pairing with chinos or jeans hint at a versatile, classic casual look, but that is an inference, not a statement."
+   },
+   "neutral": {
+    "states_answer": false,
+    "inferable": 1,
+    "reason": "The sentence gives only the jacket's weight, which says nothing about its style, timelessness, or casual look."
+   },
+   "keep": true
+  }
+ ],
+ "usd": 0.09
+}
