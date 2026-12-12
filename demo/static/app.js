@@ -113,7 +113,17 @@ function fillFromExtract(r) {
   $("import-note").innerHTML = esc(bits.join(" ")) + (img ? ` <span class="note-img">이미지 ${img}개는 읽지 않았습니다(이미지 속 사실은 추후 구축).</span>` : "");
   $("sample-note").textContent = "";
 }
+// after a PDF upload the address box shows the file and is locked; the link button becomes "초기화" (user 04:14)
+function lockForPdf(name) {
+  $("url").value = `PDF: ${name}`; $("url").readOnly = true; $("url").classList.add("locked");
+  $("fetch").textContent = "초기화"; $("fetch").dataset.mode = "reset";
+}
+function unlockUrl() {
+  $("url").value = ""; $("url").readOnly = false; $("url").classList.remove("locked");
+  $("fetch").textContent = "링크 읽기"; $("fetch").dataset.mode = "";
+}
 $("fetch").onclick = async () => {
+  if ($("fetch").dataset.mode === "reset") { unlockUrl(); return; }
   const btn = $("fetch"); busy(btn, true, "읽는 중…");
   try { fillFromExtract(await api("/api/extract", { method: "POST", body: JSON.stringify({ url: $("url").value.trim() }) })); }
   catch (e) { $("import-note").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
@@ -125,6 +135,7 @@ $("pdf").onchange = async (e) => {
   try {
     const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
     fillFromExtract(await api("/api/extract", { method: "POST", body: JSON.stringify({ pdf_b64: b64, pdf_name: f.name }) }));
+    lockForPdf(f.name);
   } catch (err) { $("import-note").innerHTML = `<span class="err">${esc(err.message)}</span>`; }
   e.target.value = "";
 };
@@ -182,27 +193,46 @@ function renderDiagnose(d, prev) {
   $("diag").innerHTML = `<h3>페이지 진단: 손님이 묻는 속성이 글에 있나</h3><div class="tags">${d.diagnosis.map((x) =>
     `<span class="tag ${x.in_page_text}" data-tip="${esc(x.fact_sheet_value)}">${label[x.in_page_text]} · ${ko(x.attribute)}</span>`).join("")}</div>`;
   const pv = Object.fromEntries((prev || []).map((a) => [a.attribute, a]));
-  $("checklist").innerHTML = `<h3>판매자 확인 질문 ${d.seller_checklist.length}개 (예/아니오/모름)</h3>` + d.seller_checklist.map((c, i) => `
-    <div class="ck" data-attr="${esc(c.attribute)}" data-q="${esc(c.question)}">
+  // one input per question kind: a value to write (brand, origin…) → text box only; a closed set → its options + 모름;
+  // otherwise 예 / 아니오 / 모름. An empty value box counts as "don't know".
+  const kind = (c) => (c.options && c.options.length ? "opt" : c.needs_value ? "val" : "yn");
+  $("checklist").innerHTML = `<h3>판매자 확인 질문 ${d.seller_checklist.length}개</h3>` + d.seller_checklist.map((c, i) => `
+    <div class="ck" data-kind="${kind(c)}" data-attr="${esc(c.attribute)}" data-q="${esc(c.question)}" data-opts="${esc(JSON.stringify((c.options || []).map((o) => o.value)))}">
       <div class="rank">${i + 1}</div>
       <div><div class="qk">${esc(c.question_ko)}</div><div class="qe">${esc(c.question)}</div>
         <div class="wt">${ko(c.attribute)}${c.weight ? ` · 묻는 질의 ${c.weight}개` : ""}</div></div>
-      <div class="seg">${["yes", "no", "unknown"].map((v) => `<label><input type="radio" name="a${i}" value="${v}"
-        ${pv[c.attribute]?.answer === v ? "checked" : ""}>${{ yes: "예", no: "아니오", unknown: "모름" }[v]}</label>`).join("")}</div>
-      <div class="warn-unk hidden">이 질문은 보충될 때까지 AI 추천에서 완전히 노출되지 않을 수 있어요. 이 속성을 묻는 손님에게는 고를 근거가 없기 때문이에요(실측: 답 문장이 없으면 선택률이 평균 3~13%로 떨어짐).</div>
-      <input class="val" placeholder="${c.needs_value ? "값을 적어 주세요 (예: 생산국, 무게, 색상)" : "보충 설명 (선택)"}" value="${esc(pv[c.attribute]?.value || "")}">
+      ${kind(c) === "val" ? "<div></div>" : `<div class="seg">${(kind(c) === "opt"
+        ? [...c.options.map((o, k) => ({ v: `opt:${k}`, t: o.label_ko || o.value, on: pv[c.attribute]?.answer === "yes" && (pv[c.attribute]?.value || "") === o.value })),
+           { v: "unknown", t: "모름", on: pv[c.attribute]?.answer === "unknown" }]
+        : ["yes", "no", "unknown"].map((v) => ({ v, t: { yes: "예", no: "아니오", unknown: "모름" }[v], on: pv[c.attribute]?.answer === v })))
+        .map((o) => `<label><input type="radio" name="a${i}" value="${o.v}" ${o.on ? "checked" : ""}>${esc(o.t)}</label>`).join("")}</div>`}
+      ${kind(c) === "val" ? `<input class="val" placeholder="값을 적어 주세요 (꼭 필요한 정보예요)" value="${esc(pv[c.attribute]?.answer === "yes" ? pv[c.attribute]?.value || "" : "")}">` : ""}
+      <div class="warn-unk hidden">${kind(c) === "val" ? "비워 두면 모름으로 처리돼요. " : ""}이 질문은 보충될 때까지 AI 추천에서 완전히 노출되지 않을 수 있어요. 이 속성을 묻는 손님에게는 고를 근거가 없기 때문이에요(실측: 답 문장이 없으면 선택률이 평균 3~13%로 떨어짐).</div>
     </div>`).join("");
   $("auto").classList.toggle("hidden", !sample);
-  const sync = (el) => el.querySelector(".warn-unk").classList.toggle("hidden", el.querySelector("input[type=radio]:checked")?.value !== "unknown");
-  document.querySelectorAll(".ck").forEach((el) => { sync(el); el.querySelectorAll("input[type=radio]").forEach((r) => r.addEventListener("change", () => sync(el))); });
+  document.querySelectorAll(".ck").forEach((el) => {
+    syncWarn(el);
+    el.querySelectorAll("input[type=radio]").forEach((r) => r.addEventListener("change", () => syncWarn(el)));
+    const v = el.querySelector(".val"); if (v) { if (v.value) el.dataset.touched = "1"; v.addEventListener("change", () => { el.dataset.touched = "1"; syncWarn(el); }); }
+  });
+}
+
+// warning: "모름" picked, or a value box left empty after the seller has been through it
+function syncWarn(el) {
+  const v = el.querySelector(".val");
+  const unk = v ? el.dataset.touched && !v.value.trim() : el.querySelector("input[type=radio]:checked")?.value === "unknown";
+  el.querySelector(".warn-unk").classList.toggle("hidden", !unk);
 }
 
 function readAnswers() {
-  return [...document.querySelectorAll(".ck")].map((el) => ({
-    attribute: el.dataset.attr, question: el.dataset.q,
-    answer: el.querySelector("input[type=radio]:checked")?.value || "unknown",
-    value: el.querySelector(".val").value.trim(),
-  }));
+  return [...document.querySelectorAll(".ck")].map((el) => {
+    const base = { attribute: el.dataset.attr, question: el.dataset.q };
+    const box = el.querySelector(".val");
+    if (box) { const t = box.value.trim(); return { ...base, answer: t ? "yes" : "unknown", value: t }; }
+    const v = el.querySelector("input[type=radio]:checked")?.value || "unknown";
+    if (v.startsWith("opt:")) return { ...base, answer: "yes", value: JSON.parse(el.dataset.opts || "[]")[+v.slice(4)] };  // the chosen option is the fact
+    return { ...base, answer: v, value: "" };
+  });
 }
 
 $("auto").onclick = async () => {
@@ -212,8 +242,13 @@ $("auto").onclick = async () => {
     const m = Object.fromEntries(r.answers.map((a) => [a.attribute, a]));
     document.querySelectorAll(".ck").forEach((el) => {
       const a = m[el.dataset.attr]; if (!a) return;
-      el.querySelector(`input[value=${a.answer}]`).checked = true; el.querySelector(".val").value = a.value || "";
-      el.querySelector(".warn-unk").classList.toggle("hidden", a.answer !== "unknown");
+      const opts = JSON.parse(el.dataset.opts || "[]"), box = el.querySelector(".val");
+      if (box) { box.value = a.answer === "yes" ? a.value || "" : ""; el.dataset.touched = "1"; }
+      else if (opts.length) {  // choice question: pick the option the answer names, if any
+        const k = a.answer === "unknown" ? -1 : opts.findIndex((o) => (a.value || "").toLowerCase().includes(o.toLowerCase()));
+        el.querySelector(k < 0 ? 'input[value="unknown"]' : `input[value="opt:${k}"]`).checked = true;
+      } else el.querySelector(`input[value=${a.answer}]`).checked = true;
+      syncWarn(el);
     });
   } catch (e) { fail($("s3"), e); }
   busy(btn, false);
@@ -223,6 +258,7 @@ $("gen").onclick = async () => {
   const btn = $("gen"); hideFrom(4); busy(btn, true, "사실 문장 만들고 검사하는 중…");
   try {
     const ans = readAnswers();
+    document.querySelectorAll(".ck").forEach((el) => { el.dataset.touched = "1"; syncWarn(el); });  // empty value boxes = 모름: warn
     const g = await api(`/api/sessions/${S.id}/generate`, { method: "POST", body: JSON.stringify({ answers: ans }) });
     S.steps.answers = { answers: ans };
     S.steps.generate = g; renderGenerate(g);

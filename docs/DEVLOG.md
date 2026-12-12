@@ -496,3 +496,17 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 
 ### 04:07 되돌림 — PR #43 (user request 04:06: "더 망가졌잖아 그냥 이전버전으로 돌려")
 - PR #43 (talk defaults for the link / PDF buttons) reverted; the PC demo worktree is back on the PR #42 merge (6c399b9). The user did not say what broke; not investigated before reverting.
+
+### 04:15 PDF 칸 잠금 (user request 04:14)
+- After a PDF upload the address box shows "PDF: <file name>" and is locked (grey, read-only); the link button turns into "초기화", which clears and unlocks the box and turns back into "링크 읽기". Nothing else changed. The browser does not expose a file's full path, so the box shows the file name.
+- Mock-mode browser run: PDF → full flow → 초기화 → link → full flow, no errors. PC check before merging (lesson from PR #43).
+
+### 04:20 확인 질문 입력 방식 (user requests 04:16, 04:17, 04:18)
+- Each checklist question now shows one kind of input, in both cases (PDF and link) and in saved-session replays:
+  - value questions (`needs_value`, e.g. brand, country of origin, weight, colours): a text box only ("값을 적어 주세요"), no 예/아니오/모름. An empty box is sent as "don't know" and shows the don't-know warning once the seller has left it empty (or presses 문장 만들기).
+  - closed-set questions (new `options` field, e.g. men's / women's / unisex): the options + 모름 as buttons, no text box; the chosen option goes in as the confirmed value.
+  - other questions: 예 / 아니오 / 모름 buttons, no text box.
+- Diagnosis schema gains required `options` [{value, label_ko}]; the demo format note asks for options on closed sets and asks value questions for the value itself. The page rules (rule prompt v0.3) are unchanged.
+- Saved sessions diagnosed before this change have no `options`, so their questions replay as value boxes or 예/아니오/모름. Pre-measured simulation results are untouched (they do not depend on the checklist screen).
+- Mock-mode browser run: PDF lock → kinds opt/val/yn rendered, answers stored as expected, measure ok, replay ok, T auto-answer fills value boxes and options; no page errors.
+- PC check (bd4ce85, real keys, browser): case 1 session 1213-042050-2ac0 (6 items: 2 options, 3 value boxes, 1 yes/no), case 2 session 1213-042226-d15e (12 items: 2 / 7 / 3); 초기화 ok; pre-measured simulation unchanged on both. Issue: in case 1 the seller-typed brand ("Brindle Peak Apparel") was stored but the generator left it out of the after page; not fixed. Miss-risk numbers vary per run (case 1 83%→30% this run vs 86%→39% in the talk script; case 2 45%→36% vs 44%→31%) because questions and coverage are re-judged; only the simulation is pinned.
