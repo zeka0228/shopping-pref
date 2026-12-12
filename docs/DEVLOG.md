@@ -458,3 +458,4 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
   - Kept as established: adding missing facts raises top-1 (all − A0 three-model mean +9.5 [5.2, 14.0]); RAG included query-asked facts more often by Haiku labels (31 vs 22 of 34, McNemar p .012, no human check).
   - 23차 is stated as "on this one product's two pages", not a general RAG effect.
   - Files: FINDINGS F23/F25/F26, rules/page_rules.md (RAG evidence lines), README section 6; vault 24차, 25차, 12, 13, 09 (future work), 00 index, copy of the re-check note.
+- 02:55 user decision recorded (02:43, relayed by the coordinator): the service RAG index uses ESCI only (VACOS stays a non-commercial research comparison); the demo turns RAG on with the ESCI index, stating that the selection-rate gain is undetermined. Added as a "결정" line next to F25's default line and the 24차 rules evidence line. No experiments or API calls. demo/ is owned by the demo thread and was not touched.
