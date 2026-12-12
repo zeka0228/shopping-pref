@@ -510,3 +510,7 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Saved sessions diagnosed before this change have no `options`, so their questions replay as value boxes or 예/아니오/모름. Pre-measured simulation results are untouched (they do not depend on the checklist screen).
 - Mock-mode browser run: PDF lock → kinds opt/val/yn rendered, answers stored as expected, measure ok, replay ok, T auto-answer fills value boxes and options; no page errors.
 - PC check (bd4ce85, real keys, browser): case 1 session 1213-042050-2ac0 (6 items: 2 options, 3 value boxes, 1 yes/no), case 2 session 1213-042226-d15e (12 items: 2 / 7 / 3); 초기화 ok; pre-measured simulation unchanged on both. Issue: in case 1 the seller-typed brand ("Brindle Peak Apparel") was stored but the generator left it out of the after page; not fixed. Miss-risk numbers vary per run (case 1 83%→30% this run vs 86%→39% in the talk script; case 2 45%→36% vs 44%→31%) because questions and coverage are re-judged; only the simulation is pinned.
+
+### 04:27 "colour" 표기 (user question 04:26)
+- Cause: the attribute prompt (ATTR_SYSTEM in demo/pipeline.py, copied from src/rag_diagnose.py) lists "colour" (British spelling) among its example attribute names, so the model names the attribute "colour". Not a data typo.
+- Fix, screen only: attribute labels and the English checklist question show "color". Stored sessions, prompts and pinned simulation results keep the model's word, so nothing measured changes. Mock browser run: 0 "colour" on screen, flow ok, no page errors.
