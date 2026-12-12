@@ -12,12 +12,12 @@ Conditions per pair (T's six sentences; competitors unchanged), 8 rotations, one
 The first three run on all 12 fixed 19차 pairs; cue and neutral on the 9 pairs that have a cue.
 
     python src/cue_check.py validate              # blind judge (Opus 5.5): cue must not state the answer, must allow inference
-    python src/cue_check.py run --model opus      # or carbon / astra; --limit N for a smoke test; --conc 4
+    python src/cue_check.py run --model opus      # or carbon / luna; --limit N for a smoke test; --conc 4
     python src/cue_check.py report
 
 Models (user: "universal, not the cheap ones"; prices from the vendor pages, 2026-12-12 23:10 KST, see DEVLOG):
 claude-opus-5-5 ($4 / $20, thinking cannot be disabled -> effort low), gemini-4-carbon ($4 / $20 incl. thinking,
-thinking level low), gpt-6.2-astra ($8 / $40, reasoning_effort low). Same prompt template and letter parsing as
+thinking level low), gpt-6-luna ($0.10 / $0.50, reasoning_effort low; user 23:01: not Astra, the OpenAI model used before). Same prompt template and letter parsing as
 cloud_check.py. Empty, refused or unparsable answers stay in the denominator. Does not modify cloud_check.py.
 Pre-registration: DEVLOG "23:30 사전 등록 — 31차" and the 31차 note.
 """
@@ -38,9 +38,9 @@ from cloud_check import PAIRS, all_queries, t_sentences  # noqa: E402
 
 CUES = ROOT / "data/cue_pairs.json"
 VALID = ROOT / "data/cue_validation.json"
-MODELS = {"opus": "claude-opus-5-5", "carbon": "gemini-4-carbon", "astra": "gpt-6.2-astra"}
-PRICE = {"opus": (4.0, 20.0), "carbon": (4.0, 20.0), "astra": (8.0, 40.0)}  # USD per 1M input / output tokens
-CAP_USD = {"opus": 6.0, "carbon": 6.0, "astra": 5.3}  # own spend guard per model (OpenAI is a $6 prepaid balance)
+MODELS = {"opus": "claude-opus-5-5", "carbon": "gemini-4-carbon", "luna": "gpt-6-luna"}
+PRICE = {"opus": (4.0, 20.0), "carbon": (4.0, 20.0), "luna": (0.10, 0.50)}  # USD per 1M input / output tokens
+CAP_USD = {"opus": 6.0, "carbon": 6.0, "luna": 2.0}  # own spend guard per model (OpenAI is a $6 prepaid balance)
 ONLY_LETTER = re.compile(r"^\W*([A-H])\W*$")
 LETTER_RE = re.compile(r"\b([A-H])\b")
 CONDS = ("original", "drop_answer", "drop_unrelated", "cue", "neutral")
@@ -122,7 +122,7 @@ async def call(model: str, prompt: str) -> tuple[str, int, int]:
         if r.stop_reason == "refusal":
             return "<refusal>", r.usage.input_tokens, r.usage.output_tokens
         return "".join(b.text for b in r.content if b.type == "text"), r.usage.input_tokens, r.usage.output_tokens
-    if model == "astra":
+    if model == "luna":
         from openai import AsyncOpenAI
         c = call.oc = getattr(call, "oc", None) or AsyncOpenAI()
         r = await c.chat.completions.create(model=MODELS[model], messages=[{"role": "user", "content": prompt}],
