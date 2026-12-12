@@ -1,0 +1,346 @@
+{
+ "kept_cue_pairs": [
+  "q01",
+  "q07",
+  "q09",
+  "w042",
+  "w045",
+  "w046",
+  "w048",
+  "w049",
+  "w154",
+  "w162",
+  "w163",
+  "w169"
+ ],
+ "opus": {
+  "calls": 480,
+  "unparsed_rate": 0.0,
+  "error_rate": 0.0,
+  "T_original_12": 0.833,
+  "drop_answer_12": {
+   "pp": -79.2,
+   "p": 0.0005,
+   "n": 12
+  },
+  "drop_unrelated_12": {
+   "pp": -6.2,
+   "p": 0.25,
+   "n": 12
+  },
+  "answer_minus_unrelated_12": {
+   "pp": -72.9,
+   "p": 0.0005,
+   "n": 12
+  },
+  "cue_pairs": {
+   "n": 11,
+   "T": {
+    "original": 0.898,
+    "drop_answer": 0.045,
+    "cue": 0.705,
+    "neutral": 0.0
+   },
+   "cue_minus_drop": {
+    "pp": 65.9,
+    "p": 0.0039,
+    "n": 11
+   },
+   "cue_minus_neutral": {
+    "pp": 70.5,
+    "p": 0.0039,
+    "n": 11
+   },
+   "neutral_minus_drop": {
+    "pp": -4.5,
+    "p": 0.25,
+    "n": 11
+   },
+   "original_minus_cue": {
+    "pp": 19.3,
+    "p": 0.0312,
+    "n": 11
+   },
+   "recovery_share": 0.773,
+   "per_pair": {
+    "q01": {
+     "original": 1.0,
+     "drop_answer": 0.25,
+     "neutral": 0.0,
+     "cue": 1.0
+    },
+    "q07": {
+     "original": 0.375,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.0
+    },
+    "q09": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.875
+    },
+    "w045": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 1.0
+    },
+    "w046": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 1.0
+    },
+    "w048": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 1.0
+    },
+    "w049": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.75
+    },
+    "w154": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 1.0
+    },
+    "w162": {
+     "original": 1.0,
+     "drop_answer": 0.125,
+     "neutral": 0.0,
+     "cue": 0.875
+    },
+    "w163": {
+     "original": 1.0,
+     "drop_answer": 0.125,
+     "neutral": 0.0,
+     "cue": 0.25
+    },
+    "w169": {
+     "original": 0.5,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.0
+    }
+   }
+  },
+  "verdict": "connects (cue recovers selection)"
+ },
+ "carbon": {
+  "calls": 480,
+  "unparsed_rate": 0.0,
+  "error_rate": 0.0,
+  "T_original_12": 0.385,
+  "drop_answer_12": {
+   "pp": -38.5,
+   "p": 0.0156,
+   "n": 12
+  },
+  "drop_unrelated_12": {
+   "pp": 1.0,
+   "p": 1.0,
+   "n": 12
+  },
+  "answer_minus_unrelated_12": {
+   "pp": -39.6,
+   "p": 0.0312,
+   "n": 12
+  },
+  "cue_pairs": {
+   "n": 6,
+   "T": {
+    "original": 0.75,
+    "drop_answer": 0.0,
+    "cue": 0.646,
+    "neutral": 0.0
+   },
+   "cue_minus_drop": {
+    "pp": 64.6,
+    "p": 0.0625,
+    "n": 6
+   },
+   "cue_minus_neutral": {
+    "pp": 64.6,
+    "p": 0.0625,
+    "n": 6
+   },
+   "neutral_minus_drop": {
+    "pp": 0.0,
+    "p": 1.0,
+    "n": 6
+   },
+   "original_minus_cue": {
+    "pp": 10.4,
+    "p": 0.25,
+    "n": 6
+   },
+   "recovery_share": 0.861,
+   "per_pair": {
+    "q01": {
+     "original": 0.375,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.0
+    },
+    "w045": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 1.0
+    },
+    "w046": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.875
+    },
+    "w048": {
+     "original": 0.75,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.75
+    },
+    "w049": {
+     "original": 0.375,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.25
+    },
+    "w154": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 1.0
+    }
+   }
+  },
+  "verdict": "inconclusive"
+ },
+ "luna": {
+  "calls": 480,
+  "unparsed_rate": 0.0,
+  "error_rate": 0.0,
+  "T_original_12": 0.427,
+  "drop_answer_12": {
+   "pp": -41.7,
+   "p": 0.0078,
+   "n": 12
+  },
+  "drop_unrelated_12": {
+   "pp": -6.2,
+   "p": 0.25,
+   "n": 12
+  },
+  "answer_minus_unrelated_12": {
+   "pp": -35.4,
+   "p": 0.0312,
+   "n": 12
+  },
+  "cue_pairs": {
+   "n": 7,
+   "T": {
+    "original": 0.696,
+    "drop_answer": 0.0,
+    "cue": 0.446,
+    "neutral": 0.018
+   },
+   "cue_minus_drop": {
+    "pp": 44.6,
+    "p": 0.0312,
+    "n": 7
+   },
+   "cue_minus_neutral": {
+    "pp": 42.9,
+    "p": 0.0312,
+    "n": 7
+   },
+   "neutral_minus_drop": {
+    "pp": 1.8,
+    "p": 1.0,
+    "n": 7
+   },
+   "original_minus_cue": {
+    "pp": 25.0,
+    "p": 0.0625,
+    "n": 7
+   },
+   "recovery_share": 0.641,
+   "per_pair": {
+    "q01": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.25
+    },
+    "w042": {
+     "original": 0.375,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.0
+    },
+    "w045": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 1.0
+    },
+    "w046": {
+     "original": 0.25,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.125
+    },
+    "w049": {
+     "original": 0.375,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.25
+    },
+    "w154": {
+     "original": 0.875,
+     "drop_answer": 0.0,
+     "neutral": 0.125,
+     "cue": 0.875
+    },
+    "w163": {
+     "original": 1.0,
+     "drop_answer": 0.0,
+     "neutral": 0.0,
+     "cue": 0.625
+    }
+   }
+  },
+  "verdict": "connects (cue recovers selection)"
+ },
+ "service_hypothesis": {
+  "S1_explicit_beats_cue_pooled": {
+   "pp": 18.8,
+   "p": 0.0001,
+   "n": 24,
+   "units": 24,
+   "met": true
+  },
+  "S2_models_disagree": {
+   "verdicts": {
+    "opus": "connects (cue recovers selection)",
+    "carbon": "inconclusive",
+    "luna": "connects (cue recovers selection)"
+   },
+   "met": false
+  },
+  "inference_unreliable": true,
+  "inference_stable": false,
+  "per_model_original_minus_cue_pp": {
+   "opus": 19.3,
+   "carbon": 10.4,
+   "luna": 25.0
+  }
+ }
+}

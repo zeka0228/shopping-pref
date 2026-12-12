@@ -1,0 +1,61 @@
+{
+ "fixed": "2026-12-12T23:20:00+0900",
+ "note": "31차 추론 단서 실험. 19차 12쌍 중 사실표만으로 '직접 답하지 않으면서 추론 가능한' 단서 문장을 만들 수 있는 9쌍. q12(배송·반품), w211·w212(세탁)는 사실표에 간접 단서가 없어 제외(실행 전 결정). cue = 답 문장 자리에 넣는 단서 문장, neutral = 같은 자리에 넣는 무관 사실 문장(자리·길이 대조군). 모든 문장은 products.json T 사실표 안의 사실만 쓴다.",
+ "neutral": "It weighs 780 g in size M.",
+ "pairs": [
+  {
+   "query_id": "q01",
+   "answer_type": "style",
+   "cue": "It comes in solid olive, navy, stone, black or rust and pairs easily with chinos or jeans.",
+   "inference": "solid colours + chinos -> understated, smart-casual"
+  },
+  {
+   "query_id": "q07",
+   "answer_type": "style",
+   "cue": "It comes in solid olive, navy, stone, black or rust and pairs easily with chinos or jeans.",
+   "inference": "solid colours + chinos -> understated, sharp enough for an interview"
+  },
+  {
+   "query_id": "q08",
+   "answer_type": "use",
+   "cue": "It is a 780 g cotton canvas layer with four exterior pockets and an interior phone pocket.",
+   "inference": "light canvas layer with pockets -> everyday wear on weekends and at work"
+  },
+  {
+   "query_id": "q06",
+   "answer_type": "material",
+   "cue": "The shell is a canvas weave, sewn in Portugal.",
+   "inference": "canvas -> cotton -> natural fibre"
+  },
+  {
+   "query_id": "q09",
+   "answer_type": "material",
+   "cue": "The canvas shell has a DWR finish.",
+   "inference": "DWR = durable water repellent -> handles drizzle"
+  },
+  {
+   "query_id": "q10",
+   "answer_type": "fit",
+   "cue": "It has a regular cut that runs true to size.",
+   "inference": "regular (not slim) cut -> room for a sweater"
+  },
+  {
+   "query_id": "w092",
+   "answer_type": "fit",
+   "cue": "It has a regular cut with room to layer a light sweater underneath.",
+   "inference": "regular cut -> standard sizing, likely fits as expected"
+  },
+  {
+   "query_id": "w094",
+   "answer_type": "fit",
+   "cue": "It has a regular cut with room to layer a light sweater underneath.",
+   "inference": "regular cut -> standard sizing, likely fits as expected"
+  },
+  {
+   "query_id": "w273",
+   "answer_type": "material",
+   "cue": "The canvas shell is cut and sewn in Portugal.",
+   "inference": "cotton canvas + EU manufacturing -> greener / more ethical than unknown origin"
+  }
+ ]
+}
