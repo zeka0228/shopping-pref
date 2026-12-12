@@ -383,3 +383,10 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
   - S2 models disagree: one model "connects" and another "does not connect" under the 31차 rule.
   - "Inference unreliable" = S1 or S2. "Inference stable" = every interpretable model has original − cue < 10pp and S1 fails → then the service's value for inferable facts is not shown, and the claim narrows to facts that are truly absent.
   - Neither → inconclusive. Reported in data/cue2_check_report.json "service_hypothesis".
+
+### 23:45 결과 — 32차 (run on the PC by the experiment thread; validate 12/12; 480 calls per model, 0 errors; $7.24; project ~$22.3)
+- Drop answer (12 pairs): Opus .833 −79.2 vs −6.2 (p .0005); Carbon .385 −38.5 vs +1.0 (p .031); Luna .427 −41.7 vs −6.2 (p .031).
+- Cue (pairs with that model's original ≥ .25): cue − drop Opus +65.9 (11, p .004) "connects"; Carbon +64.6 (6, p .063) inconclusive; Luna +44.6 (7, p .031) "connects". Recovery 77 / 86 / 64%.
+- Service hypothesis: S1 met (pooled original − cue +18.8pp, p .0001, 24 units); S2 not met → registered verdict "inference unreliable" (S1). Caveat found after the fact: the 24 units are not independent (same pair across models). Pair-level re-test (post hoc, more conservative): 12 pairs, +22.4pp, p .004 — same conclusion.
+- Post hoc by cue: DWR→drizzle mostly held (+10.7pp loss, 7 pairs); style cue lost +38.8pp (5 pairs). w045's query wording is close to "DWR" (term matching more than inference).
+- FINDINGS: new F31 (numbered after 31차 to avoid clashing with the experiment thread's F numbers); F3 points to it. Notes: 31차, 32차 실험 기록.md (shared vault).
