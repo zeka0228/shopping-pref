@@ -274,3 +274,17 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 
 ### 20:16 결과 — 13차 bf16 check (160 cells, same cells as nf4)
 - fact-pick lift bf16 +10.9 vs nf4 +11.5pp (both p < .0001), query lift sign agreement 83%; search3 best −0.1 vs +3.2pp (p .94 / .30), sign agreement 63%. Per-query T rank correlation .89–.94. nf4 puts the T share 6–9pp higher in absolute level. data/variants/v3/bf16_compare.json.
+
+### 20:23–20:30 오류 — experiment 16 first run and Qwen loading
+- Experiment 16 (recommendation): `max_new_tokens=24` was too short. Gemma wraps its JSON in a ```json fence with line breaks, so every reply was cut before the closing brace (3/3 parse errors). Stopped, 3 rows moved to runs/DISCARDED_recommendations_trunc24.jsonl, limit raised to 64, restarted 20:26.
+- Qwen3-4B (experiment 14): transformers tried to fetch a Hub kernel (kernels-community/rotary) and failed under HF_HUB_OFFLINE. I did not download kernel code; instead set USE_HUB_KERNELS=NO (plain PyTorch rotary). A CPU load test passed. Qwen runs requeued after experiment 16 (runs/gpu_queue5.sh).
+- Gemma VACOS query generation (60 texts): mean 2.7 searches, user-word coverage .28 (texts are long conversational descriptions; generated queries average 6.7 words), 0 tool errors.
+
+### 20:45 사전 등록 — Qwen shelf re-check (before scoring)
+- Qwen3-4B-Instruct-2507 nf4, fake-T shelf, 40 random judge_fit queries (seed 1213, same as the 13차 bf16 subset) × 4 QUICK rotations; fixed 13차 variants: original, facts-only, fact-pick, style S2, style S1. Main comparison: facts-only vs original — same direction and similar size as Gemma on the same cells? Letter reading checked first (median label_mass ≥ 0.9, else stop and report). src/qwen_shelf.py.
+
+### 20:36–20:45 발견 목록과 규칙 초안 (user request 20:31)
+- docs/FINDINGS.md (vault "12 발견 목록") F1–F20, rules/page_rules.md (vault "13 LLM 규칙") v0.1: English rule prompt + Korean notes + limits. Qwen and experiment 16 entries are marked "진행 중" and will be filled in.
+- Rule check (src/apply_rules.py, Sonnet 5.5, $0.20): R8 and 4 random ESCI dev targets (seed 1213). All 5 passed the fact judge; added 5–7 sentences each; seller questions 5–11. Original sentences kept 1/1, 1/1, 9/9, 18/18 and 6/7 for R8 — the R8 "miss" is my own artefact: `truth.original_sentences` appends "." to sentences that already end with ".", so the R8 input had one ".." that the model corrected to "." (no wording change). Texts stay local.
+- Note 09 got the "서비스 방향 연장선" section as dictated (coordinator 20:36).
+- GPU queue rebuilt as one ordered script (runs/gpu_queue7.sh): R8 rules version on the real shelf → Qwen queries (ESCI, VACOS) → Qwen shelf → experiment 16 with Qwen. The two waiting queue scripts (5, 6) were stopped before they ran anything.

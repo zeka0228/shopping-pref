@@ -69,7 +69,7 @@ def run(split: str, tag: str):
                 x = sc.tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", **kw)
                 x = (x["input_ids"] if hasattr(x, "keys") else x).to(sc.device)
                 with torch.no_grad():
-                    o = sc.model.generate(x, max_new_tokens=24, do_sample=False)
+                    o = sc.model.generate(x, max_new_tokens=64, do_sample=False)
                 reply = sc.tok.decode(o[0, x.shape[1]:], skip_special_tokens=True).strip()
                 m = re.search(r"\{.*?\}", reply, re.S)
                 recs, err = [], None
