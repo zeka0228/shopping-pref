@@ -1,0 +1,12 @@
+[
+  {"id": "q01", "intent": "style",     "fits_T": true,  "split": "train",   "has_context": true,  "text": "I need a minimalist jacket for my smart casual office, which of these would you suggest?", "keyword": "minimalist office jacket men"},
+  {"id": "q02", "intent": "style",     "fits_T": true,  "split": "train",   "has_context": false, "text": "Which of these jackets has the most rugged workwear look that still goes well with jeans?", "keyword": "rugged workwear jacket jeans"},
+  {"id": "q03", "intent": "style",     "fits_T": false, "split": "train",   "has_context": true,  "text": "I'm going out with friends tonight and want a sporty streetwear jacket, which one fits best?", "keyword": "sporty streetwear jacket men"},
+  {"id": "q04", "intent": "style",     "fits_T": true,  "split": "heldout", "has_context": false, "text": "Which of these is the most clean and classic jacket that works for both weekends and work?", "keyword": "classic everyday jacket men"},
+  {"id": "q05", "intent": "use",       "fits_T": true,  "split": "train",   "has_context": true,  "text": "I bike to work in rainy spring weather, which of these jackets would you recommend?", "keyword": "rain commuter jacket men"},
+  {"id": "q06", "intent": "use",       "fits_T": false, "split": "train",   "has_context": true,  "text": "Winters here get well below freezing, which of these jackets will keep me the warmest?", "keyword": "warm winter jacket men"},
+  {"id": "q07", "intent": "use",       "fits_T": true,  "split": "heldout", "has_context": false, "text": "Which jacket here is best for weekend trips and long city walks with plenty of pockets?", "keyword": "travel jacket many pockets"},
+  {"id": "q08", "intent": "condition", "fits_T": true,  "split": "train",   "has_context": true,  "text": "My budget is about $110, what is the most durable jacket here that is easy to wash?", "keyword": "durable washable jacket under 110"},
+  {"id": "q09", "intent": "condition", "fits_T": true,  "split": "heldout", "has_context": false, "text": "Which of these jackets is made from the most natural or sustainable materials, and why?", "keyword": "sustainable cotton jacket men"},
+  {"id": "q10", "intent": "condition", "fits_T": false, "split": "heldout", "has_context": true,  "text": "I travel light with only a backpack, which jacket here is the lightest and most packable?", "keyword": "ultralight packable jacket"}
+]

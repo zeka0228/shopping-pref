@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nano scorer</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+  button { font: inherit; padding: .4rem 1rem; margin-right: .5rem; }
+  #log { background: #f4f4f4; padding: .75rem; height: 260px; overflow: auto; font: 12px monospace; white-space: pre-wrap; }
+  table { border-collapse: collapse; margin-top: 1rem; } td { padding: 2px 10px; }
+</style>
+</head>
+<body>
+<h1>Gemini Nano scorer</h1>
+<p>Availability: <b id="avail">checking…</b></p>
+<p>
+  <button id="dl">Download model</button>
+  <button id="start">Start</button>
+  <button id="stop">Stop</button>
+  <span id="prog"></span>
+</p>
+<div id="log"></div>
+<table id="tbl"></table>
+
+<script>
+// Prompt API (Chrome built-in AI). Check https://developer.chrome.com/docs/ai/prompt-api
+// if names have changed. Each job gets a fresh session; output constrained to A..H.
+const LETTERS = ["A","B","C","D","E","F","G","H"];
+const SCHEMA = { type: "string", enum: LETTERS };
+const OPTS = { expectedInputs: [{ type: "text", languages: ["en"] }],
+               expectedOutputs: [{ type: "text", languages: ["en"] }] };
+let running = false;
+const $ = id => document.getElementById(id);
+const log = m => { $("log").textContent += m + "\n"; $("log").scrollTop = 1e9; };
+
+async function checkAvail() {
+  if (!("LanguageModel" in self)) { $("avail").textContent = "LanguageModel not found (see README: chrome://flags)"; return null; }
+  const a = await LanguageModel.availability(OPTS);
+  $("avail").textContent = a;
+  return a;
+}
+
+$("dl").onclick = async () => {
+  // create() needs a user gesture to start the download when status is "downloadable"
+  const s = await LanguageModel.create({ ...OPTS, monitor(m) {
+    m.addEventListener("downloadprogress", e => $("avail").textContent = `downloading ${(e.loaded * 100).toFixed(1)}%`);
+  }});
+  s.destroy();
+  await checkAvail();
+};
+
+function parseLetter(raw) {
+  try { const v = JSON.parse(raw); if (LETTERS.includes(v)) return v; } catch {}
+  const m = String(raw).toUpperCase().match(/[A-H]/);
+  return m ? m[0] : null;
+}
+
+async function runOne(job) {
+  const t0 = performance.now();
+  let raw = null, error = null, session;
+  try {
+    session = await LanguageModel.create(OPTS);
+    raw = await session.prompt(job.prompt, { responseConstraint: SCHEMA });
+  } catch (e) { error = String(e); }
+  finally { try { session && session.destroy(); } catch {} }
+  const latency_s = (performance.now() - t0) / 1000;
+  const letter = raw ? parseLetter(raw) : null;
+  await fetch("/result", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ job_id: job.job_id, raw, letter, latency_s, error }) });
+  log(`#${job.job_id} -> ${letter ?? "?"} (${latency_s.toFixed(1)}s)${error ? " ERR " + error : ""}`);
+}
+
+async function refresh() {
+  const s = await (await fetch("/status")).json();
+  $("prog").textContent = `${s.done}/${s.total} done, ${s.failed} failed`;
+  $("tbl").innerHTML = "<tr><td><b>product</b></td><td><b>share</b></td></tr>" +
+    Object.entries(s.per_product).map(([k, v]) => `<tr><td>${k}</td><td>${(v * 100).toFixed(1)}%</td></tr>`).join("");
+}
+
+$("start").onclick = async () => {
+  if ((await checkAvail()) !== "available") { log("model not available yet"); return; }
+  running = true;
+  // record model info once (also copy the version shown in chrome://on-device-internals)
+  await fetch("/model_info", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ userAgent: navigator.userAgent, recorded: new Date().toISOString() }) });
+  while (running) {
+    const job = await (await fetch("/job")).json();
+    if (job.job_id === null) { log("all jobs done"); break; }
+    await runOne(job);
+    if (job.job_id % 5 === 0) refresh();
+  }
+  running = false;
+  refresh();
+};
+$("stop").onclick = () => { running = false; log("stopping after current job"); };
+
+checkAvail(); refresh();
+</script>
+</body>
+</html>
