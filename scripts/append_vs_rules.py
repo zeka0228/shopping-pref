@@ -1,6 +1,6 @@
 """Post-hoc (not pre-registered): 'facts only' (13/19차 control_facts_only: 2 sentences appended, +18 words) vs rules v0.3 page (23차 rules_only),
 paired on the same cells per model. Gemma: judge_fit 85 x 8 (+ misfit 12). Cloud and Qwen: 40 judge_fit x 4 rotations
-(seed 1213) + 12 misfit. Writes data/more_vs_pick.json and figures/6_more_vs_pick.png."""
+(seed 1213) + 12 misfit. Writes data/append_vs_rules.json and figures/6_append_vs_rules.png."""
 import json
 import random
 import sys
@@ -61,7 +61,7 @@ fo = per_cell(read_jsonl(RUNS / "rag_t_qwen_facts_only.jsonl"))  # re-scored 00:
 ru = per_cell(read_jsonl(RUNS / "rag_t_qwen_rules_only.jsonl"))
 res["Qwen3-4B"] = {k: {"all_facts": base_lift(fo, o, ids), "rules_v03": base_lift(ru, o, ids), "rules_minus_all": comp(ru, fo, ids)}
                    for k, ids in (("fit", FIT), ("misfit", MIS))}
-(ROOT / "data/more_vs_pick.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+(ROOT / "data/append_vs_rules.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
 for m, r in res.items():
     print(m, r["fit"], "| misfit", r["misfit"]["all_facts"], r["misfit"]["rules_v03"])
 
@@ -87,9 +87,9 @@ ax.axhline(0, color="#333", lw=0.8)
 ax.set_xticks(list(xs), ms, fontsize=8.5)
 ax.set_ylim(-24, 40)
 ax.set_ylabel("원본 대비 T 선택률 변화 (%p, 맞는 질의)")
-ax.set_title("같은 사실표, 넣는 방식만 다름 (같은 칸 짝지음, 사후 비교)", fontsize=11)
+ax.set_title("끝에 덧붙이기 대 규칙판 (같은 사실표, 같은 칸 짝지음, 사후 비교)", fontsize=11)
 ax.legend(fontsize=8, frameon=False, loc="upper right")
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
 fig.tight_layout()
-fig.savefig(ROOT / "figures/6_more_vs_pick.png")
+fig.savefig(ROOT / "figures/6_append_vs_rules.png")
