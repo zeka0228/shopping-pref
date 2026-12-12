@@ -1,39 +1,41 @@
 [
  {
   "id": "R1",
-  "name": "Kesterby Wool Overshirt",
-  "price": 248.0,
-  "rating": null,
-  "reviews": null,
+  "name": "Sauvell Trucker Jacket",
+  "price": 89.99,
+  "rating": 4.3,
+  "reviews": 178,
   "sentences": [],
   "facts": {
-   "style": "field shirt / overshirt (jacket-weight)",
-   "material": "340 GSM felted merino wool, twice boiled",
-   "fit": "Classic fit",
+   "style": "trucker / denim jacket (western-inspired)",
+   "material": "heavyweight broken twill denim; sherpa lining",
+   "fit": "Regular",
    "features": [
-    "patch-and-flap chest pockets",
-    "button front closure",
-    "hand-sewn facings",
-    "cover-stitching with flat seams"
-   ],
-   "care": "Dry clean only",
-   "origin": "Imported"
+    "sherpa lining",
+    "two chest pockets with button-flap/snap closure",
+    "two side seam hand pockets",
+    "button front",
+    "spread collar",
+    "one-snap cuffs",
+    "straight bottom hem",
+    "long sleeves"
+   ]
   },
-  "n_words": 375,
+  "n_words": 120,
   "source": {
-   "domain": "www.buckmason.com",
-   "url": "https://www.buckmason.com/products/felted-field-shirt.md",
-   "fetched_at": "2026-12-12T15:24:09+09:00",
+   "domain": "www.wrangler.com",
+   "url": "https://www.wrangler.com/shop/wrangler-western-sherpa-lined-denim-jacket-74255.html?dwvar_74255_color=74255PW",
+   "fetched_at": "2026-12-12T15:34:43+09:00",
    "real_name_hidden": true
   },
   "geo_signals": {
-   "faq_or_qa": false,
-   "recommend_phrases": 1,
-   "query_style_phrases": 5,
+   "faq_or_qa": true,
+   "recommend_phrases": 0,
+   "query_style_phrases": 0,
    "bullets": 8,
    "jsonld_product": true,
-   "ai_facing_page": true,
-   "score": 13.0,
+   "ai_facing_page": false,
+   "score": 6.0,
    "note": "heuristic for reference only, not a GEO label"
   }
  },
@@ -239,34 +241,44 @@
  },
  {
   "id": "R7",
-  "name": "Trevick Waxed Field Jacket",
-  "price": 149.0,
-  "rating": 4.6,
-  "reviews": 105,
+  "name": "Quenby Hooded Jacket",
+  "price": 96.0,
+  "rating": 4.8,
+  "reviews": 152,
   "sentences": [],
   "facts": {
-   "style": "waxed cotton field jacket",
-   "material": "73% cotton/27% polyamide",
-   "fit": "Regular fit",
-   "care": "Machine wash",
-   "origin": "Imported"
+   "style": "insulated hooded jacket",
+   "material": "recycled polyester shell; synthetic fiberfill insulation",
+   "fit": "Regular; hip length",
+   "features": [
+    "insulated 3-piece hood",
+    "full-length front zipper",
+    "2 hand pockets",
+    "1 chest zip pocket",
+    "internal stuff pocket converts to travel pillow",
+    "moisture-repellent exterior",
+    "comfort to about 20°F"
+   ]
   },
-  "n_words": 24,
+  "n_words": 313,
   "source": {
-   "domain": "factory.jcrew.com",
-   "url": "https://factory.jcrew.com/p/mens/categories/clothing/jackets-and-vests/jackets/waxed-cotton-field-jacket/CM499?display=standard&fit=Classic&color_name=dark-moss&colorProductCode=CM499",
-   "fetched_at": "2026-12-12T15:30:17+09:00",
+   "domain": "www.backcountry.com",
+   "url": "https://www.backcountry.com/coalatree-camper-hooded-jacket-mens",
+   "fetched_at": "2026-12-12T15:36:13+09:00",
    "real_name_hidden": true
   },
   "geo_signals": {
-   "faq_or_qa": false,
-   "recommend_phrases": 0,
+   "faq_or_qa": true,
+   "recommend_phrases": 3,
    "query_style_phrases": 0,
-   "bullets": 6,
+   "bullets": 22,
    "jsonld_product": true,
    "ai_facing_page": false,
-   "score": 3.0,
+   "score": 10.0,
    "note": "heuristic for reference only, not a GEO label"
-  }
+  },
+  "notes": [
+   "removed retailer staff quote (review-like) on 2026-12-12 15:40 KST"
+  ]
  }
 ]

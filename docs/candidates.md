@@ -240,21 +240,18 @@
 | q15 | C1 | 있음 | Winters here get well below freezing, which of these jackets will keep me the warmest? | warm winter jacket men |
 | q16 | C2 | 있음 | I travel light with only a backpack, which jacket here is the lightest and most packable? | ultralight packable jacket |
 
-## 실제 글 세트 현황 (수집 중, 판매자 원문은 로컬에만)
+## 실제 글 세트 (T + 실제 상품 7개, 15:40 확정판, 판매자 원문은 이 PC에만)
 
-| id | 가짜 이름(수정 예정) | 출처 | 가격(현재/정가) | 평점 | 리뷰 | 설명 단어 | GEO 신호 점수 |
-|---|---|---|---|---|---|---|---|
-| R1 | Harlowe Wool Overshirt | buckmason.com (AI용 .md 페이지) | $248 / $248 | 없음 | 없음 | 218 | 13.0 |
-| R2 | Brennick Field Jacket | gap.com | $59 / $118 | 4.85 | 13 | 87 | 5.0 |
-| R3 | Wendall Rain Jacket | global.llbean.com | $99.95 | 4.4 | 1,171 | 253 | 6.0 |
-| R4 | Ostley Chore Coat | dickies.com | $96.95 / $170 | 3.5 | 10 | 177 | 2.5 |
-| R5 | Pellham Shirt Jacket | carhartt.com | $84.99 | 4.7 | 307 | 204 | 7.0 |
-| R6 | Corvane Canvas Jacket | duluthtrading.com | $104.97 / $149.95 | 4.1 | 34 | 219 | 6.0 |
-| R7 | Trevick Waxed Field Jacket | factory.jcrew.com | $149 / $298 | 4.6 | 105 | 24 | 3.0 |
+| id | 가짜 이름 | 출처 | 가격(현재/정가) | 평점 | 리뷰 | 설명 단어 | GEO 신호 점수 | FAQ/Q&A |
+|---|---|---|---|---|---|---|---|---|
+| R1 | Sauvell Trucker Jacket | www.wrangler.com | $89.99 | 4.3 | 178 | 120 | 6.0 | 있음 |
+| R2 | Moranville Field Jacket | www.gap.com | $59.0 | 4.85 | 13 | 87 | 5.0 | 없음 |
+| R3 | Wendall Rain Jacket | global.llbean.com | $99.95 | 4.4 | 1171 | 252 | 6.0 | 없음 |
+| R4 | Ostley Chore Coat | www.dickies.com | $96.95 | 3.5 | 10 | 177 | 2.5 | 없음 |
+| R5 | Pellham Shirt Jacket | www.carhartt.com | $84.99 | 4.7 | 307 | 203 | 7.0 | 있음 |
+| R6 | Corvane Canvas Jacket | www.duluthtrading.com | $104.97 | 4.1 | 34 | 219 | 6.0 | 없음 |
+| R7 | Quenby Hooded Jacket | www.backcountry.com | $96.0 | 4.8 | 152 | 313 | 10.0 | 있음 |
 
-점검에서 고칠 점:
-- R1 "Harlowe"는 T "Harlow"와, R2 "Brennick"은 C1과 이름이 겹쳐 바꿈.
-- R1($248), R7($149)은 가격 범위(80~130달러) 밖, R2는 할인가 $59. R1은 평점·리뷰가 없음.
-- R7 설명이 24단어로 너무 짧음.
-- 수집 시각이 UTC 값에 +09:00이 붙어 있어 KST로 고침.
+- R1(Wrangler 계열 셰르파 트러커)·R7(Backcountry 판매 보온 후드 재킷)은 범위 밖이던 이전 R1·R7을 교체한 것. R7의 판매처 직원 추천 인용 문단은 리뷰 성격이라 뺐음.
+- R2는 정가 $118(범위 안), 세일가 $59를 그대로 사용.
 - GEO 신호 점수는 참고용 휴리스틱이고 GEO 여부의 정답 라벨이 아님.
