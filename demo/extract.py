@@ -148,7 +148,7 @@ SYSTEM = ("You get the raw text of one product page (from a web page or a PDF), 
           "(4) not_a_product_page = true if this is not a single product's page.")
 
 
-ID_FIELDS = {"sku", "mpn", "productid", "product_id", "@id", "url", "id", "item_number", "model_number", "upc", "ean", "isbn"}
+ID_FIELDS = {"sku", "mpn", "productid", "product_id", "@id", "url", "id", "item_number", "model_number", "upc", "ean", "isbn", "commodity_code", "hs_code", "tariff_code", "barcode"}
 
 
 def _norm(s: str) -> str:
@@ -187,7 +187,7 @@ def structure(src: dict, mock: bool = False) -> dict:
     dropped = [s for s in out["description_sentences"] if s not in kept]
     facts = {}
     for f in out["facts"]:
-        k = re.sub(r"\s+", "_", f["field"].strip().lower())
+        k = re.sub(r"[^\w]+", "_", f["field"].strip().lower()).strip("_") or "fact"  # readable keys, no punctuation
         if k in ID_FIELDS or k.startswith("gtin"):  # catalogue identifiers are not product facts shoppers ask about
             continue
         facts[k] = f["value"] if k not in facts else f"{facts[k]}; {f['value']}"
