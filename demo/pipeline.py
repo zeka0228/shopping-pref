@@ -208,7 +208,8 @@ def auto_answer(checklist: list[dict], knowledge: dict) -> list[dict]:
         return _mock_auto(checklist, knowledge)
     usage = new_usage()
     r = call_json("You are the seller of a product. Answer each checklist question using ONLY the given fact sheet. "
-                  "If the sheet does not state the answer, answer 'unknown'. 'no' only when the sheet clearly says the "
+                  "If the sheet does not state the answer, answer 'unknown'. Answer 'yes' only when the sheet states exactly the asked "
+                  "property; never answer 'yes' by quoting a different attribute (material is not insulation). 'no' only when the sheet clearly says the "
                   "product lacks it or states a weaker property instead (e.g. water-repellent finish, asked waterproof). "
                   "value: the exact fact-sheet wording that supports the answer (empty for unknown).",
                   json.dumps({"fact_sheet": knowledge, "checklist": [{"attribute": c["attribute"], "question": c["question"]}

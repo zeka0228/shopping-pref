@@ -43,7 +43,7 @@ $env:DEMO_DATA_ROOT = "C:\Users\junhyuk\Documents\shopping-pref"   # .env keys, 
 | Model calls | direct API calls, keys in `.env` | queue (SQS) + workers, per-seller spend cap, keys in Secrets Manager |
 | Licences | VACOS is CC BY-NC-SA (research demo only) | VACOS removed; ESCI (Apache-2.0) + consented own search logs; Korean queries still missing (F20) |
 
-`demo/store.py` is the only storage code (`Store` interface, `LocalStore` = SQLite), so a production store replaces one file.
+Diagram for the talk: `docs/figs/service_architecture.png` (.svg). `demo/store.py` is the only storage code (`Store` interface, `LocalStore` = SQLite), so a production store replaces one file.
 
 ## Limits shown on screen
 One English men's jacket shelf; selection = which of 8 products a model picks; not sales, not web-wide discovery.
