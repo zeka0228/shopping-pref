@@ -113,26 +113,10 @@ function fillFromExtract(r) {
   $("import-note").innerHTML = esc(bits.join(" ")) + (img ? ` <span class="note-img">이미지 ${img}개는 읽지 않았습니다(이미지 속 사실은 추후 구축).</span>` : "");
   $("sample-note").textContent = "";
 }
-let DEF = null;
-api("/api/defaults").then((d) => { DEF = d; $("url").placeholder = d.url; }).catch(() => {});
 $("fetch").onclick = async () => {
-  if (!$("url").value.trim() && DEF) $("url").value = DEF.url;  // talk default: the wholesale page
   const btn = $("fetch"); busy(btn, true, "읽는 중…");
   try { fillFromExtract(await api("/api/extract", { method: "POST", body: JSON.stringify({ url: $("url").value.trim() }) })); }
   catch (e) { $("import-note").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
-  busy(btn, false);
-};
-async function uploadPdf(blob, name) {
-  $("import-note").textContent = `${name} 읽는 중…`;
-  const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(blob); });
-  fillFromExtract(await api("/api/extract", { method: "POST", body: JSON.stringify({ pdf_b64: b64, pdf_name: name }) }));
-}
-$("pdf-btn").onclick = async () => {  // talk default: the sample spec sheet, no file dialog
-  const btn = $("pdf-btn"); busy(btn, true, "읽는 중…");
-  try {
-    const r = await fetch("/api/defaults/pdf"); if (!r.ok) throw new Error("예시 PDF를 찾지 못했습니다");
-    $("url").value = ""; await uploadPdf(await r.blob(), DEF?.pdf_name || "corrie_spec_sheet.pdf");
-  } catch (err) { $("import-note").innerHTML = `<span class="err">${esc(err.message)}</span>`; }
   busy(btn, false);
 };
 $("pdf").onchange = async (e) => {
