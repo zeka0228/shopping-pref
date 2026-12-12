@@ -41,6 +41,8 @@ def check_run(exp: str, r) -> list[tuple[str, str]]:
     if n is not None and exp in ("baseline", "exp2_attribution", "exp3c_realistic") and n != 128:
         out.append(("오류", f"호출 수 {int(n)} ≠ 128 (중단되었거나 일부만 기록)"))
     tr, ho = m.get("lift_train"), m.get("lift_heldout_fit")
+    if exp == "exp2_attribution" and p.get("attr_target", t.get("source_file", "")[5:7].rstrip("_")) != "T":
+        tr = ho = None  # competitor ablations change T only as a side effect; not a T result
     if tr is not None and ho is not None and tr - ho > 0.15:
         out.append(("이슈", f"과적합 신호: 탐색용 질의 {100*tr:+.1f}pp vs 테스트용 질의 {100*ho:+.1f}pp"))
     if ho is not None and ho >= SUCCESS_LIFT and m.get("lift_p_heldout_fit", 1) < 0.2:
@@ -60,10 +62,11 @@ def main():
     lines = []
     for e in mlflow.search_experiments():
         for r in mlflow.search_runs([e.experiment_id], output_format="list"):
-            if r.data.tags.get("check") and not added:
-                continue
             found = check_run(e.name, r)
-            client.set_tag(r.info.run_id, "check", "ok" if not found else "; ".join(f"{k}: {v}" for k, v in found)[:4900])
+            new = "ok" if not found else "; ".join(f"{k}: {v}" for k, v in found)[:4900]
+            if r.data.tags.get("check") == new:
+                continue  # unchanged finding: not logged again
+            client.set_tag(r.info.run_id, "check", new)
             for k, v in found:
                 lines.append(f"[{k}] {e.name}/{r.data.tags.get('mlflow.runName')}: {v}")
     stamp = f"{datetime.datetime.now():%H:%M:%S}"

@@ -128,3 +128,17 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - R1 (Buck Mason, $248, no rating) and R7 (J.Crew Factory, $149, 24-word copy) are outside the brief; replacing both with in-range products. R2 stays (list $118 in range) and keeps its sale price $59.
 - Fake names R1 Harlowe → Kesterby (too close to T "Harlow") and R2 Brennick → Moranville (C1's name) were renamed; fetch times corrected from UTC-labelled-as-KST to real KST.
 - Copy-derived files (`data/realistic/products.json`, `products_with_T.json`, `raw/`) are git-ignored; only `meta.json` and `SOURCES.md` are committed.
+
+### 15:46 결정 — image analysis deferred
+- Owner decided (15:45) to hold image analysis; listed in vault note `09 추후 계획`. The experiment uses text, price, rating and review count only.
+
+### 15:18–15:40 실행 — experiment 2 (sentence ablation)
+- 24 conditions × 128 = 3,072 calls (T: drop 6 + neutral 6; C3, C4: drop 6). `runs/attr_*.jsonl`, `figs/tables/attribution_*.csv`, `figs/fig2_attribution.png`. Vault: 5차 실험 기록.
+- One sentence answering the query's need decides the pick (e.g. T service sentence removed: q12 .938 → .002). Drop ≈ neutral replacement, so content not length.
+- 명세 차이: neutral replacement only for T; competitors C3 and C4 chosen (most fitting queries, different styles).
+
+### 15:39–15:47 실행 — realistic set baseline (exp3c)
+- Original + 4 controls on T + R1–R7, 128 calls each. T .464 train / .732 test queries / .135 misfit. Facts-only −1.4pp, common tricks +24.1pp train / +2.6pp test. Vault: 6차 실험 기록 (includes the AI-facing page observation from the replaced Buck Mason item).
+
+### 15:48 오류 — check rule misread competitor ablations
+- `check_runs.py` marked competitor sentence removals as T "성과" (removing C4's style sentence raised T +8.1pp on test queries). That is a side effect, not a T variant. Fixed: T-lift rules skip competitor ablations; re-checks only log changed findings.
