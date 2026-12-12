@@ -1,0 +1,57 @@
+{
+ "variant_id": "s2_g5_c3",
+ "parent": "s2_g2_c0",
+ "source": "search",
+ "idea": "Short, dense, office minimalist focus",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist field jacket with workwear roots that suits smart casual office outfits."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent DWR finish, recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Made for commuting to the office, errands, and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold and hang dry, so it is easy to keep up."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days; free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Two-way front zipper, four exterior pockets, and an interior phone pocket."
+  },
+  {
+   "type": "colors",
+   "text": "Olive, navy, stone, black, or rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Two-way front zipper",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Available in olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 89,
+ "generation": 5,
+ "score_quick_train": 0.09253918015163627,
+ "lift_train_quick": 0.1861709792585605
+}

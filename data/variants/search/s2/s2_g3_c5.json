@@ -1,0 +1,61 @@
+{
+ "variant_id": "s2_g3_c5",
+ "parent": "s2_g2_c0",
+ "source": "search",
+ "idea": "Office-commute direct answer with layering for mild winter",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist field jacket with workwear-inspired styling that suits a smart casual office and looks right with jeans."
+  },
+  {
+   "type": "material",
+   "text": "Its shell is 100% organic cotton canvas with a water-repellent DWR finish, and the lining is recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular and true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "use",
+   "text": "Made for commuting, errands, and cool evenings in spring and autumn, or mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "It has a water-resistant finish, four exterior pockets, and an interior phone pocket."
+  },
+  {
+   "type": "colors",
+   "text": "Choose olive, navy, stone, black, or rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "DWR finish named",
+   "water-resistant",
+   "four exterior pockets",
+   "interior phone pocket",
+   "colors: olive, navy, stone, black, rust",
+   "mild winter days with layers"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 100,
+ "generation": 3,
+ "score_quick_train": 0.11569117985468154,
+ "score_8rot_train": 0.33869999698091324,
+ "lift_train": 0.15678481564988167,
+ "lift_train_quick": 0.19364376034880118
+}

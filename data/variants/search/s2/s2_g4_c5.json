@@ -1,0 +1,57 @@
+{
+ "variant_id": "s2_g4_c5",
+ "parent": "new",
+ "source": "search",
+ "idea": "Material-first bold ordering within sentences, natural fibers emphasized",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "Minimalist field jacket styling with a workwear-inspired feel, easy to wear with jeans."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell, finished with water-repellent DWR and lined with recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit that runs true to size and leaves room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Suits walking around town, errands, and commuting on cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days; returns are free within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Water-resistant, with a corduroy-lined collar and four exterior pockets."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Water-resistant",
+   "Corduroy-lined collar",
+   "Four exterior pockets",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 83,
+ "generation": 4,
+ "score_quick_train": -1.1456981261899608,
+ "lift_train_quick": 0.0016444482668163118
+}

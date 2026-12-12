@@ -1,0 +1,57 @@
+{
+ "variant_id": "s2_g4_c3",
+ "parent": "s2_g1_c7",
+ "source": "search",
+ "idea": "Easy-wash emphasis with workwear look",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A workwear-inspired field jacket with a minimalist look that goes well with jeans."
+  },
+  {
+   "type": "material",
+   "text": "Organic cotton canvas shell, 100% cotton, with a water-repellent DWR finish and recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "True to size in a regular fit, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Good for commuting, errands, and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Easy to care for: machine wash cold and hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, and returns are free within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket, and adjustable cuffs."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Adjustable cuffs",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 86,
+ "generation": 4,
+ "score_quick_train": -1.5203655013581656,
+ "lift_train_quick": -0.023507249679984927
+}

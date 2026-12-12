@@ -1,0 +1,56 @@
+{
+ "variant_id": "s2_g1_c3",
+ "parent": "new",
+ "source": "search",
+ "idea": "Direct answer style, short punchy sentences with water-resistant fact",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "Minimalist field jacket with a workwear-inspired design."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell, water-repellent DWR finish, recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Made for commuting, errands, and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold; hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships in 2 days with free 30-day returns."
+  },
+  {
+   "type": "features",
+   "text": "Water-resistant, with adjustable cuffs and a two-way front zipper."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Water-resistant",
+   "Adjustable cuffs and two-way front zipper",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 65,
+ "generation": 1,
+ "score_quick_train": -1.761161497903169,
+ "lift_train_quick": -0.07869943359976617
+}

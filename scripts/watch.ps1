@@ -11,11 +11,11 @@ while ($true) {
     Clear-Host
     Write-Host ("shopping-pref experiments   {0:HH:mm:ss}" -f (Get-Date)) -ForegroundColor Cyan
     $procs = Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
-        Where-Object { $_.CommandLine -match 'shopping-pref|src[\\/]' -and $_.CommandLine -match '\.py' }
+        Where-Object { $_.CommandLine -match 'shopping-pref|src[\\/]' -and $_.CommandLine -match '\.py' -and $_.CommandLine -notmatch 'nano_server|mlflow|waitress|uvicorn|huey' }
     if ($procs) {
         Write-Host "`nRunning:" -ForegroundColor Yellow
         $procs | ForEach-Object { "  " + (($_.CommandLine -split 'src[\\/]')[-1]) }
-    } else { Write-Host "`nRunning: nothing (GPU free - OK to press Start on the Nano page)" -ForegroundColor Green }
+    } else { Write-Host "`nRunning: nothing  ==>  GPU free - Nano Start 가능 (OK to press Start on the Nano page)" -ForegroundColor Green }
     $gpu = nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv,noheader 2>$null
     Write-Host "GPU: $gpu"
     Write-Host "`nNewest result files (lines = calls):" -ForegroundColor Yellow
@@ -28,6 +28,8 @@ while ($true) {
         Write-Host "`nprogress.log (last 15 lines):" -ForegroundColor Yellow
         Get-Content $log -Tail 15 -Encoding UTF8 | ForEach-Object { "  $_" }
     }
+    $cost = & (Join-Path $root ".venv\Scripts\python.exe") (Join-Path $root "scripts\cost.py") 2>$null
+    if ($cost) { Write-Host "`n$cost" -ForegroundColor Cyan }
     $chk = Join-Path $runs "checks.log"
     if (Test-Path $chk) {
         Write-Host "`nRun checks (scripts/check_runs.py, last 8):" -ForegroundColor Yellow

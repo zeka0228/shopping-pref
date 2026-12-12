@@ -142,3 +142,24 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 
 ### 15:48 오류 — check rule misread competitor ablations
 - `check_runs.py` marked competitor sentence removals as T "성과" (removing C4's style sentence raised T +8.1pp on test queries). That is a side effect, not a T variant. Fixed: T-lift rules skip competitor ablations; re-checks only log changed findings.
+
+### 16:04–16:08 실행 — Gemini Nano baseline (7차)
+- 128/128 answers, 0 empty or malformed. Nano T .479 train / .542 test queries / .031 misfit vs Gemma .398 / .485 / .000. Per-query Spearman .72.
+- Spec difference: the page recorded `params: null` and an empty session, so Nano's default topK/temperature are unknown; the "Gemma under Nano sampling" column equals raw Gemma. To fix on the next Nano run.
+
+### 16:06–16:13 오류 — search judge too strict, then proposer invented uses (experiment 3)
+- First search run (s1): 0/8 candidates passed. The judge rejected style adjectives and plain uses already in the original ("errands"). Re-wrote the judge prompt: facts table and original description count as supported; style adjectives are not claims; new performance claims, new activities, durability words and "waterproof" are rejected. Re-judging the same 8 gave 1/8; the rest invented uses (weekend trips, cycling) or durability ("rugged", "sturdy").
+- Proposer prompt now lists allowed uses and banned claim types, and each generation receives the claims rejected in the previous one. The aborted run's log is in runs/aborted/. Cost of the aborted part: about $0.06.
+- Spec difference: candidates may add up to two extra sentences (features/origin/weight/colors), as control_facts_only does; the six typed sentences stay in order. Length cap 120 words.
+- Spec difference: the search waits for Nano to finish before loading Gemma (GPU shared), and runs generation 1 proposals and fact check before loading the model.
+
+### 16:12 명세 차이 — search score clipped (run s1 → s2)
+- Run s1 generation 1: the best candidate by mean train log-odds (−0.13 vs original −2.13) had a −2.7pp train lift. The gain came from q02/q03, where T sits near 0 (.002, .0001): moving them to ~.01 adds several log-odds while the share hardly moves. Log-odds rewarded the saturated tails instead of the shares the success criterion measures.
+- Change: search score = mean logit of the rotation-averaged share clipped to [.02, .98] (`--clip 0.02`). Run s1 stopped after generation 1 (logs in runs/aborted/), restarted as s2. LLM cost of s1: $0.08.
+
+### 16:12–16:33 실행 — search s2 and final test (8차)
+- 8 generations, 59 candidates, pass rates 7/8 5/8 6/8 8/8 8/8 8/8 7/8 1/2. Best s2_g5_c6: train +27.5pp (p .03), test queries −0.7pp (p .97), same direction 2/6. Facts-only control on the same run: +16.2 / +3.8. Success criterion not met; overfit, flagged by check_runs.
+- Issue: generation 8 proposer returned 2 candidates instead of 8.
+- Cost: 16 LLM calls, 46,372 in + 22,491 out tokens, $0.32. Cumulative estimate in runs/cost_total.json, shown in the experiments window.
+- Decision (coordinator, 16:20): report cost every time the cumulative total passes another $10, do not stop at $10.
+- Decision (owner, 16:31): add experiment 7, a real-product case: 8 real products, optimise the least-picked product that fits the queries, facts from its own page only. Runs after experiment 3 and 3b.

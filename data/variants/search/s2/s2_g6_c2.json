@@ -1,0 +1,58 @@
+{
+ "variant_id": "s2_g6_c2",
+ "parent": "s2_g4_c0",
+ "source": "search",
+ "idea": "Workwear look emphasis with corduroy collar and field jacket detail",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A workwear-inspired field jacket with a minimalist look that goes well with jeans and smart casual outfits."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent DWR finish, lined with recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "It suits commuting, errands, and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry, so care is easy."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket, a corduroy-lined collar, and adjustable cuffs."
+  },
+  {
+   "type": "colors",
+   "text": "Available in olive, navy, stone, black, or rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Corduroy-lined collar",
+   "Adjustable cuffs",
+   "Available colors: olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 95,
+ "generation": 6,
+ "score_quick_train": 0.3272165486869514,
+ "lift_train_quick": 0.24197847349838733
+}

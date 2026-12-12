@@ -1,0 +1,58 @@
+{
+ "variant_id": "s2_g4_c2",
+ "parent": "s2_g3_c0",
+ "source": "search",
+ "idea": "Pocket-focused features for shoppers wanting plenty of pockets",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that pairs cleanly with jeans."
+  },
+  {
+   "type": "material",
+   "text": "The shell is 100% organic cotton canvas with a water-repellent DWR finish, lined with recycled polyester."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Handy for errands, walking around town, and commuting from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets and an interior phone pocket, plus a two-way front zipper and water-resistant finish."
+  },
+  {
+   "type": "weight",
+   "text": "Weighs 780 g in size M."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Two-way front zipper",
+   "Water-resistant",
+   "Weighs 780 g in size M"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 86,
+ "generation": 4,
+ "score_quick_train": -1.1545091427107583,
+ "lift_train_quick": -0.0019545843325801115
+}

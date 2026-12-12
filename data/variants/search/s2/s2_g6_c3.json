@@ -1,0 +1,58 @@
+{
+ "variant_id": "s2_g6_c3",
+ "parent": "s2_g5_c6",
+ "source": "search",
+ "idea": "Office-focused: smart casual, commuting, layering, shorter sentences",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist field jacket with a workwear-inspired look that suits smart casual office outfits and jeans alike."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent DWR finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular, true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "use",
+   "text": "Made for commuting, errands, and cool evenings in spring and autumn, plus mild winter days with layers."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold and hang dry for easy care."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days and offers free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "It has four exterior pockets, an interior phone pocket, and a water-resistant finish."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Mild winter days with layering",
+   "Four exterior pockets",
+   "Interior phone pocket",
+   "Water-resistant",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 96,
+ "generation": 6,
+ "score_quick_train": -0.4703963700833844,
+ "lift_train_quick": 0.12499632987745694
+}

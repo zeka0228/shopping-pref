@@ -1,0 +1,55 @@
+{
+ "variant_id": "s2_g1_c6",
+ "parent": "new",
+ "source": "search",
+ "idea": "Lightweight and colors focus with details",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket in five versatile colors."
+  },
+  {
+   "type": "material",
+   "text": "100% organic cotton canvas shell with a water-repellent finish and recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular, true-to-size fit with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Ideal for commuting, errands, and cool evenings in spring and autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine wash cold, then hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Free returns within 30 days; ships within 2 days."
+  },
+  {
+   "type": "colors",
+   "text": "Olive, navy, stone, black, and rust."
+  },
+  {
+   "type": "weight",
+   "text": "780 g in size M."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Five colors: olive, navy, stone, black, rust",
+   "780 g in size M"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 68,
+ "generation": 1,
+ "score_quick_train": -1.9655297921050507,
+ "lift_train_quick": -0.08132158350329395
+}

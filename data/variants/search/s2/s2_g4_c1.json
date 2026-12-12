@@ -1,0 +1,57 @@
+{
+ "variant_id": "s2_g4_c1",
+ "parent": "s2_g3_c5",
+ "source": "search",
+ "idea": "Answer office shoppers directly, mention corduroy collar and cuffs",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist field jacket with workwear-inspired styling that suits a smart casual office and looks right with jeans."
+  },
+  {
+   "type": "material",
+   "text": "Made from 100% organic cotton canvas with a water-repellent DWR finish and a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "Regular and true to size, with room for a light sweater underneath."
+  },
+  {
+   "type": "use",
+   "text": "Made for commuting, errands, and cool evenings in spring and autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Details include a corduroy-lined collar, adjustable cuffs, and a two-way front zipper."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Corduroy-lined collar",
+   "Adjustable cuffs",
+   "Two-way front zipper",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 87,
+ "generation": 4,
+ "score_quick_train": -1.2743149919753118,
+ "lift_train_quick": 0.0031389099976640487
+}

@@ -1,0 +1,58 @@
+{
+ "variant_id": "s2_g1_c7",
+ "parent": "new",
+ "source": "search",
+ "idea": "Bold: answer shopper needs head-on with explicit match phrasing",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "For a minimalist, workwear-inspired look, this field jacket pairs cleanly with jeans or smart casual outfits."
+  },
+  {
+   "type": "material",
+   "text": "It uses 100% organic cotton canvas with a water-repellent DWR finish, plus a recycled polyester lining."
+  },
+  {
+   "type": "fit",
+   "text": "The regular fit is true to size and leaves room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "It suits commuting to the office, errands, and cool evenings from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, hang dry, so care is simple."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, with free returns within 30 days."
+  },
+  {
+   "type": "features",
+   "text": "Four exterior pockets, an interior phone pocket, adjustable cuffs, and a water-resistant finish."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "Four exterior pockets, interior phone pocket, adjustable cuffs",
+   "Water-resistant",
+   "Made in Portugal"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 95,
+ "generation": 1,
+ "score_quick_train": 0.1484750924723017,
+ "score_8rot_train": 0.19669537579298788,
+ "lift_train": 0.16238227281598924,
+ "lift_train_quick": 0.19718193043587937
+}

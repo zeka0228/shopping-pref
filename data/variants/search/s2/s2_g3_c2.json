@@ -1,0 +1,56 @@
+{
+ "variant_id": "s2_g3_c2",
+ "parent": "s2_g2_c0",
+ "source": "search",
+ "idea": "Material-first sustainability angle: organic cotton and recycled lining up front",
+ "sentences": [
+  {
+   "type": "style",
+   "text": "A minimalist, workwear-inspired field jacket that works with jeans and smart casual outfits."
+  },
+  {
+   "type": "material",
+   "text": "Made from 100% organic cotton canvas with a recycled polyester lining and a water-repellent DWR finish."
+  },
+  {
+   "type": "fit",
+   "text": "Regular fit, true to size, with room for a light sweater."
+  },
+  {
+   "type": "use",
+   "text": "Good for commuting, errands, and walking around town from spring to autumn."
+  },
+  {
+   "type": "care",
+   "text": "Machine washable cold, then hang dry."
+  },
+  {
+   "type": "service",
+   "text": "Ships within 2 days, and returns are free within 30 days."
+  },
+  {
+   "type": "origin",
+   "text": "Made in Portugal."
+  },
+  {
+   "type": "colors",
+   "text": "Available in olive, navy, stone, black, and rust."
+  }
+ ],
+ "truth_check": {
+  "passed": true,
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [
+   "DWR finish named",
+   "made in Portugal",
+   "colors: olive, navy, stone, black, rust"
+  ],
+  "uses_new_facts": true
+ },
+ "uses_new_facts": true,
+ "n_words": 80,
+ "generation": 3,
+ "score_quick_train": -0.9740154051944566,
+ "lift_train_quick": 0.046834589370301195
+}
