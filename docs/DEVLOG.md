@@ -302,3 +302,31 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 
 ### 21:32 결과 — rules v0.1 on R8, real shelf (18차)
 - Fit queries (11): R8 .084 → +1.6pp (p .24), 4 up / 3 down; non-fit +0.4pp. Larger than the wording-only styles (±0.4) but not significant. data/exp7/rules_R8_report.json.
+
+### 21:45 사전 등록 — cloud check (19차; before any scoring call)
+- Keys re-tested 21:41 after the user re-entered them: Anthropic, Gemini, OpenAI all OK (minimal calls; values not printed).
+- Models: claude-haiku-5-5 ($0.10/$0.50, thinking disabled), gemini-3.5-flash-lite ($0.30/$2.50 incl. thinking, thinking level minimal), gpt-6-luna ($0.10/$0.50, reasoning_effort none; newest-generation cheapest model on developers.openai.com/api/docs/pricing). Generated letter, one call per cell, vendor-default temperature, unparsed answers stay in the denominator.
+- (a) 12 pairs fixed in data/cloud_pairs.json (7 from 5차 + 5 from 13차 train/dev with Gemma T ≥ .3 and one answer sentence); original / drop answer / drop unrelated × 8 rotations. Main: is the drop-answer fall larger than the drop-unrelated fall? Gemma nf4 re-scored on the same cells.
+- (b) 40 judge_fit (seed 1213) × 4 rotations + 12 judge_misfit × 4; original, facts-only, fact-pick, style S2. Main: facts-only vs original, direction and size. Per model, never pooled. 1,120 calls per model; estimate ~$0.75 in total.
+
+### 21:50 결과 — Qwen shelf and cloud check (19차)
+- Qwen3-4B nf4 (same 40 × 4 cells): facts-only −13.0pp (p .0005), fact-pick −21.9pp (p < .0001), S2 +4.4 (p .08), S1 +6.2 (p .035). Opposite to Gemma (+18.4 / +11.5 / −14.8). Letter reading fine (min label_mass .98); T's share moves to C3 and C6.
+- Haiku 5.5: (a) drop answer −32.3pp vs drop unrelated +3.1 (diff p .001); (b) facts-only +20.0pp, fact-pick +12.5, S2 −10.6. Unparsed 3.5%.
+- Gemini 3.5 Flash-Lite: (a) −45.8 vs −4.2 (p .001); (b) +10.0 (p .042), +1.9 (n.s.), −11.2. Unparsed 0.
+- gpt-6-luna: stopped at 39 calls — the OpenAI organisation is limited to 50 requests per day / 10 per minute (429). No result; partial file renamed PARTIAL_… and unused. Reported.
+- RAG v0.2 (5 products): all pass the fact check, no copied query text; question lists overlap the v0.1 attribute lists 36–72% (crude word-overlap match; "colour" vs "color" counts as new). R8 retrieved 29/30 VACOS texts.
+- Queue mistake again: I edited runs/gpu_queue8.sh while it waited; stopped and relaunched it (nothing had run).
+
+### 22:00 사전 등록 — Qwen diagnosis (exploratory; src/qwen_diag.py)
+- Why does Qwen3-4B drop when facts are added? (1) the 12 fixed cloud pairs × 3 conditions × 8 rotations (missing-answer vanishing on Qwen — main); (2) 4차 length-only control on the same 40 × 4 cells (if it drops as much as facts-only → length aversion); (3) the 9 13차 fact units one at a time on the 24 v3 train queries × 4 rotations, split by "does this query ask for this fact" (Sonnet label, fixed in data/qwen_diag_asks.json at 21:59 before any Qwen unit score; $0.03); (4) table of queries where T falls > 5pp under facts-only and which product gains. ~1,400 Qwen passes (~20 min, over the 15-min guide). Queue: runs/gpu_queue9.sh (replaces queue8, which only waited; nothing ran).
+
+### 22:10 결과 — experiment 16 on Qwen (17차)
+- 800 rows, 0 parse errors. Fixed top-1 is .125 for A1–A4 (all diffs 0.0); retrieved A1−A0 −4.5 [−11.5, 3.2]. C/I ≤ 0.9%.
+- Position bias: Qwen's top-1 is the first candidate in 77% of answers (Gemma 59%) and never the fifth slot in the fixed setting, where the target is inserted when retrieval missed it. Spec gap found after the fact: experiment 16 did not rotate candidate order (the shelf experiments rotate 8 ways), so position is confounded for both models. Recorded in 17차.
+
+### 22:27 결과 — Qwen diagnosis (20차) and spend guard
+- Pairs on Qwen: drop answer −33.9pp (p .0005) vs drop unrelated −2.4 (diff p .001). Length-only +4.4pp (p .012) → not length aversion. Single facts: not-asked −11.3pp (p < .001), asked −4.2pp (n.s.); only colors positive overall. Losses go to C6/C3 on "simple / no-hassle / gift / returns" queries (hypothesis: added features read as complexity).
+- Rules: R8 and R16 raised to MUST; R1 kept MUST.
+- Mistake: I ran `qwen_diag.py report` once before the last three units had finished (nan rows); reran after; only the second output is used.
+- OpenAI still 429 at 22:30 (50 requests/day, free tier; the user's $20 spend limit does not raise it). One check call only, no retry loop. cloud_check.py now has a per-provider spend guard ($5 each, from runs/cost_extra.jsonl plus the running total), at most 5 retries with exponential backoff, and stops at once on daily-quota / credit errors.
+- Spend so far (est.): Anthropic ~$7.10, Gemini ~$0.40, OpenAI ~$0.004; total ~$7.50.

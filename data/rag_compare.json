@@ -1,0 +1,117 @@
+[
+ {
+  "product": "R8",
+  "v01_attributes": 16,
+  "v02_questions": 18,
+  "v02_also_in_v01": 0.72,
+  "v02_only_examples": [
+   "colour",
+   "style/look/occasion versatility",
+   "brand",
+   "season/weather/activity use",
+   "price/affordability"
+  ],
+  "v01_added": 5,
+  "v02_added": 5,
+  "v01_fact_check": true,
+  "v02_fact_check": true,
+  "v01_ask_seller": 11,
+  "v02_ask_seller": 11,
+  "v02_copied_query_text": 0,
+  "v02_sources": {
+   "vacos": 29,
+   "esci": 1
+  }
+ },
+ {
+  "product": "B00JUMGPRQ",
+  "v01_attributes": 17,
+  "v02_questions": 23,
+  "v02_also_in_v01": 0.52,
+  "v02_only_examples": [
+   "warmth",
+   "colour",
+   "length",
+   "season/temperature suitability",
+   "breathability/ventilation"
+  ],
+  "v01_added": 6,
+  "v02_added": 7,
+  "v01_fact_check": true,
+  "v02_fact_check": true,
+  "v01_ask_seller": 7,
+  "v02_ask_seller": 12,
+  "v02_copied_query_text": 0,
+  "v02_sources": {
+   "esci": 15,
+   "vacos": 15
+  }
+ },
+ {
+  "product": "B06ZYBR42V",
+  "v01_attributes": 13,
+  "v02_questions": 14,
+  "v02_also_in_v01": 0.36,
+  "v02_only_examples": [
+   "colour",
+   "hood",
+   "size",
+   "weight/warmth",
+   "closures (zip/buttons)"
+  ],
+  "v01_added": 5,
+  "v02_added": 4,
+  "v01_fact_check": true,
+  "v02_fact_check": true,
+  "v01_ask_seller": 5,
+  "v02_ask_seller": 9,
+  "v02_copied_query_text": 0,
+  "v02_sources": {
+   "esci": 23,
+   "vacos": 7
+  }
+ },
+ {
+  "product": "B07MYMSDF8",
+  "v01_attributes": 17,
+  "v02_questions": 10,
+  "v02_also_in_v01": 0.6,
+  "v02_only_examples": [
+   "occasion (wedding, bridal, bridesmaid, mother of bride, guest)",
+   "formality/occasion (formal, evening, cocktail, party)",
+   "style (sexy, elegant)",
+   "colour"
+  ],
+  "v01_added": 6,
+  "v02_added": 3,
+  "v01_fact_check": true,
+  "v02_fact_check": true,
+  "v01_ask_seller": 10,
+  "v02_ask_seller": 6,
+  "v02_copied_query_text": 0,
+  "v02_sources": {
+   "esci": 30
+  }
+ },
+ {
+  "product": "B07SSRSNSW",
+  "v01_attributes": 15,
+  "v02_questions": 10,
+  "v02_also_in_v01": 0.7,
+  "v02_only_examples": [
+   "target gender/age (women, girls)",
+   "colour (white, black)",
+   "season (summer)"
+  ],
+  "v01_added": 7,
+  "v02_added": 4,
+  "v01_fact_check": true,
+  "v02_fact_check": true,
+  "v01_ask_seller": 7,
+  "v02_ask_seller": 6,
+  "v02_copied_query_text": 0,
+  "v02_sources": {
+   "esci": 30
+  }
+ }
+]

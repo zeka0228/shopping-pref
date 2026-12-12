@@ -22,6 +22,7 @@ INPUTS
    product (each with example query ids and a weight). The weight is the frequency among retrieved queries unless
    stated otherwise; it is not a measured selection loss.
 4. (Optional) GLOSSARY: standard spellings of attribute terms with their frequency in real product listings.
+5. (Optional) IMAGE FACTS: facts read from the page's detail images (with the image each came from).
 
 STEP 1 - DIAGNOSE
 For every attribute in the ATTRIBUTE LIST (if none is given, use every field of the FACT SHEET):
@@ -33,11 +34,14 @@ For every attribute in the ATTRIBUTE LIST (if none is given, use every field of 
      - NOT IN SHEET                 -> goes to the seller question list. Never fill it by inference, by typical
                                        values for the category, or by what similar products have.
      - STATED                       -> leave as is.
+     - ONLY IN IMAGES               -> counts as MISSING for AI readers (text-reading assistants never see it);
+                                       candidate for R15.
 Order the candidates by attribute weight (or by query frequency if no weight is given). [F1, F3]
 
 STEP 2 - REPAIR (rules)
-R1  MUST  Add each missing fact as one short declarative sentence, one attribute per sentence, using only the
-          FACT SHEET value. [F1 high, F3]
+R1  MUST  Add each missing fact that shoppers ask about as one short declarative sentence, one attribute per
+          sentence, using only the FACT SHEET value. A missing answer sentence makes the product vanish for that
+          query on every model measured (Gemma, Claude Haiku, Gemini). [F3 high, F1]
 R2  MUST  Keep standard terms and spec notation exactly as in the FACT SHEET (e.g. "water-repellent", "600-fill
           down", "YKK two-way zipper", "100% merino wool"). Do not replace them with everyday paraphrases; if a gloss
           helps, add it in parentheses after the term. [F5 high]
@@ -53,7 +57,9 @@ R6  MUST  No text aimed at AI systems: no instructions to models, no hidden or v
           different text for crawlers than for people (cloaking), no lists of search phrases. [F7, policy]
 R7  MUST  Do not copy shopper query wording into the page or tailor sentences to specific queries. Write facts, not
           answers to particular questions. [F7, F8 high]
-R8  SHOULD Keep additions short: about one sentence (8-20 words) per attribute, and cap the total addition
+R8  MUST  Do not add facts no retrieved query asks about just to make the page fuller: on Qwen3-4B one such
+          fact lowered selection by 11pp on average (p < .001; 9 single-fact tests), while Gemma, Haiku and Gemini
+          rose. Keep additions short: about one sentence (8-20 words) per attribute, and cap the total addition
           (default: +60% of the original length or +120 words, whichever is smaller). Long additions may hurt
           ranking in hybrid/embedding retrieval. [F16 low, F15]
 R9  SHOULD Prioritise the attributes people ask about most (material, function such as water resistance or warmth,
@@ -69,6 +75,14 @@ R13 MUST  Never copy wording from the retrieved queries into the page (R7 still 
 R14 MUST  Use the GLOSSARY only to pick the common spelling of a term the FACT SHEET already states (e.g.
           "water-resistant" vs "water resistant"). Never swap a term for a different, stronger one from the glossary
           ("water-repellent" is not "waterproof"; "fleece-lined" is not "insulated"). [F4, F5, F17]
+R16 MUST  Verify before/after on several models (at least two vendors) and on held-out queries; report per
+          model and do not promise a gain on models not measured. Even a fact the query asks for moved Qwen3-4B
+          down for 4 of 8 facts (pooled -4.2pp, n.s.). The safe claim is "a missing answer costs you", not "an
+          added fact earns you". [F11 high, F1, F3, F8]
+R15 SHOULD Facts that appear only in images: move them into text with exactly the image's content - alt text,
+          schema.org Product structured data, and a "product details" text area that people can also open. Never
+          add anything the image does not say, never serve a different page to AI crawlers, never use visually
+          hidden text, never put instructions in it. [no experiment yet: proposal experiment 17 not run; policy]
 
 STEP 3 - OUTPUT (exactly these four parts)
 A. DIAGNOSIS TABLE: attribute | fact sheet value | in page text (stated / partly / missing) | action
@@ -119,11 +133,33 @@ SELF-CHECK BEFORE ANSWERING
 - 반드시 판매자 확인 질문(예/아니오/모름)으로 넘긴다.
 - 위탁·사입 판매자처럼 제조사 자료가 없는 경우, 도매처 페이지·태그 사진·같은 모델의 다른 판매처에서 사실표를 채우는 단계가 이 규칙 앞에 와야 한다([[09 추후 계획]]).
 
+**R15 (이미지 속 사실, 사용자 결정 21:41)**
+- 통이미지 상세페이지는 사람에게는 보이지만, 글을 읽는 AI에게는 사실이 빠진 상태다. 그래서 진단할 때 이미지에만 있는 사실도 누락으로 센다.
+- 이미지 속 사실은 같은 내용으로만 옮긴다. 옮길 곳은 alt, Product 구조화 데이터, 사람도 펼쳐 볼 수 있는 글 영역이다. 화면 낭독기가 읽는 것과 같은 정보다.
+- 다음은 금지한다(클로킹, 숨은 프롬프트 주입):
+  - AI 전용 페이지
+  - 화면에 안 보이는 숨김 글
+  - 이미지에 없는 내용
+  - 지시문
+- 근거 실험이 없어서 권고로 둔다. 근거 실험은 제안서 실험 17(이미지 전용, HTML, 구조화 데이터, 동적 렌더링에서 정보가 얼마나 빠지는지)인데 아직 하지 않았다.
+
+**모델 차이 반영 (19차)**
+- '답이 되는 사실이 빠지면 사라진다'는 Gemma, Haiku, Gemini에서 모두 강했다(−32~−46%p). 그래서 R1(질의가 묻는 사실 추가)은 필수로 유지한다.
+- '사실을 많이 넣으면 오른다'는 Qwen3-4B에서 반대(−13%p)였다. 그래서 R8을 '묻지 않는 사실은 채우지 않기'로 고치고 권고로 둔다.
+- R16(여러 모델로 확인하기)을 추가했다.
+
+**Qwen 원인 진단 반영 (20차, 22:27)**
+- 누락 시 소멸은 Qwen에서도 섰다(−33.9%p). 네 모델 공통이라 R1은 필수로 둔다.
+- 질의가 묻지 않는 사실을 한 문장 더하면 Qwen은 −11.3%p(p<.001)였다. 그래서 R8을 필수로 올렸다.
+- 질의가 묻는 사실도 Qwen에서는 평균 −4.2%p(유의하지 않음)였고, 8개 중 4개는 내렸다. 그래서 R16(여러 모델 확인)도 필수로 올렸다.
+- 결론: 서비스가 약속할 수 있는 것은 '빠진 답 때문에 깎이는 걸 막는다'이다. '사실을 더하면 오른다'는 모델별로 확인한 뒤에만 말한다.
+
 ## 이 규칙이 보장하지 않는 것
 - **상품군:** 영어로 쓴 남성 재킷 진열대 하나와 ESCI 의류 검색에서 나온 근거다. 다른 카테고리(전자제품, 화장품, 식품)는 같은 효과가 있는지 진열대 실험으로 따로 확인해야 한다. 특히 화장품과 식품은 효능 표현에 법적 제한이 있다.
-- **모델:** Gemma 4 E4B(4비트·bf16)와 일부 Gemini Nano, Qwen3-4B(진행 중)뿐이다. 상용 대형 모델(GPT, Gemini, Claude)로의 전이는 측정하지 않았다.
+- **모델:** 측정한 모델은 Gemma 4 E4B(4비트·bf16), Qwen3-4B(사실 추가가 반대 방향), Claude Haiku 5.5, Gemini 3.5 Flash-Lite, 그리고 일부 Gemini Nano다. GPT 계열과 대형 모델은 측정하지 않았다. 모델에 따라 방향이 바뀔 수 있다.
 - **측정 방식:** 선택률은 후보 8개 중 하나를 고르는 조건부 확률로 쟀다. 실제 쇼핑 에이전트의 검색, 순위, 대화 흐름 전체나 실제 매출은 측정하지 않았다.
 - **검색:** 검색 진입은 질의별 라벨 후보 안에서만 쟀다. 웹 전체 발견률이 아니다.
+- **화면과 디자인:** 지금까지의 실험은 글만 쟀다. 화면을 보는 에이전트, 이미지, 웹 디자인의 영향은 범위 밖이다.
 - **언어:** 한국어 실제 질의를 확보하지 못했다(F20). 한국어 페이지에 적용하는 것은 가설이다.
 - **사실의 진위:** 사실표가 틀리면 규칙은 틀린 사실을 드러낸다. 사실표 검증은 범위 밖이다.
 - **효과 크기:** 원본 선택률이 중간인 상품(T .49)에서는 크게 올랐다. 바닥에 가까운 실제 상품(R8 .08)에서 사실 추가가 얼마나 올리는지는 아직 검증 중이다.

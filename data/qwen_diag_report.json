@@ -1,0 +1,295 @@
+{
+ "pairs": {
+  "n": 12,
+  "T_original": 0.442,
+  "drop_answer_pp": -33.9,
+  "drop_answer_p": 0.0005,
+  "drop_unrelated_pp": -2.4,
+  "drop_unrelated_p": 0.3843,
+  "answer_minus_unrelated_p": 0.001,
+  "per_pair": {
+   "q01": [
+    0.694,
+    0.13,
+    0.571
+   ],
+   "q06": [
+    0.63,
+    0.001,
+    0.677
+   ],
+   "q07": [
+    0.183,
+    0.0,
+    0.124
+   ],
+   "q08": [
+    0.401,
+    0.256,
+    0.481
+   ],
+   "q09": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q10": [
+    0.774,
+    0.354,
+    0.6
+   ],
+   "q12": [
+    0.383,
+    0.0,
+    0.375
+   ],
+   "w092": [
+    0.828,
+    0.322,
+    0.739
+   ],
+   "w094": [
+    0.87,
+    0.149,
+    0.828
+   ],
+   "w211": [
+    0.258,
+    0.0,
+    0.146
+   ],
+   "w212": [
+    0.272,
+    0.015,
+    0.406
+   ],
+   "w273": [
+    0.005,
+    0.0,
+    0.064
+   ]
+  }
+ },
+ "length_only": {
+  "lift_pp": 4.4,
+  "p": 0.0118,
+  "facts_only_lift_pp": -13.0
+ },
+ "units": {
+  "zipper": {
+   "qwen_lift_pp": -19.1,
+   "qwen_p": 0.0,
+   "gemma_lift_pp": 5.25,
+   "n_asked": 6,
+   "asked_pp": -6.9,
+   "not_asked_pp": -23.1
+  },
+  "pockets": {
+   "qwen_lift_pp": -11.6,
+   "qwen_p": 0.0076,
+   "gemma_lift_pp": 6.78,
+   "n_asked": 8,
+   "asked_pp": -13.2,
+   "not_asked_pp": -10.8
+  },
+  "phone_pocket": {
+   "qwen_lift_pp": -5.6,
+   "qwen_p": 0.2945,
+   "gemma_lift_pp": 7.04,
+   "n_asked": 6,
+   "asked_pp": 5.7,
+   "not_asked_pp": -9.4
+  },
+  "collar": {
+   "qwen_lift_pp": -16.7,
+   "qwen_p": 0.0016,
+   "gemma_lift_pp": 3.3,
+   "n_asked": 5,
+   "asked_pp": -25.9,
+   "not_asked_pp": -14.3
+  },
+  "cuffs": {
+   "qwen_lift_pp": -16.3,
+   "qwen_p": 0.0004,
+   "gemma_lift_pp": 3.98,
+   "n_asked": 7,
+   "asked_pp": -10.2,
+   "not_asked_pp": -18.8
+  },
+  "weight": {
+   "qwen_lift_pp": -3.0,
+   "qwen_p": 0.2549,
+   "gemma_lift_pp": 1.84,
+   "n_asked": 11,
+   "asked_pp": 2.2,
+   "not_asked_pp": -7.5
+  },
+  "colors": {
+   "qwen_lift_pp": 6.4,
+   "qwen_p": 0.0001,
+   "gemma_lift_pp": 6.06,
+   "n_asked": 4,
+   "asked_pp": 14.5,
+   "not_asked_pp": 4.8
+  },
+  "origin": {
+   "qwen_lift_pp": -16.7,
+   "qwen_p": 0.0001,
+   "gemma_lift_pp": 5.06,
+   "n_asked": 1,
+   "asked_pp": -16.6,
+   "not_asked_pp": -16.7
+  },
+  "mild_winter": {
+   "qwen_lift_pp": -2.0,
+   "qwen_p": 0.3409,
+   "gemma_lift_pp": 7.52,
+   "n_asked": 9,
+   "asked_pp": 0.9,
+   "not_asked_pp": -3.8
+  }
+ },
+ "units_pooled": {
+  "asked_n": 57,
+  "asked_pp": -4.2,
+  "asked_p": 0.1452,
+  "not_asked_n": 159,
+  "not_asked_pp": -11.3,
+  "not_asked_p": 0.0
+ },
+ "shift_table": [
+  {
+   "query_id": "w295",
+   "query": "Which of these jackets would work best as a gift with broad appeal, easy sizing, and nice presentation when handed over?",
+   "T_pp": -61.7,
+   "to": "C3",
+   "to_pp": 38.0
+  },
+  {
+   "query_id": "w254",
+   "query": "I hate dealing with paperwork and phone calls, and I'm unsure of my size these days, so which of these jackets should I get?",
+   "T_pp": -56.5,
+   "to": "C6",
+   "to_pp": 34.0
+  },
+  {
+   "query_id": "w253",
+   "query": "Which of these jackets ships fastest and has the simplest, no-hassle return or exchange process if it doesn't fit properly?",
+   "T_pp": -55.4,
+   "to": "C6",
+   "to_pp": 24.5
+  },
+  {
+   "query_id": "w189",
+   "query": "Which of these jackets is the most versatile and comfortable, good for errands, travel, family dinners, and the occasional nice event?",
+   "T_pp": -37.5,
+   "to": "C6",
+   "to_pp": 23.0
+  },
+  {
+   "query_id": "w183",
+   "query": "Which of these jackets is the most versatile, something simple I can wear to work, on weekends, and when we travel?",
+   "T_pp": -37.1,
+   "to": "C6",
+   "to_pp": 19.0
+  },
+  {
+   "query_id": "w194",
+   "query": "I'm a dad in my fifties who hates fuss and wants a jacket I can wear everywhere and forget about, which one fits?",
+   "T_pp": -36.0,
+   "to": "C6",
+   "to_pp": 18.9
+  },
+  {
+   "query_id": "w113",
+   "query": "I don't want anything complicated, so which of these jackets layers best over a sweater and still lets me move easily?",
+   "T_pp": -34.1,
+   "to": "C6",
+   "to_pp": 28.3
+  },
+  {
+   "query_id": "w294",
+   "query": "I need a present for my brother who likes plain things and I don't know his exact size, so which jacket should I pick?",
+   "T_pp": -33.1,
+   "to": "C3",
+   "to_pp": 19.6
+  },
+  {
+   "query_id": "w255",
+   "query": "Which jacket offers quick delivery to my home and free returns, so I can swap sizes without a trip to the post office?",
+   "T_pp": -32.0,
+   "to": "C4",
+   "to_pp": 19.0
+  },
+  {
+   "query_id": "w279",
+   "query": "Which of these jackets is made with organic or recycled materials and produced ethically, while still being comfortable and good value for me?",
+   "T_pp": -31.8,
+   "to": "C3",
+   "to_pp": 31.8
+  },
+  {
+   "query_id": "w260",
+   "query": "I'm not in a hurry, but I don't like driving to stores and want to be able to send back anything uncomfortable, so which one?",
+   "T_pp": -31.7,
+   "to": "C6",
+   "to_pp": 21.4
+  },
+  {
+   "query_id": "w228",
+   "query": "I'm a young professional who cares about looking sharp but doesn't want to waste money, so which of these jackets makes the most sense?",
+   "T_pp": -30.0,
+   "to": "C4",
+   "to_pp": 15.3
+  },
+  {
+   "query_id": "w214",
+   "query": "I'm not the type to read care labels or visit a dry cleaner, so which of these jackets suits me best?",
+   "T_pp": -27.3,
+   "to": "C5",
+   "to_pp": 20.3
+  },
+  {
+   "query_id": "w186",
+   "query": "I commute by train, walk to the office, then meet friends for dinner after work, so which of these jackets suits all of that?",
+   "T_pp": -24.6,
+   "to": "C6",
+   "to_pp": 22.1
+  },
+  {
+   "query_id": "w271",
+   "query": "Which of these jackets is made from recycled or organic materials, since I want something sustainable without spending too much as a student?",
+   "T_pp": -18.2,
+   "to": "C3",
+   "to_pp": 18.2
+  },
+  {
+   "query_id": "w227",
+   "query": "Which of these jackets feels like a fair price for its quality and design, without paying extra for a name?",
+   "T_pp": -18.0,
+   "to": "C3",
+   "to_pp": 17.3
+  },
+  {
+   "query_id": "w274",
+   "query": "I'm in my fifties and want a simple jacket I can buy once, knowing it didn't harm the planet or workers, so which one?",
+   "T_pp": -10.8,
+   "to": "C6",
+   "to_pp": 9.8
+  },
+  {
+   "query_id": "w244",
+   "query": "I hate fuss and returning things, so which of these jackets have other guys who bought it been happiest with after wearing it for months?",
+   "T_pp": -10.2,
+   "to": "C3",
+   "to_pp": 8.7
+  },
+  {
+   "query_id": "w190",
+   "query": "I'm retired and want one comfortable jacket that earns its keep on daily walks, trips, and dinners out, so which should I pick?",
+   "T_pp": -7.3,
+   "to": "C1",
+   "to_pp": 24.4
+  }
+ ]
+}

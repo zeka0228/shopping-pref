@@ -9,7 +9,7 @@ generated letter (no logprobs), same prompt template as Gemma. Pre-registration:
 
 Models (ids and prices checked 21:40 on the vendors' pages, see DEVLOG): claude-haiku-5-5 ($0.10 / $0.50 per
 1M tokens, thinking disabled), gemini-3.5-flash-lite ($0.30 / $2.50, output includes thinking; thinking level
-minimal). Temperature: vendor default (not sent). Empty, refused or unparsable answers stay in the denominator.
+minimal), gpt-6-luna ($0.10 / $0.50, reasoning_effort none; developers.openai.com/api/docs/pricing 21:45). Temperature: vendor default (not sent). Empty, refused or unparsable answers stay in the denominator.
 """
 from __future__ import annotations
 
@@ -27,8 +27,8 @@ from common import ROOT, RUNS, append_jsonl, now, progress, read_jsonl, sign_fli
 from prompt import QUICK_ROTATIONS, iter_jobs, load_products, load_queries  # noqa: E402
 
 PAIRS = ROOT / "data/cloud_pairs.json"
-MODELS = {"haiku": "claude-haiku-5-5", "gemini": "gemini-3.5-flash-lite"}
-PRICE = {"haiku": (0.10, 0.50), "gemini": (0.30, 2.50)}  # USD per 1M input / output tokens
+MODELS = {"haiku": "claude-haiku-5-5", "gemini": "gemini-3.5-flash-lite", "openai": "gpt-6-luna"}
+PRICE = {"haiku": (0.10, 0.50), "gemini": (0.30, 2.50), "openai": (0.10, 0.50)}  # USD per 1M input / output tokens
 OLD_PAIRS = [("q01", "style"), ("q07", "style"), ("q08", "use"), ("q06", "material"), ("q09", "material"),
              ("q10", "fit"), ("q12", "service")]  # 5차 big drops
 LETTER_RE = re.compile(r"\b([A-H])\b")
@@ -114,6 +114,12 @@ async def call(model: str, prompt: str) -> tuple[str, int, int]:
         if r.stop_reason == "refusal":
             return "<refusal>", r.usage.input_tokens, r.usage.output_tokens
         return "".join(b.text for b in r.content if b.type == "text"), r.usage.input_tokens, r.usage.output_tokens
+    if model == "openai":
+        from openai import AsyncOpenAI
+        c = call.oc = getattr(call, "oc", None) or AsyncOpenAI()
+        r = await c.chat.completions.create(model=MODELS[model], messages=[{"role": "user", "content": prompt}],
+                                            max_completion_tokens=16, reasoning_effort="none")
+        return r.choices[0].message.content or "", r.usage.prompt_tokens, r.usage.completion_tokens
     from google import genai
     from google.genai import types
     c = call.gc = getattr(call, "gc", None) or genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
@@ -124,6 +130,15 @@ async def call(model: str, prompt: str) -> tuple[str, int, int]:
     return r.text or "", u.prompt_token_count or 0, out_tok
 
 
+CAP_USD = {"openai": 5.0, "gemini": 5.0, "haiku": 5.0}  # own spend guard per provider (user caps: OpenAI $20, Gemini 30,000 won)
+
+
+def spent(model: str) -> float:
+    """Estimated USD already spent on this provider by cloud runs (runs/cost_extra.jsonl)."""
+    f = RUNS / "cost_extra.jsonl"
+    return sum(r["usd"] for r in read_jsonl(f) if r.get("what") == f"cloud check {model}") if f.exists() else 0.0
+
+
 async def run_async(model: str, js: list[dict], conc: int):
     out = RUNS / f"cloud_check_{model}.jsonl"
     done = set()
@@ -131,16 +146,26 @@ async def run_async(model: str, js: list[dict], conc: int):
         done = {(r["part"], r["cond"], r["query_id"], r["base_order"], r["rotation"]) for r in read_jsonl(out)}
     js = [j for j in js if (j["part"], j["cond"], j["query_id"], j["base_order"], j["rotation"]) not in done]
     sem, tot = asyncio.Semaphore(conc), {"in": 0, "out": 0, "n": 0}
+    base, halt = spent(model), {"why": None}
+    usd_now = lambda: base + tot["in"] / 1e6 * PRICE[model][0] + tot["out"] / 1e6 * PRICE[model][1]
 
     async def one(j):
         async with sem:
+            if halt["why"]:
+                return
+            if usd_now() >= CAP_USD[model]:
+                halt["why"] = f"spend guard: ${usd_now():.2f} >= ${CAP_USD[model]}"
+                return
             raw, err, ti, to = None, None, 0, 0
-            for attempt in range(6):
+            for attempt in range(6):  # first try + at most 5 retries, exponential backoff
                 try:
                     raw, ti, to = await call(model, j["prompt"])
                     break
                 except Exception as e:  # noqa: BLE001  rate limit / transient: back off
                     err = repr(e)[:200]
+                    if "per day" in err or "prepayment" in err or "insufficient_quota" in err:
+                        halt["why"] = f"quota: {err[:120]}"  # retrying cannot help; stop this provider
+                        return
                     await asyncio.sleep(min(60, 2 ** attempt + random.random()))
             m = LETTER_RE.search((raw or "").strip().upper())
             letter = m.group(1) if m else None
@@ -157,7 +182,8 @@ async def run_async(model: str, js: list[dict], conc: int):
     usd = tot["in"] / 1e6 * PRICE[model][0] + tot["out"] / 1e6 * PRICE[model][1]
     append_jsonl(RUNS / "cost_extra.jsonl", {"time": now(), "what": f"cloud check {model}", "usd": round(usd, 4),
                                             "input_tokens": tot["in"], "output_tokens": tot["out"], "calls": tot["n"]})
-    progress(f"cloud {model}: {tot['n']} calls, {tot['in']} in / {tot['out']} out tokens, ${usd:.3f}")
+    progress(f"cloud {model}: {tot['n']} calls, {tot['in']} in / {tot['out']} out tokens, ${usd:.3f}"
+             + (f"; STOPPED ({halt['why']})" if halt["why"] else ""))
 
 
 def gemma():
@@ -184,7 +210,7 @@ def t_rate(rows):
 def report():
     res = {}
     for name, f in (("gemma_nf4", RUNS / "cloud_check_gemma_a.jsonl"), ("haiku", RUNS / "cloud_check_haiku.jsonl"),
-                    ("gemini", RUNS / "cloud_check_gemini.jsonl")):
+                    ("gemini", RUNS / "cloud_check_gemini.jsonl"), ("openai", RUNS / "cloud_check_openai.jsonl")):
         if not f.exists():
             continue
         rows = read_jsonl(f)
@@ -194,7 +220,7 @@ def report():
             r["error_rate"] = round(sum(x["error"] is not None for x in rows) / len(rows), 4)
         a = {c: t_rate([x for x in rows if x["part"] == "a" and x["cond"] == c]) for c in ("original", "drop_answer", "drop_unrelated")}
         if a["original"]:
-            qs = sorted(a["original"])
+            qs = sorted(set(a["original"]) & set(a["drop_answer"]) & set(a["drop_unrelated"]))
             da = [a["drop_answer"][q] - a["original"][q] for q in qs]
             du = [a["drop_unrelated"][q] - a["original"][q] for q in qs]
             r["a"] = {"pairs": len(qs), "T_original": round(sum(a["original"].values()) / len(qs), 3),
@@ -207,7 +233,7 @@ def report():
             b = {c: t_rate([x for x in rows if x["part"] == part and x["cond"] == c]) for c in SUB_VARIANTS}
             if not b["original"]:
                 continue
-            qs = sorted(b["original"])
+            qs = sorted(set.intersection(*(set(b[c]) for c in SUB_VARIANTS)))
             r[part] = {"queries": len(qs), "T_original": round(sum(b["original"].values()) / len(qs), 3)}
             for c in list(SUB_VARIANTS)[1:]:
                 d = [b[c][q] - b["original"][q] for q in qs]
