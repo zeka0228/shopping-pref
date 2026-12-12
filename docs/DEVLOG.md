@@ -271,3 +271,6 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - Experiment 15 on generated queries (67 passed): A2/A3−A1 within ±3pp on all methods (same conclusion). New: hybrid A1−A0 −10.4pp [−17.4, −3.6] (original queries: +1.5). Exploratory, cause not checked.
 - Spec difference: runs/gpu_queue.sh was edited with sed while running; bash kept reading the old copy, so the Gemma VACOS query-generation step did not run. Will run it separately.
 - MLflow: exp14_queries, exp15_retrieval.
+
+### 20:16 결과 — 13차 bf16 check (160 cells, same cells as nf4)
+- fact-pick lift bf16 +10.9 vs nf4 +11.5pp (both p < .0001), query lift sign agreement 83%; search3 best −0.1 vs +3.2pp (p .94 / .30), sign agreement 63%. Per-query T rank correlation .89–.94. nf4 puts the T share 6–9pp higher in absolute level. data/variants/v3/bf16_compare.json.

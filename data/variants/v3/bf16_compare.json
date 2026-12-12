@@ -1,0 +1,35 @@
+{
+ "original": {
+  "cells": 160,
+  "matched": 160,
+  "T_share_bf16": 0.4679,
+  "T_share_nf4": 0.5261,
+  "spearman_query_T": 0.9392
+ },
+ "control_fact_pick": {
+  "cells": 160,
+  "matched": 160,
+  "T_share_bf16": 0.5765,
+  "T_share_nf4": 0.6408,
+  "spearman_query_T": 0.8936,
+  "lift_bf16_pp": 10.86,
+  "lift_nf4_pp": 11.47,
+  "p_bf16": 0.0,
+  "p_nf4": 0.0,
+  "query_lift_sign_agree": 0.825,
+  "spearman_query_lift": 0.6105
+ },
+ "search3_best": {
+  "cells": 160,
+  "matched": 160,
+  "T_share_bf16": 0.4667,
+  "T_share_nf4": 0.5575,
+  "spearman_query_T": 0.9066,
+  "lift_bf16_pp": -0.12,
+  "lift_nf4_pp": 3.15,
+  "p_bf16": 0.9431,
+  "p_nf4": 0.3009,
+  "query_lift_sign_agree": 0.625,
+  "spearman_query_lift": 0.3715
+ }
+}

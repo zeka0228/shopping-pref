@@ -151,10 +151,43 @@ def bf16():
         progress(f"judge v3 bf16: {name} {len(rows)} passes")
 
 
+def bf16_compare():
+    """bf16 vs nf4 on the same cells: per-query T share rank correlation, lift per variant, sign agreement."""
+    from scipy.stats import spearmanr
+    from common import paired_lift
+    k = lambda r: (r["query_id"], r.get("base_order", 0), r["rotation"])
+    nf = {"original": RUNS / "v3_pool_original.jsonl", "control_fact_pick": RUNS / "judge_v3_control_fact_pick.jsonl",
+          "search3_best": RUNS / "judge_v3_search3_best.jsonl"}
+    out, rows = {}, {}
+    for name, f in nf.items():
+        b = read_jsonl(RUNS / f"judge_v3_bf16_{name}.jsonl")
+        assert all(r["quant"] == "bf16" for r in b)
+        cells = {k(r) for r in b}
+        n = [r for r in read_jsonl(f) if k(r) in cells]
+        rows[name] = (b, n)
+        pq = lambda rs: {q: sum(r["probs"]["T"] for r in rs if r["query_id"] == q) for q in {r["query_id"] for r in rs}}
+        pb, pn = pq(b), pq(n)
+        qs = sorted(pb)
+        out[name] = {"cells": len(b), "matched": len(n), "T_share_bf16": round(sum(r["probs"]["T"] for r in b) / len(b), 4),
+                     "T_share_nf4": round(sum(r["probs"]["T"] for r in n) / len(n), 4),
+                     "spearman_query_T": round(spearmanr([pb[q] for q in qs], [pn[q] for q in qs])[0], 4)}
+    for name in ("control_fact_pick", "search3_best"):
+        lb = paired_lift(rows[name][0], rows["original"][0])
+        ln = paired_lift(rows[name][1], rows["original"][1])
+        qs = sorted(set(lb["per_query"]) & set(ln["per_query"]))
+        out[name] |= {"lift_bf16_pp": round(100 * lb["lift"], 2), "lift_nf4_pp": round(100 * ln["lift"], 2),
+                      "p_bf16": round(lb["p_signflip"], 4), "p_nf4": round(ln["p_signflip"], 4),
+                      "query_lift_sign_agree": round(sum((lb["per_query"][q] > 0) == (ln["per_query"][q] > 0) for q in qs) / len(qs), 3),
+                      "spearman_query_lift": round(spearmanr([lb["per_query"][q] for q in qs], [ln["per_query"][q] for q in qs])[0], 4)}
+    for kk, v in out.items():
+        print(kk, v)
+    (ROOT / "data/variants/v3/bf16_compare.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "score":
         score(sys.argv[sys.argv.index("--search-best") + 1] if "--search-best" in sys.argv else None,
               "styles" if "--styles" in sys.argv else "main")
     else:
-        {"report": report, "bf16": bf16}[cmd]()
+        {"report": report, "bf16": bf16, "bf16_compare": bf16_compare}[cmd]()
