@@ -434,7 +434,8 @@ async def _run_model(model: str, jobs: list[dict], progress_cb) -> list[dict]:
             if progress_cb:
                 progress_cb(model, tot["n"], len(jobs))
             out.append({"cond": j["cond"], "part": j["part"], "query_id": j["query_id"], "rotation": j["rotation"], "letter": letter,
-                        "choice_id": j["slot_ids"]["ABCDEFGH".index(letter)] if letter else None, "error": err if raw is None else None})
+                        "choice_id": j["slot_ids"]["ABCDEFGH".index(letter)] if letter else None, "error": err if raw is None else None,
+                        "raw": None if letter else (raw or "")[:80]})
 
     await asyncio.gather(*(one(j) for j in jobs))
     usd = tot["in"] / 1e6 * PRICE[model][0] + tot["out"] / 1e6 * PRICE[model][1]
@@ -458,6 +459,7 @@ def _summarise(rows: list[dict], qids: list[str]) -> dict:
             "lift_pp": round(100 * sum(d) / len(d), 1), "p": round(sign_flip_p(d), 4),
             "up": sum(x > 0.005 for x in d), "down": sum(x < -0.005 for x in d), "queries": len(qs),
             "unparsed_rate": round(sum(r["letter"] is None for r in rows) / len(rows), 3),
+            "unparsed_examples": [r.get("raw") for r in rows if r["letter"] is None][:5],
             "per_query": {q: [round(mean[("before", q)], 3), round(mean[("after", q)], 3)] for q in qs}}
 
 
