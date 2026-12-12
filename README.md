@@ -45,7 +45,7 @@ search queries on hybrid retrieval; style/meaning sentences add nothing (public 
 **6. Appending vs the rules page (post-hoc):** on the same fact sheet, the rules v0.3 page (each asked-about fact
 stated in its own sentence) beat appending two fact sentences by +9.5 (Gemma), +11.9 (Haiku), +23.9 pp (Qwen;
 Gemini +4.4, GPT +0.6). The rules page is longer (+54 vs +18 words); which factor matters cannot be separated here.
-RAG on top added nothing (23차).
+On this one product's two pages, the RAG version was not higher (23차). On 50 real products (24차), adding missing facts raised top-1 by +9.5 pp on average across three models; whether RAG picks beat LLM picks is undetermined with 50 queries (independent re-check, 2026-12-13).
 
 ![append vs rules](figures/6_append_vs_rules.png)
 
