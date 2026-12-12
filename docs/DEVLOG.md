@@ -188,3 +188,11 @@ Experiment runs are also in the MLflow dashboard (`scripts/mlflow_ui.ps1` → ht
 - New test queries h01–h06: facts-only +4.5pp (p .03, 6/6); v1 best +7.7pp (p .09, 5/6); v2 best −6.7pp (p .03, 0/6). v2 fails the success criterion. v1 passes it numerically on the new set but failed on its own test set (−0.7pp); reported as a post-hoc check only.
 - v2 best traded broad queries for the train queries that ask about the facts it added (v01 +76, v02 +78, v05 +55; q01 −19, q05 −15). The λ=2 penalty did not stop it. On the 12 train queries it is below facts-only (+21.6 vs +26.1).
 - Error fixed earlier: v2 first start failed with KeyError in train_summary (attribution has q01–q06 only).
+
+### 17:24–17:28 오류 — bf16 device map (quantization check)
+- First bf16 run: accelerate's infer_auto_device_map put the whole language model on CPU (it counted the 5.6 GB per-layer embedding against the GPU budget) and the forward failed with a cuda/cpu device mismatch in an embedding. Fixed: start from the nf4 leaf map (per-layer embedding, audio and vision towers on CPU), then move whole decoder layers, last first, to CPU until the GPU part fits 5.5 GiB. Result: decoder layers 16–41 on CPU, 5.37 GiB of bf16 weights on GPU, 1.9 s per pass (nf4: 0.4 s).
+- Setup recorded: nf4 = bitsandbytes 4-bit NF4, compute dtype bf16, lm_head and CPU modules not quantized. bf16 = no quantization, same CPU modules.
+
+### 17:42 결과 — quantization check (11차)
+- bf16 vs nf4 on 128 prompts × 3 variants: per-cell top-1 agreement 79.7% / 86.7% / 85.2% (below the 90% bar: warning), per-query T Spearman .95–.97, effect directions unchanged (v1 best overfit in both; facts-only small + in both). nf4 reads T about 4–6pp higher; bf16 slot bias favours later slots like Nano.
+- Conclusion: nf4 is a fair proxy for ordering and effect direction, not for exact shares. Whether to switch the main model to bf16 is the owner's decision. Logged to MLflow exp_quant_check.
