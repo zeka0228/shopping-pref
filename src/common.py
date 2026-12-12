@@ -148,6 +148,11 @@ def sign_flip_p(xs: list[float]) -> float:
     if not xs:
         return float("nan")
     obs = abs(sum(xs))
+    if len(xs) > 16:  # v3 (24-92 queries): exact enumeration is 2^n; Monte Carlo with 20000 seeded flips
+        import numpy as np
+        a = np.array(xs)
+        s = np.random.default_rng(1213).choice((-1.0, 1.0), size=(20000, len(xs)))
+        return float((np.abs(s @ a) >= obs - 1e-12).mean())
     hits = tot = 0
     for signs in itertools.product((1, -1), repeat=len(xs)):
         tot += 1

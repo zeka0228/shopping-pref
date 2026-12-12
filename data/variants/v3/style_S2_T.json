@@ -1,0 +1,44 @@
+{
+ "variant_id": "style_S2_T",
+ "source": "reword",
+ "style": "style_S2",
+ "sentences": [
+  {
+   "type": "free",
+   "text": "This is a simple, plain field jacket with a work-clothes feel that goes easily with chinos or jeans."
+  },
+  {
+   "type": "free",
+   "text": "The outside is 100% organic cotton canvas with a finish that sheds light rain, and the inside is lined with smooth recycled polyester."
+  },
+  {
+   "type": "free",
+   "text": "It fits true to size, with space for a light sweater underneath."
+  },
+  {
+   "type": "free",
+   "text": "Wear it for everyday errands, trips to the office, and cool evenings from early spring to autumn."
+  },
+  {
+   "type": "free",
+   "text": "Wash it in the machine on cold, then hang it to dry, and it keeps its shape."
+  },
+  {
+   "type": "free",
+   "text": "Every order goes out within two days, and returns are free for 30 days."
+  }
+ ],
+ "n_words": 101,
+ "truth_check": {
+  "passed": true,
+  "dropped_original_facts": [],
+  "rule_errors": [],
+  "unsupported_claims": [],
+  "new_facts_used": [],
+  "uses_new_facts": false
+ },
+ "uses_new_facts": false,
+ "attempts": 2,
+ "passed": true,
+ "note": "Same facts as the original, wording only; writer saw no queries or scores."
+}

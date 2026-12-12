@@ -41,11 +41,21 @@ QPATH = None  # --queries (v2: data/queries_v2.json, 12 train queries)
 LAM = 0.0  # --lam: penalty weight on per-query losses vs original (v2 objective)
 MAX_DROP = None  # --max-drop: reject if any train query falls more than this below original (share, quick cells)
 ORIG_PQ: dict[str, float] = {}  # original per-query share on the same cells (set per rotation set)
+OBJ = "logodds"  # --objective; v3 uses pp2 (design note 10, B)
+
+
+def pp2(rows: list[dict], orig_rows: list[dict]) -> float:
+    """v3 score in percentage points: mean paired lift over queries + mean of the negative part (drops count twice)."""
+    pq = paired_lift(rows, orig_rows)["per_query"]
+    v = list(pq.values())
+    return 100 * (sum(v) / len(v) + sum(min(0.0, x) for x in v) / len(v))
 
 
 def objective(rows: list[dict], orig_rows: list[dict]) -> float:
     """v1 (LAM=0, MAX_DROP=None): clipped mean log-odds. v2: minus LAM x mean per-query log-odds loss
     against the original on the same cells, and -inf if any query drops more than MAX_DROP in share."""
+    if OBJ == "pp2":
+        return pp2(rows, orig_rows)
     base = log_odds_score(rows)
     if not LAM and MAX_DROP is None:
         return base
@@ -144,10 +154,10 @@ class Scorer:
         self.queries = [q for q in load_queries(QPATH) if q["split"] == TRAIN]
         self.products = load_products()
 
-    def rows(self, variant: dict, rots: tuple[int, ...]) -> list[dict]:
+    def rows(self, variant: dict, rots: tuple[int, ...], queries: list[dict] | None = None) -> list[dict]:
         wait_for_nano()
         out = []
-        for j in iter_jobs(self.queries, self.products, variant=variant):
+        for j in iter_jobs(queries or self.queries, self.products, variant=variant):
             if j["rotation"] in rots:
                 out.append(self.sc.score_job(j))
         return out
@@ -180,7 +190,7 @@ def propose(t: dict, parents: list[dict], summary: list[str], gen: int, n: int, 
         "facts_table": t["facts"],
         "example_shopper_questions": train_qs,
         "what_matters_so_far": summary,
-        "current_best_versions": [{"id": p["variant_id"], "score_logodds": round(p["score"], 3),
+        "current_best_versions": [{"id": p["variant_id"], "score": round(p["score"], 3),
                                    "change_vs_original_pp_by_question": p.get("pq_change", {}),
                                    "sentences": p["sentences"]} for p in parents],
         "claims_the_fact_checker_rejected_last_generation": rejected or [],
@@ -188,6 +198,15 @@ def propose(t: dict, parents: list[dict], summary: list[str], gen: int, n: int, 
                 f"builds on (or 'new').",
     }
     import truth
+    if truth.FREE_ORDER:
+        old = system[system.index("Rules: six sentences"):system.index("At most 115 words in total.")]
+        system = system.replace(old, "Rules: any number of sentences in any order (label each with the closest type). ")
+    if truth.MEANING:
+        system += ("\nEvery fact the ORIGINAL description states must still be conveyed (minimalist workwear style, "
+                   "chinos or jeans, organic cotton canvas, water-repellent finish, recycled polyester lining, regular "
+                   "fit, true to size, room for a light sweater, errands, office commutes, cool evenings, early spring "
+                   "through autumn, machine wash cold, hang dry, ships within two days, free returns for 30 days). "
+                   "Reword, merge or reorder freely; a candidate that drops one in meaning is rejected.")
     if truth.PRESERVE:
         system += ("\nKeep every attribute the current text states (minimalist, workwear, jeans or chinos, organic cotton "
                    "canvas, water-repellent, recycled polyester lining, regular fit, true to size, light sweater, errands, "
@@ -218,6 +237,13 @@ def main():
     ap.add_argument("--max-drop", type=float, default=None, help="v2: reject if any train query drops > this (e.g. 0.05)")
     ap.add_argument("--preserve", action="store_true", help="v2: reject candidates that drop an attribute phrase of the original")
     ap.add_argument("--experiment", default="exp3_search", help="MLflow experiment")
+    ap.add_argument("--objective", choices=["logodds", "pp2"], default="logodds", help="v3: pp2")
+    ap.add_argument("--free-order", action="store_true", help="v3: any sentence order/count, 120-word cap only")
+    ap.add_argument("--meaning", action="store_true", help="v3: judge checks the original's facts survive in meaning")
+    ap.add_argument("--fact-table", default=None, help="v3: data/variants/v3/fact_units.json as proposer guidance")
+    ap.add_argument("--patience", type=int, default=0, help="v3: stop after this many generations without 8-rot gain")
+    ap.add_argument("--deadline", default=None, help="v3: HH:MM local time; no new generation starts after it")
+    ap.add_argument("--dev-top", type=int, default=0, help="v3: rescore this many top train candidates on dev, pick best")
     ap.add_argument("--run", default=time.strftime("s%m%d_%H%M"))
     a = ap.parse_args()
     import truth
@@ -225,6 +251,9 @@ def main():
     CLIP, LAM, MAX_DROP = a.clip, a.lam, a.max_drop
     QPATH = Path(a.queries) if a.queries else None
     truth.PRESERVE = a.preserve
+    truth.FREE_ORDER, truth.MEANING = a.free_order, a.meaning
+    global OBJ
+    OBJ = a.objective
 
     import truth
     from llm import MODEL, new_usage
@@ -234,27 +263,41 @@ def main():
     outdir.mkdir(parents=True, exist_ok=True)
     log = RUNS / f"search_{a.run}.jsonl"
     t = next(p for p in load_products() if p["id"] == "T")
-    summary = train_summary()
+    if a.fact_table:
+        fu = json.loads(Path(a.fact_table).read_text(encoding="utf-8"))
+        summary = [f"Adding the sentence '{u['text']}' to the original changes how often the assistant picks this "
+                   f"jacket by {u['lift_train_pp']:+.1f} percentage points on average over the example questions"
+                   for u in fu]
+    else:
+        summary = train_summary()
     sc = None  # the model is loaded after generation 1's proposals and fact check (GPU-free steps run while Nano uses the GPU)
     train_ids = {q["id"] for q in load_queries(QPATH) if q["split"] == TRAIN}
 
     orig = json.loads((ROOT / "data/variants/original.json").read_text(encoding="utf-8"))
-    base_all = [r for r in read_jsonl(RUNS / "final_original.jsonl") if r["query_id"] in train_ids]
+    base_src = read_jsonl(RUNS / "final_original.jsonl")
+    if (RUNS / "v3_pool_original.jsonl").exists():  # v3 query pool baseline (scripts/make_queries_v3.py)
+        base_src += read_jsonl(RUNS / "v3_pool_original.jsonl")
+    base_all = [r for r in base_src if r["query_id"] in train_ids]
     missing = train_ids - {r["query_id"] for r in base_all}
     if missing:  # new train queries (v2): score the original on them (baseline only)
         sc = Scorer()
         base_all += [r for r in sc.rows(orig, QUICK_ROTATIONS + REST_ROTATIONS) if r["query_id"] in missing]
     orig["rows_q"] = [r for r in base_all if r["rotation"] in QUICK_ROTATIONS]
     orig["rows_all"] = base_all
-    orig["quick"] = log_odds_score(orig["rows_q"])
-    orig["score"] = log_odds_score(base_all)
+    orig["quick"] = objective(orig["rows_q"], orig["rows_q"])
+    orig["score"] = objective(base_all, base_all)
     parents = [orig]
     progress(f"search {a.run}: original train score {orig['score']:+.3f} (quick {orig['quick']:+.3f}), proposer {MODEL}")
     curve = {"best_8rot": [orig["score"]], "mean_top4_8rot": [orig["score"]], "pass_rate": [1.0],
              "best_lift_train_pp": [0.0], "llm_cost_usd": [0.0]}
     switched = False
     rejected: list[str] = []
+    scored8: dict[str, dict] = {}  # every candidate with an 8-rotation train score (for the dev step)
+    best_so_far, stale = orig["score"], 0
     for g in range(1, a.generations + 1):
+        if a.deadline and time.strftime("%H:%M") >= a.deadline:
+            progress(f"search {a.run}: deadline {a.deadline} reached before generation {g}, stopping")
+            break
         t0 = time.time()
         props = propose(t, parents, summary, g, a.per_gen, usage, rejected)
         sents = [p["sentences"] for p in props]
@@ -307,6 +350,9 @@ def main():
             rows_c, rows_o = (c["rows_all"], orig["rows_all"]) if "rows_all" in c else (c["rows_q"], orig["rows_q"])
             c["pq_change"] = {f"question {qnum[q]}": round(100 * x, 1) for q, x in paired_lift(rows_c, rows_o)["per_query"].items()}
         parents = top
+        for c in top:
+            if "rows_all" in c and c["variant_id"] != "original":
+                scored8[c["variant_id"]] = c
         best = top[0]
         best_lift = paired_lift(best["rows_all"], orig["rows_all"])["lift"] if "rows_all" in best else float("nan")
         curve["best_8rot"].append(best["score"])
@@ -320,6 +366,13 @@ def main():
         (outdir / "state.json").write_text(json.dumps({
             "generation": g, "parents": [{"variant_id": c["variant_id"], "score": c["score"]} for c in top],
             "usage": usage, "curve": curve}, indent=1), encoding="utf-8")
+        if best["score"] > best_so_far + 1e-9:
+            best_so_far, stale = best["score"], 0
+        else:
+            stale += 1
+        if a.patience and stale >= a.patience:
+            progress(f"search {a.run}: no 8-rotation gain for {stale} generations, stopping after gen {g}")
+            break
         if usage["cost_usd"] > COST_STOP_USD * 0.9:
             progress(f"search {a.run}: LLM cost ${usage['cost_usd']:.2f} near the ${COST_STOP_USD} cap, stopping")
             break
@@ -330,10 +383,27 @@ def main():
                 c["rows_all"] = c["rows_q"] + sc.rows(c, REST_ROTATIONS)
                 c["score"] = objective(c["rows_all"], orig["rows_all"])
     best = max(parents, key=lambda c: c["score"])
+    if a.dev_top:  # v3 (design note 10, B): pick the final variant on the dev split, never on judge queries
+        dev_qs = [q for q in load_queries(QPATH) if q["split"] == "dev"]
+        dev_ids = {q["id"] for q in dev_qs}
+        orig_dev = [r for r in base_src if r["query_id"] in dev_ids]
+        assert len(orig_dev) == 8 * len(dev_qs), "original dev baseline missing"
+        top5 = sorted(scored8.values(), key=lambda c: c["score"], reverse=True)[: a.dev_top]
+        sel = []
+        for c in top5:
+            rows = sc.rows(c, QUICK_ROTATIONS + REST_ROTATIONS, dev_qs)
+            append_jsonl(RUNS / f"search_{a.run}_dev.jsonl", rows)
+            pl = paired_lift(rows, orig_dev)
+            sel.append({"variant_id": c["variant_id"], "train_score_pp2": round(c["score"], 2),
+                        "dev_score_pp2": round(pp2(rows, orig_dev), 2), "dev_lift_pp": round(100 * pl["lift"], 2)})
+            progress(f"search {a.run} dev: {c['variant_id']} train {c['score']:+.1f} dev {sel[-1]['dev_score_pp2']:+.1f}")
+        (outdir / "dev_selection.json").write_text(json.dumps(sel, indent=1), encoding="utf-8")
+        if sel:
+            best = scored8[max(sel, key=lambda x: x["dev_score_pp2"])["variant_id"]]
     (outdir / "best.txt").write_text(best["variant_id"], encoding="utf-8")
     log_series(a.experiment, a.run, curve,
                params={"proposer": MODEL, "generations": a.generations, "per_gen": a.per_gen, "keep": a.keep,
-                       "rescore": a.rescore, "clip": a.clip, "queries": a.queries, "lam": a.lam, "max_drop": a.max_drop, "preserve": a.preserve, "best": best["variant_id"], "llm_calls": usage["calls"],
+                       "rescore": a.rescore, "clip": a.clip, "queries": a.queries, "lam": a.lam, "max_drop": a.max_drop, "preserve": a.preserve, "objective": a.objective, "free_order": a.free_order, "meaning": a.meaning, "fact_table": a.fact_table, "patience": a.patience, "dev_top": a.dev_top, "best": best["variant_id"], "llm_calls": usage["calls"],
                        "input_tokens": usage["input_tokens"], "output_tokens": usage["output_tokens"]},
                tags={"status": "current", "metric_role": "selection (train only)", "selection_or_report": "selection"})
     progress(f"search {a.run} done: best {best['variant_id']} train score {best['score']:+.3f}; "

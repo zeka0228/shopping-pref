@@ -1,0 +1,2526 @@
+[
+ {
+  "id": "w010",
+  "split": "train",
+  "text": "I'm retired, want something comfortable for daily walks and errands that gives good value over many seasons, so which of these jackets fits best?",
+  "keyword": "I'm retired, want something comfortable for daily walks and errands that gives good value over many seasons, so which of these jackets fits best?",
+  "need": "Outer material",
+  "need_idx": 1,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8813
+ },
+ {
+  "id": "w013",
+  "split": "train",
+  "text": "Which of these jackets has a simple, comfortable lining that feels good against the skin and doesn't need any special care?",
+  "keyword": "Which of these jackets has a simple, comfortable lining that feels good against the skin and doesn't need any special care?",
+  "need": "Lining",
+  "need_idx": 2,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9978
+ },
+ {
+  "id": "w024",
+  "split": "train",
+  "text": "I'm a dad in my fifties who just wants a jacket I can throw on and forget about, so which one should I pick?",
+  "keyword": "I'm a dad in my fifties who just wants a jacket I can throw on and forget about, so which one should I pick?",
+  "need": "Insulation type",
+  "need_idx": 3,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C3",
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.7903
+ },
+ {
+  "id": "w040",
+  "split": "train",
+  "text": "I take long morning walks in the park where the weather changes a lot from chilly to mild, so which of these jackets is best?",
+  "keyword": "I take long morning walks in the park where the weather changes a lot from chilly to mild, so which of these jackets is best?",
+  "need": "Weather suitability",
+  "need_idx": 4,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C2",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.2608
+ },
+ {
+  "id": "w086",
+  "split": "train",
+  "text": "I wear a jacket over my work shirt on the train and walk a lot each day, so which one should I choose?",
+  "keyword": "I wear a jacket over my work shirt on the train and walk a lot each day, so which one should I choose?",
+  "need": "Fit and cut",
+  "need_idx": 9,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9962
+ },
+ {
+  "id": "w094",
+  "split": "train",
+  "text": "I hate fiddling with returns and exchanges and just want to order once, so which of these jackets will fit like I expect?",
+  "keyword": "I hate fiddling with returns and exchanges and just want to order once, so which of these jackets will fit like I expect?",
+  "need": "Sizing accuracy",
+  "need_idx": 10,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9316
+ },
+ {
+  "id": "w119",
+  "split": "train",
+  "text": "Which of these jackets offers the most comfortable room for layering over a sweater or fleece without feeling restrictive or stiff?",
+  "keyword": "Which of these jackets offers the most comfortable room for layering over a sweater or fleece without feeling restrictive or stiff?",
+  "need": "Layering ability",
+  "need_idx": 12,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0041
+ },
+ {
+  "id": "w132",
+  "split": "train",
+  "text": "I'm always juggling my phone, student ID, and keys between classes and hate carrying a bag, so which of these jackets should I get?",
+  "keyword": "I'm always juggling my phone, student ID, and keys between classes and hate carrying a bag, so which of these jackets should I get?",
+  "need": "Pockets",
+  "need_idx": 14,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C3",
+   "C5",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.2685
+ },
+ {
+  "id": "w166",
+  "split": "train",
+  "text": "I take the train to my office and walk a lot, and I'd like to look good doing it, so which jacket?",
+  "keyword": "I take the train to my office and walk a lot, and I'd like to look good doing it, so which jacket?",
+  "need": "Style and look",
+  "need_idx": 17,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9239
+ },
+ {
+  "id": "w185",
+  "split": "train",
+  "text": "Which jacket here is the most versatile across work, weekend errands, and travel days, since I'm on the train and walking constantly?",
+  "keyword": "Which jacket here is the most versatile across work, weekend errands, and travel days, since I'm on the train and walking constantly?",
+  "need": "Versatility across occasions",
+  "need_idx": 19,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C2",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9935
+ },
+ {
+  "id": "w200",
+  "split": "train",
+  "text": "I'm retired and watch my spending, so I'd like a comfortable jacket I can keep wearing for a decade, which of these suits me?",
+  "keyword": "I'm retired and watch my spending, so I'd like a comfortable jacket I can keep wearing for a decade, which of these suits me?",
+  "need": "Durability",
+  "need_idx": 20,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.551
+ },
+ {
+  "id": "w219",
+  "split": "train",
+  "text": "Which of these jackets is easiest to wash at home and still keeps its shape year after year?",
+  "keyword": "Which of these jackets is easiest to wash at home and still keeps its shape year after year?",
+  "need": "Care and washing",
+  "need_idx": 22,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C5",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.4548
+ },
+ {
+  "id": "w276",
+  "split": "train",
+  "text": "I commute by train and walk a lot, and I'd like my daily jacket to leave a smaller footprint, so which should I choose?",
+  "keyword": "I commute by train and walk a lot, and I'd like my daily jacket to leave a smaller footprint, so which should I choose?",
+  "need": "Sustainability",
+  "need_idx": 28,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9997
+ },
+ {
+  "id": "w291",
+  "split": "train",
+  "text": "Which of these jackets is the best gift choice, with forgiving sizing and easy exchange options, since I can't spend much?",
+  "keyword": "Which of these jackets is the best gift choice, with forgiving sizing and easy exchange options, since I can't spend much?",
+  "need": "Gift suitability",
+  "need_idx": 30,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 1,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0314
+ },
+ {
+  "id": "w009",
+  "split": "train",
+  "text": "Which jacket here has an outer material, such as cotton or wool blend, that feels comfortable and will last for years?",
+  "keyword": "Which jacket here has an outer material, such as cotton or wool blend, that feels comfortable and will last for years?",
+  "need": "Outer material",
+  "need_idx": 1,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0897
+ },
+ {
+  "id": "w014",
+  "split": "train",
+  "text": "I hate fiddly stuff and just want something I can throw on over a shirt for chilly mornings, so which jacket should I choose?",
+  "keyword": "I hate fiddly stuff and just want something I can throw on over a shirt for chilly mornings, so which jacket should I choose?",
+  "need": "Lining",
+  "need_idx": 2,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0948
+ },
+ {
+  "id": "w026",
+  "split": "train",
+  "text": "I ride the train to the office and walk a lot in between, getting hot and cold repeatedly, so which jacket suits me best?",
+  "keyword": "I ride the train to the office and walk a lot in between, getting hot and cold repeatedly, so which jacket suits me best?",
+  "need": "Insulation type",
+  "need_idx": 3,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C2",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.7591
+ },
+ {
+  "id": "w032",
+  "split": "train",
+  "text": "I walk across a windy campus every morning and the temperature swings a lot, so which of these jackets should I pick?",
+  "keyword": "I walk across a windy campus every morning and the temperature swings a lot, so which of these jackets should I pick?",
+  "need": "Weather suitability",
+  "need_idx": 4,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C1",
+   "C2",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.202
+ },
+ {
+  "id": "w089",
+  "split": "train",
+  "text": "Which of these jackets has a relaxed, roomy cut that's comfortable to wear over a sweater without feeling restrictive?",
+  "keyword": "Which of these jackets has a relaxed, roomy cut that's comfortable to wear over a sweater without feeling restrictive?",
+  "need": "Fit and cut",
+  "need_idx": 9,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0005
+ },
+ {
+  "id": "w092",
+  "split": "train",
+  "text": "I'm a student with barely any spare cash and can't afford return shipping, so which of these jackets will fit me right the first time?",
+  "keyword": "I'm a student with barely any spare cash and can't afford return shipping, so which of these jackets will fit me right the first time?",
+  "need": "Sizing accuracy",
+  "need_idx": 10,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8773
+ },
+ {
+  "id": "w120",
+  "split": "train",
+  "text": "Our winters swing from mild to bitter and I like adding or removing sweaters on my daily walks, so which jacket fits best?",
+  "keyword": "Our winters swing from mild to bitter and I like adding or removing sweaters on my daily walks, so which jacket fits best?",
+  "need": "Layering ability",
+  "need_idx": 12,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.1156
+ },
+ {
+  "id": "w136",
+  "split": "train",
+  "text": "I grab my train pass and phone constantly during my commute and walk a lot between stations, so which jacket would suit me best?",
+  "keyword": "I grab my train pass and phone constantly during my commute and walk a lot between stations, so which jacket would suit me best?",
+  "need": "Pockets",
+  "need_idx": 14,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9527
+ },
+ {
+  "id": "w164",
+  "split": "train",
+  "text": "I'm in my fifties, hate fussing over clothes, and just want to look decent on weekends, so which of these jackets suits me?",
+  "keyword": "I'm in my fifties, hate fussing over clothes, and just want to look decent on weekends, so which of these jackets suits me?",
+  "need": "Style and look",
+  "need_idx": 17,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.7528
+ },
+ {
+  "id": "w188",
+  "split": "train",
+  "text": "I go from client meetings to drinks to weekend getaways and want to pack just one jacket, so which of these should I choose?",
+  "keyword": "I go from client meetings to drinks to weekend getaways and want to pack just one jacket, so which of these should I choose?",
+  "need": "Versatility across occasions",
+  "need_idx": 19,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 4,
+  "fits": [
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.5765
+ },
+ {
+  "id": "w196",
+  "split": "dev",
+  "text": "I ride the train to the office and walk a lot every day, rubbing against seats and bags, so which jacket should I choose?",
+  "keyword": "I ride the train to the office and walk a lot every day, rubbing against seats and bags, so which jacket should I choose?",
+  "need": "Durability",
+  "need_idx": 20,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9869
+ },
+ {
+  "id": "w212",
+  "split": "dev",
+  "text": "I live in a dorm with a shared laundry room and can't afford dry cleaning, so which of these jackets should I pick?",
+  "keyword": "I live in a dorm with a shared laundry room and can't afford dry cleaning, so which of these jackets should I pick?",
+  "need": "Care and washing",
+  "need_idx": 22,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C5",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.6407
+ },
+ {
+  "id": "w272",
+  "split": "dev",
+  "text": "I'm a student watching every dollar but I hate the idea of fast fashion junk ending up in landfill, so which jacket should I pick?",
+  "keyword": "I'm a student watching every dollar but I hate the idea of fast fashion junk ending up in landfill, so which jacket should I pick?",
+  "need": "Sustainability",
+  "need_idx": 28,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8739
+ },
+ {
+  "id": "w292",
+  "split": "dev",
+  "text": "My roommate's birthday is next week and I'm broke, so which of these jackets would he probably like without me guessing his size?",
+  "keyword": "My roommate's birthday is next week and I'm broke, so which of these jackets would he probably like without me guessing his size?",
+  "need": "Gift suitability",
+  "need_idx": 30,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.6594
+ },
+ {
+  "id": "w006",
+  "split": "dev",
+  "text": "I ride the train to the office and walk a lot in unpredictable weather, so which of these jackets should I choose?",
+  "keyword": "I ride the train to the office and walk a lot in unpredictable weather, so which of these jackets should I choose?",
+  "need": "Outer material",
+  "need_idx": 1,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.2799
+ },
+ {
+  "id": "w037",
+  "split": "dev",
+  "text": "Which of these jackets is the most weather-appropriate for mild seasonal changes and cold snaps while still looking sharp?",
+  "keyword": "Which of these jackets is the most weather-appropriate for mild seasonal changes and cold snaps while still looking sharp?",
+  "need": "Weather suitability",
+  "need_idx": 4,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 4,
+  "fits": [
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8032
+ },
+ {
+  "id": "w081",
+  "split": "dev",
+  "text": "Which of these jackets has the best slim or regular fit for a skinny guy without looking baggy or too tight?",
+  "keyword": "Which of these jackets has the best slim or regular fit for a skinny guy without looking baggy or too tight?",
+  "need": "Fit and cut",
+  "need_idx": 9,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 1,
+  "fits": [
+   "C4",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.1209
+ },
+ {
+  "id": "w100",
+  "split": "dev",
+  "text": "I'm retired, ordering online, and want a comfortable fit without the hassle of sending things back, so which of these jackets is the safest choice?",
+  "keyword": "I'm retired, ordering online, and want a comfortable fit without the hassle of sending things back, so which of these jackets is the safest choice?",
+  "need": "Sizing accuracy",
+  "need_idx": 10,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.7885
+ },
+ {
+  "id": "w117",
+  "split": "dev",
+  "text": "Which of these jackets layers best over a knit sweater without looking bulky or ruining the silhouette of my outfit?",
+  "keyword": "Which of these jackets layers best over a knit sweater without looking bulky or ruining the silhouette of my outfit?",
+  "need": "Layering ability",
+  "need_idx": 12,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 4,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.019
+ },
+ {
+  "id": "w138",
+  "split": "dev",
+  "text": "I like to go out with just my phone, cardholder, and keys and no bag, so which jacket works for that?",
+  "keyword": "I like to go out with just my phone, cardholder, and keys and no bag, so which jacket works for that?",
+  "need": "Pockets",
+  "need_idx": 14,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 4,
+  "fits": [
+   "C1",
+   "C3",
+   "C5",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.2026
+ },
+ {
+  "id": "w170",
+  "split": "dev",
+  "text": "I'm retired and meet friends for lunch and errands, wanting to look nice without trying too hard, so which of these jackets fits?",
+  "keyword": "I'm retired and meet friends for lunch and errands, wanting to look nice without trying too hard, so which of these jackets fits?",
+  "need": "Style and look",
+  "need_idx": 17,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C4",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.423
+ },
+ {
+  "id": "w181",
+  "split": "dev",
+  "text": "Which of these jackets is the most versatile, so I can wear it to class, work, and weekend outings?",
+  "keyword": "Which of these jackets is the most versatile, so I can wear it to class, work, and weekend outings?",
+  "need": "Versatility across occasions",
+  "need_idx": 19,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 1,
+  "fits": [
+   "C3",
+   "C4",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9982
+ },
+ {
+  "id": "w191",
+  "split": "dev",
+  "text": "Which of these jackets has the most durable fabric and stitching so it will survive several years of campus life?",
+  "keyword": "Which of these jackets has the most durable fabric and stitching so it will survive several years of campus life?",
+  "need": "Durability",
+  "need_idx": 20,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 1,
+  "fits": [
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0016
+ },
+ {
+  "id": "w211",
+  "split": "dev",
+  "text": "Which of these jackets can I just toss in the washing machine without it shrinking or losing its shape?",
+  "keyword": "Which of these jackets can I just toss in the washing machine without it shrinking or losing its shape?",
+  "need": "Care and washing",
+  "need_idx": 22,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 1,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.5401
+ },
+ {
+  "id": "w273",
+  "split": "dev",
+  "text": "I don't want any fuss, so which of these jackets is the most environmentally friendly and ethically made one to pick?",
+  "keyword": "I don't want any fuss, so which of these jackets is the most environmentally friendly and ethically made one to pick?",
+  "need": "Sustainability",
+  "need_idx": 28,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 2,
+  "fits": [
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9894
+ },
+ {
+  "id": "w300",
+  "split": "dev",
+  "text": "I want to give my son-in-law a jacket for Christmas but I'm unsure of his measurements, so which one would you suggest?",
+  "keyword": "I want to give my son-in-law a jacket for Christmas but I'm unsure of his measurements, so which one would you suggest?",
+  "need": "Gift suitability",
+  "need_idx": 30,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.7725
+ },
+ {
+  "id": "w041",
+  "split": "judge_fit",
+  "text": "Which of these jackets has a water-repellent coating that can handle drizzle without costing me much as a broke college student?",
+  "keyword": "Which of these jackets has a water-repellent coating that can handle drizzle without costing me much as a broke college student?",
+  "need": "Water resistance",
+  "need_idx": 5,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 1,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.006
+ },
+ {
+  "id": "w042",
+  "split": "judge_fit",
+  "text": "I walk across campus every day and the forecast keeps showing light drizzle, so which of these jackets should I pick on my budget?",
+  "keyword": "I walk across campus every day and the forecast keeps showing light drizzle, so which of these jackets should I pick on my budget?",
+  "need": "Water resistance",
+  "need_idx": 5,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.3478
+ },
+ {
+  "id": "w043",
+  "split": "judge_fit",
+  "text": "I don't like fuss, so which of these jackets is simply water resistant enough to shrug off light rain?",
+  "keyword": "I don't like fuss, so which of these jackets is simply water resistant enough to shrug off light rain?",
+  "need": "Water resistance",
+  "need_idx": 5,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 2,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.021
+ },
+ {
+  "id": "w044",
+  "split": "judge_fit",
+  "text": "I stand outside watching my kids' soccer games in all kinds of damp weather, so which of these jackets would suit me best?",
+  "keyword": "I stand outside watching my kids' soccer games in all kinds of damp weather, so which of these jackets would suit me best?",
+  "need": "Water resistance",
+  "need_idx": 5,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0035
+ },
+ {
+  "id": "w045",
+  "split": "judge_fit",
+  "text": "Which of these jackets has treated fabric that repels light rain while I walk from the train station to my office?",
+  "keyword": "Which of these jackets has treated fabric that repels light rain while I walk from the train station to my office?",
+  "need": "Water resistance",
+  "need_idx": 5,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.1738
+ },
+ {
+  "id": "w046",
+  "split": "judge_fit",
+  "text": "I commute by train and walk about twenty minutes each way, often when it's misty out, so which of these jackets should I choose?",
+  "keyword": "I commute by train and walk about twenty minutes each way, often when it's misty out, so which of these jackets should I choose?",
+  "need": "Water resistance",
+  "need_idx": 5,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.3877
+ },
+ {
+  "id": "w048",
+  "split": "judge_fit",
+  "text": "I walk to client meetings and hate arriving with soaked clothes after unexpected showers, so which of these jackets would be the smartest pick?",
+  "keyword": "I walk to client meetings and hate arriving with soaked clothes after unexpected showers, so which of these jackets would be the smartest pick?",
+  "need": "Water resistance",
+  "need_idx": 5,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 4,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.1685
+ },
+ {
+  "id": "w049",
+  "split": "judge_fit",
+  "text": "Which of these jackets offers good value and comfort while also being water resistant enough for light rain on my daily walks?",
+  "keyword": "Which of these jackets offers good value and comfort while also being water resistant enough for light rain on my daily walks?",
+  "need": "Water resistance",
+  "need_idx": 5,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.1844
+ },
+ {
+  "id": "w050",
+  "split": "judge_fit",
+  "text": "I walk my dog every morning even when the weather is drizzly, and I want something comfortable, so which of these jackets is best?",
+  "keyword": "I walk my dog every morning even when the weather is drizzly, and I want something comfortable, so which of these jackets is best?",
+  "need": "Water resistance",
+  "need_idx": 5,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0356
+ },
+ {
+  "id": "w143",
+  "split": "judge_fit",
+  "text": "Which of these jackets has the simplest closure, like a big zipper or snaps, that I can fasten without any fiddling?",
+  "keyword": "Which of these jackets has the simplest closure, like a big zipper or snaps, that I can fasten without any fiddling?",
+  "need": "Closure type",
+  "need_idx": 15,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C2",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0
+ },
+ {
+  "id": "w144",
+  "split": "judge_fit",
+  "text": "I hate fussing with small things and just want to throw a jacket on and head out, so which one should I choose?",
+  "keyword": "I hate fussing with small things and just want to throw a jacket on and head out, so which one should I choose?",
+  "need": "Closure type",
+  "need_idx": 15,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C2",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.3366
+ },
+ {
+  "id": "w145",
+  "split": "judge_fit",
+  "text": "Which of these jackets has a smooth, reliable zipper or snaps that I can open and close quickly while walking?",
+  "keyword": "Which of these jackets has a smooth, reliable zipper or snaps that I can open and close quickly while walking?",
+  "need": "Closure type",
+  "need_idx": 15,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C1",
+   "C2",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0001
+ },
+ {
+  "id": "w146",
+  "split": "judge_fit",
+  "text": "I rush through train stations carrying a bag and often need to put on or take off my jacket, which one suits me?",
+  "keyword": "I rush through train stations carrying a bag and often need to put on or take off my jacket, which one suits me?",
+  "need": "Closure type",
+  "need_idx": 15,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C1",
+   "C2",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.67
+ },
+ {
+  "id": "w147",
+  "split": "judge_fit",
+  "text": "Which of these jackets has the best-looking and most durable closure, whether it's a sleek zipper, snaps, or buttons?",
+  "keyword": "Which of these jackets has the best-looking and most durable closure, whether it's a sleek zipper, snaps, or buttons?",
+  "need": "Closure type",
+  "need_idx": 15,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 4,
+  "fits": [
+   "C4",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.001
+ },
+ {
+  "id": "w149",
+  "split": "judge_fit",
+  "text": "Which of these jackets has the most dependable closure, like a sturdy zipper or easy snaps, that will last for years?",
+  "keyword": "Which of these jackets has the most dependable closure, like a sturdy zipper or easy snaps, that will last for years?",
+  "need": "Closure type",
+  "need_idx": 15,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0083
+ },
+ {
+  "id": "w150",
+  "split": "judge_fit",
+  "text": "My fingers get stiff in the cold and I want a jacket that lasts for years without hassle, so which should I pick?",
+  "keyword": "My fingers get stiff in the cold and I want a jacket that lasts for years without hassle, so which should I pick?",
+  "need": "Closure type",
+  "need_idx": 15,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C2",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0894
+ },
+ {
+  "id": "w154",
+  "split": "judge_fit",
+  "text": "I'm in my fifties, want something easy that I can throw on to run errands in drizzle, so which jacket should I pick?",
+  "keyword": "I'm in my fifties, want something easy that I can throw on to run errands in drizzle, so which jacket should I pick?",
+  "need": "Collar and hood",
+  "need_idx": 16,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8599
+ },
+ {
+  "id": "w155",
+  "split": "judge_fit",
+  "text": "For my commute, which of these jackets has the most practical collar or hood and still looks sharp enough for the office?",
+  "keyword": "For my commute, which of these jackets has the most practical collar or hood and still looks sharp enough for the office?",
+  "need": "Collar and hood",
+  "need_idx": 16,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C4",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.3387
+ },
+ {
+  "id": "w156",
+  "split": "judge_fit",
+  "text": "I walk from the train station to my office in changing weather and wear a shirt underneath, so which of these jackets suits me best?",
+  "keyword": "I walk from the train station to my office in changing weather and wear a shirt underneath, so which of these jackets suits me best?",
+  "need": "Collar and hood",
+  "need_idx": 16,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C4",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9487
+ },
+ {
+  "id": "w157",
+  "split": "judge_fit",
+  "text": "Which of these jackets has the most stylish collar, whether stand or spread, or a hood that looks sleek rather than sporty?",
+  "keyword": "Which of these jackets has the most stylish collar, whether stand or spread, or a hood that looks sleek rather than sporty?",
+  "need": "Collar and hood",
+  "need_idx": 16,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 4,
+  "fits": [
+   "C1",
+   "C4",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0001
+ },
+ {
+  "id": "w158",
+  "split": "judge_fit",
+  "text": "I'm a young professional who wants to look polished at work drinks and on weekends, so which of these jackets would you recommend?",
+  "keyword": "I'm a young professional who wants to look polished at work drinks and on weekends, so which of these jackets would you recommend?",
+  "need": "Collar and hood",
+  "need_idx": 16,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 4,
+  "fits": [
+   "C4",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0023
+ },
+ {
+  "id": "w159",
+  "split": "judge_fit",
+  "text": "Which of these jackets has a comfortable collar or a hood that's practical and good value for everyday wear?",
+  "keyword": "Which of these jackets has a comfortable collar or a hood that's practical and good value for everyday wear?",
+  "need": "Collar and hood",
+  "need_idx": 16,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0164
+ },
+ {
+  "id": "w160",
+  "split": "judge_fit",
+  "text": "I'm retired, take long morning walks in cool, breezy weather, and want comfort and value, so which of these jackets is the best choice?",
+  "keyword": "I'm retired, take long morning walks in cool, breezy weather, and want comfort and value, so which of these jackets is the best choice?",
+  "need": "Collar and hood",
+  "need_idx": 16,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C2",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8061
+ },
+ {
+  "id": "w222",
+  "split": "judge_fit",
+  "text": "I'm a college student living on a tight budget and can only spend about one hundred dollars, so which of these jackets should I pick?",
+  "keyword": "I'm a college student living on a tight budget and can only spend about one hundred dollars, so which of these jackets should I pick?",
+  "need": "Price and value",
+  "need_idx": 23,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C5",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.4929
+ },
+ {
+  "id": "w224",
+  "split": "judge_fit",
+  "text": "I'm a dad in my fifties who hates fuss and just wants something that's worth what I pay, so which jacket should I get?",
+  "keyword": "I'm a dad in my fifties who hates fuss and just wants something that's worth what I pay, so which jacket should I get?",
+  "need": "Price and value",
+  "need_idx": 23,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C3",
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.749
+ },
+ {
+  "id": "w225",
+  "split": "judge_fit",
+  "text": "Which of these jackets offers the most worthwhile features and build quality for its price range of roughly eighty to one-thirty dollars?",
+  "keyword": "Which of these jackets offers the most worthwhile features and build quality for its price range of roughly eighty to one-thirty dollars?",
+  "need": "Price and value",
+  "need_idx": 23,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.6967
+ },
+ {
+  "id": "w226",
+  "split": "judge_fit",
+  "text": "I take the train to the office and walk a lot every day, so which of these jackets is worth buying?",
+  "keyword": "I take the train to the office and walk a lot every day, so which of these jackets is worth buying?",
+  "need": "Price and value",
+  "need_idx": 23,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C1",
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9978
+ },
+ {
+  "id": "w227",
+  "split": "judge_fit",
+  "text": "Which of these jackets feels like a fair price for its quality and design, without paying extra for a name?",
+  "keyword": "Which of these jackets feels like a fair price for its quality and design, without paying extra for a name?",
+  "need": "Price and value",
+  "need_idx": 23,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 4,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.417
+ },
+ {
+  "id": "w228",
+  "split": "judge_fit",
+  "text": "I'm a young professional who cares about looking sharp but doesn't want to waste money, so which of these jackets makes the most sense?",
+  "keyword": "I'm a young professional who cares about looking sharp but doesn't want to waste money, so which of these jackets makes the most sense?",
+  "need": "Price and value",
+  "need_idx": 23,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 4,
+  "fits": [
+   "C3",
+   "C4",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9436
+ },
+ {
+  "id": "w229",
+  "split": "judge_fit",
+  "text": "Which of these jackets gives the best value for the price, with good quality and features that justify what it costs?",
+  "keyword": "Which of these jackets gives the best value for the price, with good quality and features that justify what it costs?",
+  "need": "Price and value",
+  "need_idx": 23,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8082
+ },
+ {
+  "id": "w230",
+  "split": "judge_fit",
+  "text": "I'm retired, watch my spending carefully, and want something comfortable that will last for years, so which of these jackets should I choose?",
+  "keyword": "I'm retired, watch my spending carefully, and want something comfortable that will last for years, so which of these jackets should I choose?",
+  "need": "Price and value",
+  "need_idx": 23,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C3",
+   "C4",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.2507
+ },
+ {
+  "id": "w244",
+  "split": "judge_fit",
+  "text": "I hate fuss and returning things, so which of these jackets have other guys who bought it been happiest with after wearing it for months?",
+  "keyword": "I hate fuss and returning things, so which of these jackets have other guys who bought it been happiest with after wearing it for months?",
+  "need": "Reviews and ratings",
+  "need_idx": 25,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C3",
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.2943
+ },
+ {
+  "id": "w245",
+  "split": "judge_fit",
+  "text": "Which of these jackets do reviewers say fits true to size and holds up well with daily wear on my commute?",
+  "keyword": "Which of these jackets do reviewers say fits true to size and holds up well with daily wear on my commute?",
+  "need": "Reviews and ratings",
+  "need_idx": 25,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C4",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9947
+ },
+ {
+  "id": "w251",
+  "split": "judge_fit",
+  "text": "Which of these jackets has the cheapest shipping and a free, easy return policy in case the size turns out wrong?",
+  "keyword": "Which of these jackets has the cheapest shipping and a free, easy return policy in case the size turns out wrong?",
+  "need": "Shipping and returns",
+  "need_idx": 26,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 1,
+  "fits": [
+   "C1",
+   "C3",
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.2239
+ },
+ {
+  "id": "w252",
+  "split": "judge_fit",
+  "text": "I'm a student with barely any spare cash and can't afford to get stuck with a jacket that doesn't fit, so which one should I pick?",
+  "keyword": "I'm a student with barely any spare cash and can't afford to get stuck with a jacket that doesn't fit, so which one should I pick?",
+  "need": "Shipping and returns",
+  "need_idx": 26,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.4157
+ },
+ {
+  "id": "w253",
+  "split": "judge_fit",
+  "text": "Which of these jackets ships fastest and has the simplest, no-hassle return or exchange process if it doesn't fit properly?",
+  "keyword": "Which of these jackets ships fastest and has the simplest, no-hassle return or exchange process if it doesn't fit properly?",
+  "need": "Shipping and returns",
+  "need_idx": 26,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 2,
+  "fits": [
+   "C3",
+   "C4",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.7368
+ },
+ {
+  "id": "w254",
+  "split": "judge_fit",
+  "text": "I hate dealing with paperwork and phone calls, and I'm unsure of my size these days, so which of these jackets should I get?",
+  "keyword": "I hate dealing with paperwork and phone calls, and I'm unsure of my size these days, so which of these jackets should I get?",
+  "need": "Shipping and returns",
+  "need_idx": 26,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C3",
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8948
+ },
+ {
+  "id": "w255",
+  "split": "judge_fit",
+  "text": "Which jacket offers quick delivery to my home and free returns, so I can swap sizes without a trip to the post office?",
+  "keyword": "Which jacket offers quick delivery to my home and free returns, so I can swap sizes without a trip to the post office?",
+  "need": "Shipping and returns",
+  "need_idx": 26,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C1",
+   "C3",
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9534
+ },
+ {
+  "id": "w256",
+  "split": "judge_fit",
+  "text": "I'm out the door for my train every morning and rarely home during the day, so which of these jackets is easiest to order and send back?",
+  "keyword": "I'm out the door for my train every morning and rarely home during the day, so which of these jackets is easiest to order and send back?",
+  "need": "Shipping and returns",
+  "need_idx": 26,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C1",
+   "C3",
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8488
+ },
+ {
+  "id": "w258",
+  "split": "judge_fit",
+  "text": "I need a jacket in time for a big work event next week and tailored fits are tricky online, so which should I choose?",
+  "keyword": "I need a jacket in time for a big work event next week and tailored fits are tricky online, so which should I choose?",
+  "need": "Shipping and returns",
+  "need_idx": 26,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 4,
+  "fits": [
+   "C4",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0001
+ },
+ {
+  "id": "w259",
+  "split": "judge_fit",
+  "text": "Which of these jackets has free standard delivery and a generous return window so I can try it on at home without worry?",
+  "keyword": "Which of these jackets has free standard delivery and a generous return window so I can try it on at home without worry?",
+  "need": "Shipping and returns",
+  "need_idx": 26,
+  "need_judge_only": true,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C3",
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9386
+ },
+ {
+  "id": "w260",
+  "split": "judge_fit",
+  "text": "I'm not in a hurry, but I don't like driving to stores and want to be able to send back anything uncomfortable, so which one?",
+  "keyword": "I'm not in a hurry, but I don't like driving to stores and want to be able to send back anything uncomfortable, so which one?",
+  "need": "Shipping and returns",
+  "need_idx": 26,
+  "need_judge_only": true,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C3",
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.99
+ },
+ {
+  "id": "w038",
+  "split": "judge_fit",
+  "text": "Mornings are freezing but afternoons warm up, and I go straight from the street to meetings, so which of these jackets should I choose?",
+  "keyword": "Mornings are freezing but afternoons warm up, and I go straight from the street to meetings, so which of these jackets should I choose?",
+  "need": "Weather suitability",
+  "need_idx": 4,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 4,
+  "fits": [
+   "C4",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8473
+ },
+ {
+  "id": "w083",
+  "split": "judge_fit",
+  "text": "I don't like fuss, so which of these jackets has a simple regular cut that fits comfortably around my middle and shoulders?",
+  "keyword": "I don't like fuss, so which of these jackets has a simple regular cut that fits comfortably around my middle and shoulders?",
+  "need": "Fit and cut",
+  "need_idx": 9,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 2,
+  "fits": [
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.7374
+ },
+ {
+  "id": "w096",
+  "split": "judge_fit",
+  "text": "I walk a lot between the station and the office and can't be bothered ordering twice, so which of these jackets will fit properly?",
+  "keyword": "I walk a lot between the station and the office and can't be bothered ordering twice, so which of these jackets will fit properly?",
+  "need": "Sizing accuracy",
+  "need_idx": 10,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9879
+ },
+ {
+  "id": "w114",
+  "split": "judge_fit",
+  "text": "I usually throw on a heavy flannel or sweater before heading out to the garage, so which of these jackets should I pick?",
+  "keyword": "I usually throw on a heavy flannel or sweater before heading out to the garage, so which of these jackets should I pick?",
+  "need": "Layering ability",
+  "need_idx": 12,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0865
+ },
+ {
+  "id": "w134",
+  "split": "judge_fit",
+  "text": "I just want a jacket where I can toss my keys, wallet, and phone and warm my hands while walking the dog, which one?",
+  "keyword": "I just want a jacket where I can toss my keys, wallet, and phone and warm my hands while walking the dog, which one?",
+  "need": "Pockets",
+  "need_idx": 14,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0463
+ },
+ {
+  "id": "w162",
+  "split": "judge_fit",
+  "text": "I'm a broke college student who wants to look put-together at parties and class, so which of these jackets should I pick?",
+  "keyword": "I'm a broke college student who wants to look put-together at parties and class, so which of these jackets should I pick?",
+  "need": "Style and look",
+  "need_idx": 17,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C2",
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.2763
+ },
+ {
+  "id": "w187",
+  "split": "judge_fit",
+  "text": "Which of these jackets is the most versatile in style, so it looks sharp at the office, on weekends, and at dinner?",
+  "keyword": "Which of these jackets is the most versatile in style, so it looks sharp at the office, on weekends, and at dinner?",
+  "need": "Versatility across occasions",
+  "need_idx": 19,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 4,
+  "fits": [
+   "C4",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.4202
+ },
+ {
+  "id": "w195",
+  "split": "judge_fit",
+  "text": "Which of these jackets is built to last the longest, with strong fabric that resists wear from daily commuting and walking?",
+  "keyword": "Which of these jackets is built to last the longest, with strong fabric that resists wear from daily commuting and walking?",
+  "need": "Durability",
+  "need_idx": 20,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.126
+ },
+ {
+  "id": "w214",
+  "split": "judge_fit",
+  "text": "I'm not the type to read care labels or visit a dry cleaner, so which of these jackets suits me best?",
+  "keyword": "I'm not the type to read care labels or visit a dry cleaner, so which of these jackets suits me best?",
+  "need": "Care and washing",
+  "need_idx": 22,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C5",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.6242
+ },
+ {
+  "id": "w280",
+  "split": "judge_fit",
+  "text": "I'm retired and want a comfortable jacket that lasts for years and that my grandchildren's world won't pay for, so which one should I get?",
+  "keyword": "I'm retired and want a comfortable jacket that lasts for years and that my grandchildren's world won't pay for, so which one should I get?",
+  "need": "Sustainability",
+  "need_idx": 28,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0267
+ },
+ {
+  "id": "w293",
+  "split": "judge_fit",
+  "text": "Which of these jackets makes the most universally appealing gift, with simple sizing and a straightforward return policy, without any fuss or gimmicks?",
+  "keyword": "Which of these jackets makes the most universally appealing gift, with simple sizing and a straightforward return policy, without any fuss or gimmicks?",
+  "need": "Gift suitability",
+  "need_idx": 30,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 2,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9933
+ },
+ {
+  "id": "w090",
+  "split": "judge_fit",
+  "text": "I'm retired, my shoulders aren't as flexible as before, and I like layering warm sweaters underneath, so which jacket would you pick?",
+  "keyword": "I'm retired, my shoulders aren't as flexible as before, and I like layering warm sweaters underneath, so which jacket would you pick?",
+  "need": "Fit and cut",
+  "need_idx": 9,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0172
+ },
+ {
+  "id": "w098",
+  "split": "judge_fit",
+  "text": "I'm particular about a sharp fit and a slightly wrong size ruins the whole look, so which of these jackets should I choose?",
+  "keyword": "I'm particular about a sharp fit and a slightly wrong size ruins the whole look, so which of these jackets should I choose?",
+  "need": "Sizing accuracy",
+  "need_idx": 10,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 4,
+  "fits": [
+   "C4",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0
+ },
+ {
+  "id": "w115",
+  "split": "judge_fit",
+  "text": "Which of these jackets is slim enough to layer under a heavier winter coat but still roomy enough over a sweater?",
+  "keyword": "Which of these jackets is slim enough to layer under a heavier winter coat but still roomy enough over a sweater?",
+  "need": "Layering ability",
+  "need_idx": 12,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0813
+ },
+ {
+  "id": "w140",
+  "split": "judge_fit",
+  "text": "On my morning walks I carry my phone, keys, and a little cash, and my hands get cold, so which jacket should I choose?",
+  "keyword": "On my morning walks I carry my phone, keys, and a little cash, and my hands get cold, so which jacket should I choose?",
+  "need": "Pockets",
+  "need_idx": 14,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.1922
+ },
+ {
+  "id": "w169",
+  "split": "judge_fit",
+  "text": "Which of these jackets has a tasteful, timeless casual look that's still stylish enough that I won't feel outdated wearing it?",
+  "keyword": "Which of these jackets has a tasteful, timeless casual look that's still stylish enough that I won't feel outdated wearing it?",
+  "need": "Style and look",
+  "need_idx": 17,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C4",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.3435
+ },
+ {
+  "id": "w186",
+  "split": "judge_fit",
+  "text": "I commute by train, walk to the office, then meet friends for dinner after work, so which of these jackets suits all of that?",
+  "keyword": "I commute by train, walk to the office, then meet friends for dinner after work, so which of these jackets suits all of that?",
+  "need": "Versatility across occasions",
+  "need_idx": 19,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C4",
+   "C6",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9947
+ },
+ {
+  "id": "w198",
+  "split": "judge_fit",
+  "text": "I'm a young professional who wears one jacket constantly and wants it to still look sharp after years of heavy rotation, which should I get?",
+  "keyword": "I'm a young professional who wears one jacket constantly and wants it to still look sharp after years of heavy rotation, which should I get?",
+  "need": "Durability",
+  "need_idx": 20,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 4,
+  "fits": [
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8575
+ },
+ {
+  "id": "w213",
+  "split": "judge_fit",
+  "text": "Which of these jackets is machine washable and easy to care for, without any special cleaning instructions to follow?",
+  "keyword": "Which of these jackets is machine washable and easy to care for, without any special cleaning instructions to follow?",
+  "need": "Care and washing",
+  "need_idx": 22,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C5",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0482
+ },
+ {
+  "id": "w279",
+  "split": "judge_fit",
+  "text": "Which of these jackets is made with organic or recycled materials and produced ethically, while still being comfortable and good value for me?",
+  "keyword": "Which of these jackets is made with organic or recycled materials and produced ethically, while still being comfortable and good value for me?",
+  "need": "Sustainability",
+  "need_idx": 28,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9771
+ },
+ {
+  "id": "w297",
+  "split": "judge_fit",
+  "text": "Which jacket on this list is the most giftable, meaning stylish enough to impress, easy to size, and simple to exchange if needed?",
+  "keyword": "Which jacket on this list is the most giftable, meaning stylish enough to impress, easy to size, and simple to exchange if needed?",
+  "need": "Gift suitability",
+  "need_idx": 30,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 4,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9582
+ },
+ {
+  "id": "w113",
+  "split": "judge_fit",
+  "text": "I don't want anything complicated, so which of these jackets layers best over a sweater and still lets me move easily?",
+  "keyword": "I don't want anything complicated, so which of these jackets layers best over a sweater and still lets me move easily?",
+  "need": "Layering ability",
+  "need_idx": 12,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 2,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.3215
+ },
+ {
+  "id": "w131",
+  "split": "judge_fit",
+  "text": "Which of these jackets has the most pockets, including zippered ones, so I can carry my phone, wallet, and keys securely?",
+  "keyword": "Which of these jackets has the most pockets, including zippered ones, so I can carry my phone, wallet, and keys securely?",
+  "need": "Pockets",
+  "need_idx": 14,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 1,
+  "fits": [
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0022
+ },
+ {
+  "id": "w161",
+  "split": "judge_fit",
+  "text": "Which of these jackets has the most stylish, on-trend casual look that I can wear with jeans and sneakers around campus?",
+  "keyword": "Which of these jackets has the most stylish, on-trend casual look that I can wear with jeans and sneakers around campus?",
+  "need": "Style and look",
+  "need_idx": 17,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 1,
+  "fits": [
+   "C2",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0001
+ },
+ {
+  "id": "w182",
+  "split": "judge_fit",
+  "text": "I can only afford one jacket this year and need it for lectures, my part-time job, and nights out, so which should I pick?",
+  "keyword": "I can only afford one jacket this year and need it for lectures, my part-time job, and nights out, so which should I pick?",
+  "need": "Versatility across occasions",
+  "need_idx": 19,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C2",
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9767
+ },
+ {
+  "id": "w194",
+  "split": "judge_fit",
+  "text": "I'm a dad in my fifties who hates fuss and wants a jacket I can wear everywhere and forget about, which one fits?",
+  "keyword": "I'm a dad in my fifties who hates fuss and wants a jacket I can wear everywhere and forget about, which one fits?",
+  "need": "Durability",
+  "need_idx": 20,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9833
+ },
+ {
+  "id": "w217",
+  "split": "judge_fit",
+  "text": "Which of these jackets keeps its structure and silhouette after cleaning, and does it need dry cleaning or can I wash it?",
+  "keyword": "Which of these jackets keeps its structure and silhouette after cleaning, and does it need dry cleaning or can I wash it?",
+  "need": "Care and washing",
+  "need_idx": 22,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 4,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C5",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9787
+ },
+ {
+  "id": "w274",
+  "split": "judge_fit",
+  "text": "I'm in my fifties and want a simple jacket I can buy once, knowing it didn't harm the planet or workers, so which one?",
+  "keyword": "I'm in my fifties and want a simple jacket I can buy once, knowing it didn't harm the planet or workers, so which one?",
+  "need": "Sustainability",
+  "need_idx": 28,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8811
+ },
+ {
+  "id": "w295",
+  "split": "judge_fit",
+  "text": "Which of these jackets would work best as a gift with broad appeal, easy sizing, and nice presentation when handed over?",
+  "keyword": "Which of these jackets would work best as a gift with broad appeal, easy sizing, and nice presentation when handed over?",
+  "need": "Gift suitability",
+  "need_idx": 30,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9807
+ },
+ {
+  "id": "w163",
+  "split": "judge_fit",
+  "text": "Which of these jackets has a simple, classic design that still looks good and modern without being flashy or overly trendy?",
+  "keyword": "Which of these jackets has a simple, classic design that still looks good and modern without being flashy or overly trendy?",
+  "need": "Style and look",
+  "need_idx": 17,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C3",
+   "C4",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.6563
+ },
+ {
+  "id": "w190",
+  "split": "judge_fit",
+  "text": "I'm retired and want one comfortable jacket that earns its keep on daily walks, trips, and dinners out, so which should I pick?",
+  "keyword": "I'm retired and want one comfortable jacket that earns its keep on daily walks, trips, and dinners out, so which should I pick?",
+  "need": "Versatility across occasions",
+  "need_idx": 19,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.8851
+ },
+ {
+  "id": "w197",
+  "split": "judge_fit",
+  "text": "Which of these jackets has the best long-lasting construction, with sturdy seams and quality zippers, while still looking sharp?",
+  "keyword": "Which of these jackets has the best long-lasting construction, with sturdy seams and quality zippers, while still looking sharp?",
+  "need": "Durability",
+  "need_idx": 20,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 4,
+  "fits": [
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.1537
+ },
+ {
+  "id": "w220",
+  "split": "judge_fit",
+  "text": "I'd rather not spend money on professional cleaning over the years and want something comfortable that lasts, so which of these jackets fits?",
+  "keyword": "I'd rather not spend money on professional cleaning over the years and want something comfortable that lasts, so which of these jackets fits?",
+  "need": "Care and washing",
+  "need_idx": 22,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C5",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.3272
+ },
+ {
+  "id": "w275",
+  "split": "judge_fit",
+  "text": "Which of these jackets uses recycled fabric or organic materials, since I want a sustainable option for my daily train commute and walking?",
+  "keyword": "Which of these jackets uses recycled fabric or organic materials, since I want a sustainable option for my daily train commute and walking?",
+  "need": "Sustainability",
+  "need_idx": 28,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.994
+ },
+ {
+  "id": "w299",
+  "split": "judge_fit",
+  "text": "Which of these jackets is the best gift for someone else, with comfortable relaxed sizing, wide appeal, and good value for the money?",
+  "keyword": "Which of these jackets is the best gift for someone else, with comfortable relaxed sizing, wide appeal, and good value for the money?",
+  "need": "Gift suitability",
+  "need_idx": 30,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.0672
+ },
+ {
+  "id": "w189",
+  "split": "judge_fit",
+  "text": "Which of these jackets is the most versatile and comfortable, good for errands, travel, family dinners, and the occasional nice event?",
+  "keyword": "Which of these jackets is the most versatile and comfortable, good for errands, travel, family dinners, and the occasional nice event?",
+  "need": "Versatility across occasions",
+  "need_idx": 19,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C4",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9379
+ },
+ {
+  "id": "w192",
+  "split": "judge_fit",
+  "text": "I'm a college student with very little money and can't afford to replace a jacket every year, so which of these should I pick?",
+  "keyword": "I'm a college student with very little money and can't afford to replace a jacket every year, so which of these should I pick?",
+  "need": "Durability",
+  "need_idx": 20,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.25
+ },
+ {
+  "id": "w216",
+  "split": "judge_fit",
+  "text": "My jacket gets crumpled and dirty from crowded trains and long walks every week, so which of these would you recommend?",
+  "keyword": "My jacket gets crumpled and dirty from crowded trains and long walks every week, so which of these would you recommend?",
+  "need": "Care and washing",
+  "need_idx": 22,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C1",
+   "C2",
+   "C3",
+   "C5",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9064
+ },
+ {
+  "id": "w271",
+  "split": "judge_fit",
+  "text": "Which of these jackets is made from recycled or organic materials, since I want something sustainable without spending too much as a student?",
+  "keyword": "Which of these jackets is made from recycled or organic materials, since I want something sustainable without spending too much as a student?",
+  "need": "Sustainability",
+  "need_idx": 28,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 1,
+  "fits": [
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9148
+ },
+ {
+  "id": "w294",
+  "split": "judge_fit",
+  "text": "I need a present for my brother who likes plain things and I don't know his exact size, so which jacket should I pick?",
+  "keyword": "I need a present for my brother who likes plain things and I don't know his exact size, so which jacket should I pick?",
+  "need": "Gift suitability",
+  "need_idx": 30,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C3",
+   "C6",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.7957
+ },
+ {
+  "id": "w183",
+  "split": "judge_fit",
+  "text": "Which of these jackets is the most versatile, something simple I can wear to work, on weekends, and when we travel?",
+  "keyword": "Which of these jackets is the most versatile, something simple I can wear to work, on weekends, and when we travel?",
+  "need": "Versatility across occasions",
+  "need_idx": 19,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 2,
+  "fits": [
+   "C2",
+   "C7",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9978
+ },
+ {
+  "id": "w199",
+  "split": "judge_fit",
+  "text": "Which jacket here offers the best durability for its value, with hardware and fabric that won't wear out quickly?",
+  "keyword": "Which jacket here offers the best durability for its value, with hardware and fabric that won't wear out quickly?",
+  "need": "Durability",
+  "need_idx": 20,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C3",
+   "C5",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.1248
+ },
+ {
+  "id": "w184",
+  "split": "judge_fit",
+  "text": "I don't like fussing over clothes and want one jacket that works for the office, family weekends, and trips, so which one should I get?",
+  "keyword": "I don't like fussing over clothes and want one jacket that works for the office, family weekends, and trips, so which one should I get?",
+  "need": "Versatility across occasions",
+  "need_idx": 19,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C3",
+   "T"
+  ],
+  "fits_T": true,
+  "baseline_T": 0.9984
+ },
+ {
+  "id": "w054",
+  "split": "judge_misfit",
+  "text": "I spend weekends watching my kids' games on an exposed hillside and hate being chilled by gusts, so which jacket should I choose?",
+  "keyword": "I spend weekends watching my kids' games on an exposed hillside and hate being chilled by gusts, so which jacket should I choose?",
+  "need": "Windproofing",
+  "need_idx": 6,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 2,
+  "fits": [
+   "C1",
+   "C2"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.0067
+ },
+ {
+  "id": "w287",
+  "split": "judge_misfit",
+  "text": "Which of these jackets is the most packable while still looking sharp, so it folds small in my weekend bag?",
+  "keyword": "Which of these jackets is the most packable while still looking sharp, so it folds small in my weekend bag?",
+  "need": "Packability",
+  "need_idx": 29,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 4,
+  "fits": [
+   "C2"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.0
+ },
+ {
+  "id": "w079",
+  "split": "judge_misfit",
+  "text": "Which of these jackets is lightest and most comfortable to wear for long stretches, without feeling heavy on my aging shoulders?",
+  "keyword": "Which of these jackets is lightest and most comfortable to wear for long stretches, without feeling heavy on my aging shoulders?",
+  "need": "Weight",
+  "need_idx": 8,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C2"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.0
+ },
+ {
+  "id": "w012",
+  "split": "judge_misfit",
+  "text": "I walk across a freezing campus every morning and can't afford layering sweaters, so which of these jackets should I pick?",
+  "keyword": "I walk across a freezing campus every morning and can't afford layering sweaters, so which of these jackets should I pick?",
+  "need": "Lining",
+  "need_idx": 2,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C1"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.0001
+ },
+ {
+  "id": "w289",
+  "split": "judge_misfit",
+  "text": "Which of these jackets packs down small and light enough to fit in my daypack when I'm not wearing it?",
+  "keyword": "Which of these jackets packs down small and light enough to fit in my daypack when I'm not wearing it?",
+  "need": "Packability",
+  "need_idx": 29,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C2"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.0
+ },
+ {
+  "id": "w290",
+  "split": "judge_misfit",
+  "text": "My wife and I are planning a cruise with limited luggage space and changing weather, so which of these jackets would suit us best?",
+  "keyword": "My wife and I are planning a cruise with limited luggage space and changing weather, so which of these jackets would suit us best?",
+  "need": "Packability",
+  "need_idx": 29,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 5,
+  "fits": [
+   "C2",
+   "C7"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.2477
+ },
+ {
+  "id": "w035",
+  "split": "judge_misfit",
+  "text": "Which of these jackets offers the best protection against wind and cold for someone walking to and from the train station daily?",
+  "keyword": "Which of these jackets offers the best protection against wind and cold for someone walking to and from the train station daily?",
+  "need": "Weather suitability",
+  "need_idx": 4,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 3,
+  "fits": [
+   "C1",
+   "C2",
+   "C7"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.0001
+ },
+ {
+  "id": "w296",
+  "split": "judge_misfit",
+  "text": "I'm buying a jacket for a coworker's farewell, and I only see him at the office, so which one should I choose?",
+  "keyword": "I'm buying a jacket for a coworker's farewell, and I only see him at the office, so which one should I choose?",
+  "need": "Gift suitability",
+  "need_idx": 30,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 3,
+  "fits": [
+   "C4",
+   "C6"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.5473
+ },
+ {
+  "id": "w039",
+  "split": "judge_misfit",
+  "text": "Which of these jackets is best at blocking wind and keeping me warm in cold weather while staying comfortable for daily wear?",
+  "keyword": "Which of these jackets is best at blocking wind and keeping me warm in cold weather while staying comfortable for daily wear?",
+  "need": "Weather suitability",
+  "need_idx": 4,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C2",
+   "C7"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.0001
+ },
+ {
+  "id": "w002",
+  "split": "judge_misfit",
+  "text": "I'm a broke college student who tosses my jacket on floors and into crowded lecture halls, so which of these should I pick?",
+  "keyword": "I'm a broke college student who tosses my jacket on floors and into crowded lecture halls, so which of these should I pick?",
+  "need": "Outer material",
+  "need_idx": 1,
+  "need_judge_only": false,
+  "form": "situation",
+  "speaker": 1,
+  "fits": [
+   "C2",
+   "C3",
+   "C5"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.1244
+ },
+ {
+  "id": "w107",
+  "split": "judge_misfit",
+  "text": "Which of these jackets has the most flattering length, something that sits just right against slim trousers and looks sharp?",
+  "keyword": "Which of these jackets has the most flattering length, something that sits just right against slim trousers and looks sharp?",
+  "need": "Length",
+  "need_idx": 11,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 4,
+  "fits": [
+   "C4"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.0002
+ },
+ {
+  "id": "w249",
+  "split": "judge_misfit",
+  "text": "Which of these jackets has the best ratings from buyers for comfort and long-lasting quality that make it worth the money?",
+  "keyword": "Which of these jackets has the best ratings from buyers for comfort and long-lasting quality that make it worth the money?",
+  "need": "Reviews and ratings",
+  "need_idx": 25,
+  "need_judge_only": false,
+  "form": "attribute",
+  "speaker": 5,
+  "fits": [
+   "C1",
+   "C4",
+   "C7"
+  ],
+  "fits_T": false,
+  "baseline_T": 0.3253
+ }
+]
